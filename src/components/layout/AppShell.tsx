@@ -10,6 +10,8 @@ import { StudyProvider, useStudy } from "@/components/study/StudyProvider";
 import { TabBar, TABS } from "./TabBar";
 import styles from "./AppShell.module.css";
 
+const PUBLIC_PATHS = ["/privacy"];
+
 function MainMenu() {
   const pathname = usePathname();
   const { isReady, plan } = useStudy();
@@ -19,8 +21,12 @@ function MainMenu() {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const { account, isLoading } = useAuth();
 
+  if (PUBLIC_PATHS.includes(pathname)) {
+    return children;
+  }
   if (isLoading) {
     return (
       <div className={styles.loading} role="status" aria-label="불러오는 중">

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./Credit.module.css";
 
 export function Credit() {
@@ -15,6 +16,8 @@ export function Credit() {
       <br />
       TOEIC은 ETS의 등록상표이고, 이 서비스는 ETS와 관련이
       없습니다.
+      <br />
+      <Link href="/privacy">개인정보처리방침</Link>
     </p>
   );
 }
