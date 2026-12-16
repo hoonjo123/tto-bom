@@ -21,9 +21,21 @@ const nunito = Nunito({
   subsets: ["latin"],
 });
 
+const TITLE = "또봄 | 토익 단어장";
+const DESCRIPTION =
+  "산책하듯 하루에 조금씩, 토익 단어를 문제로 풀며 외우는 단어장";
+
 export const metadata: Metadata = {
-  title: "또봄 | 토익 단어장",
-  description: "산책하듯 하루에 조금씩, 토익 단어를 문제로 풀며 외우는 단어장",
+  metadataBase: new URL("https://tto-bom.vercel.app"),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    siteName: "또봄",
+    locale: "ko_KR",
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = {
