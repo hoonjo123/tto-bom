@@ -83,7 +83,11 @@ export function Session({
           <div
             className={styles.bar}
             style={{ width: `${(solvedCount / totalCount) * 100}%` }}
-          />
+          >
+            {solvedCount > 0 && (
+              <span key={solvedCount} className={styles.shine} />
+            )}
+          </div>
         </div>
         {battle && <MusicButton className={styles.music} />}
       </header>
@@ -116,6 +120,7 @@ export function Session({
               tomiMaxHp: battle.tomiMaxHp,
             }
           }
+          streak={session.streak}
           onWrong={() => setNote(current.word.id, true)}
           onNext={handleChoice}
           onStopListening={stopListening}

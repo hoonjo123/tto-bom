@@ -1,9 +1,13 @@
 import { useSyncExternalStore } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { getIsMusicOn, subscribeMusic, toggleMusic } from "@/lib/music";
+import { musicSwitch, toggleMusic } from "@/lib/music";
 
 export function MusicButton({ className }: { className: string }) {
-  const isOn = useSyncExternalStore(subscribeMusic, getIsMusicOn, () => true);
+  const isOn = useSyncExternalStore(
+    musicSwitch.subscribe,
+    musicSwitch.getIsOn,
+    () => true,
+  );
 
   return (
     <button

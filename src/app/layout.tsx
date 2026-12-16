@@ -23,7 +23,7 @@ const nunito = Nunito({
 
 const TITLE = "또봄 | 토익 단어장";
 const DESCRIPTION =
-  "산책하듯 하루에 조금씩, 토익 단어를 문제로 풀며 외우는 단어장";
+  "저절로 외워지는 토익 단어. 하루에 조금씩 문제로 풀며 외워요.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tto-bom.vercel.app"),

@@ -1,0 +1,27 @@
+.grammar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--sky);
+  line-height: 1.5;
+}
+
+.item {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.name {
+  flex-shrink: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.value {
+  font-size: 16px;
+  font-weight: 700;
+}

@@ -3,6 +3,7 @@ import button from "@/components/ui/button.module.css";
 import { Icon } from "@/components/ui/Icon";
 import { PosTag } from "@/components/words/PosTag";
 import { Pronunciation } from "@/components/words/Pronunciation";
+import { WordGrammar } from "@/components/words/WordGrammar";
 import { WordUsages } from "@/components/words/WordUsages";
 import { speak } from "@/lib/speak";
 import { getUsages, splitExample, type Word } from "@/lib/words";
@@ -25,7 +26,7 @@ export function IntroCard({ word, onNext, onKnown }: Props) {
     <>
       <div className={question.body}>
         <QuestionTitle>새로운 단어예요</QuestionTitle>
-        <article className={styles.card}>
+        <article className={`${styles.card} ${question.enter}`}>
           <div className={styles.wordRow}>
             <div>
               <h2 className={styles.word} lang="en">
@@ -45,6 +46,7 @@ export function IntroCard({ word, onNext, onKnown }: Props) {
             <PosTag pos={word.pos} />
             {word.meaning}
           </p>
+          <WordGrammar wordId={word.id} />
           <div className={styles.example}>
             <p className={styles.sentence} lang="en">
               {before}

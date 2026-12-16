@@ -1,5 +1,10 @@
 import { useState } from "react";
 import button from "@/components/ui/button.module.css";
+import {
+  playCorrectSound,
+  playMatchSound,
+  playWrongSound,
+} from "@/lib/effects";
 import { shuffle } from "@/lib/quiz";
 import { speak } from "@/lib/speak";
 import { getShortMeaning, type Word } from "@/lib/words";
@@ -41,7 +46,13 @@ export function MatchQuestion({ words, onNext }: Props) {
     }
     if (picked.id === word.id) {
       setMatched((ids) => new Set(ids).add(word.id));
+      if (matched.size + 1 === words.length) {
+        playCorrectSound(1);
+      } else {
+        playMatchSound();
+      }
     } else {
+      playWrongSound();
       setWrongPair([picked, next]);
     }
     setPicked(null);
@@ -68,7 +79,7 @@ export function MatchQuestion({ words, onNext }: Props) {
     <>
       <div className={question.body}>
         <QuestionTitle>짝을 맞춰 보세요</QuestionTitle>
-        <div className={styles.columns}>
+        <div className={`${styles.columns} ${question.enter}`}>
           <ul className={styles.column}>
             {columns.word.map((word) => renderTile("word", word))}
           </ul>

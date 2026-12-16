@@ -35,16 +35,54 @@
   box-shadow: 0 5px 0 var(--blue-deep);
 }
 
+.tile:active:not(:disabled) {
+  box-shadow:
+    0 1px 0 var(--shade),
+    0 0 0 2px var(--track);
+  transform: translateY(4px);
+}
+
 .tile.wrong {
-  background: #ffd9b8;
+  background: #ffd0a8;
   box-shadow: 0 5px 0 #e0a672;
+  animation: shake 420ms linear;
 }
 
 .tile:disabled {
-  background: var(--mint-pale);
+  background: #b4efd0;
   box-shadow: none;
-  color: #3d6b58;
+  color: #2c5a46;
   cursor: default;
+  animation: pop 420ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.86);
+  }
+
+  55% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-7px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile.wrong,
+  .tile:disabled {
+    animation: none;
+  }
 }
 
 .status {

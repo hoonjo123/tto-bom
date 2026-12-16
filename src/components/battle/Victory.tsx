@@ -5,5 +5,5 @@ import { Fireworks } from "./Fireworks";
 export function Victory() {
   useEffect(() => playVictorySound(), []);
 
-  return <Fireworks />;
+  return <Fireworks hasBursts />;
 }

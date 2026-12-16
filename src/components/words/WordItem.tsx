@@ -5,6 +5,7 @@ import { formatDate } from "@/lib/date";
 import { isLearned, isMastered, type Progress } from "@/lib/progress";
 import { speak } from "@/lib/speak";
 import { getUsages, type Word } from "@/lib/words";
+import { WordGrammar } from "./WordGrammar";
 import { WordUsages } from "./WordUsages";
 import styles from "./WordItem.module.css";
 
@@ -46,6 +47,7 @@ export const WordItem = memo(function WordItem({
         <div className={styles.detail}>
           <p lang="en">{word.example}</p>
           <p className={styles.translation}>{word.exampleKo}</p>
+          <WordGrammar wordId={word.id} />
           <WordUsages usages={getUsages(word.id)} />
           <div className={styles.actions}>
             <NoteButton wordId={word.id} />

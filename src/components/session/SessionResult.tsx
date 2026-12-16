@@ -8,6 +8,7 @@ import button from "@/components/ui/button.module.css";
 import type { MonsterKind } from "@/lib/monster";
 import { requestWalk } from "@/lib/walk";
 import { getShortMeaning, type Word } from "@/lib/words";
+import { Finish } from "./Finish";
 import { QuestionTitle } from "./QuestionTitle";
 import question from "./question.module.css";
 import styles from "./SessionResult.module.css";
@@ -40,10 +41,10 @@ export function SessionResult({
 
   return (
     <main className={styles.page}>
-      {beatenMonster && <Victory />}
+      {beatenMonster ? <Victory /> : <Finish />}
       <div className={question.body}>
         <div className={styles.header}>
-          <div className={styles.figures}>
+          <div className={`${styles.figures} ${styles.cheering}`}>
             <Tomi pose="happy" width={beatenMonster ? 140 : 168} />
             {beatenMonster && (
               <Monster kind={beatenMonster} mood="beaten" width={130} />

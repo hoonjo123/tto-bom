@@ -1,4 +1,6 @@
-const STORAGE_KEY = "ttobom:music";
+import { getAudioContext, openAudioContext } from "./audioContext";
+import { createSwitch } from "./switch";
+
 const BATTLE_MUSIC_URL = "/sounds/battle.mp3";
 const VICTORY_SOUND_URL = "/sounds/victory.mp3";
 const LOOP_START = 0.15;
@@ -8,34 +10,13 @@ const DUCKED_VOLUME = 0.07;
 const VICTORY_VOLUME = 0.5;
 const FADE_SECONDS = 0.25;
 
-const listeners = new Set<() => void>();
 const buffers = new Map<string, Promise<AudioBuffer>>();
-let isOn: boolean | null = null;
 let isWanted = false;
 let isDucked = false;
-let context: AudioContext | null = null;
 let gain: GainNode | null = null;
 let source: AudioBufferSourceNode | null = null;
 
-function readIsOn(): boolean {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) !== "off";
-  } catch {
-    return true;
-  }
-}
-
-export function getIsMusicOn(): boolean {
-  isOn ??= readIsOn();
-  return isOn;
-}
-
-export function subscribeMusic(listener: () => void) {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
-}
+export const musicSwitch = createSwitch("ttobom:music");
 
 async function fetchBuffer(
   target: AudioContext,
@@ -63,13 +44,14 @@ async function loadBuffer(
 }
 
 function getTargetVolume(): number {
-  if (!isWanted || !getIsMusicOn()) {
+  if (!isWanted || !musicSwitch.getIsOn()) {
     return 0;
   }
   return isDucked ? DUCKED_VOLUME : VOLUME;
 }
 
 function fadeToTarget() {
+  const context = getAudioContext();
   if (context && gain) {
     gain.gain.setTargetAtTime(
       getTargetVolume(),
@@ -80,26 +62,18 @@ function fadeToTarget() {
 }
 
 function stopSource() {
+  const context = getAudioContext();
   if (context && source) {
     source.stop(context.currentTime + FADE_SECONDS * 2);
     source = null;
   }
 }
 
-function openContext(): AudioContext | null {
-  if (!("AudioContext" in window)) {
-    return null;
-  }
-  context ??= new AudioContext();
-  void context.resume();
-  return context;
-}
-
 async function play() {
-  if (!isWanted || !getIsMusicOn()) {
+  if (!isWanted || !musicSwitch.getIsOn()) {
     return;
   }
-  const target = openContext();
+  const target = openAudioContext();
   if (!target) {
     return;
   }
@@ -110,7 +84,7 @@ async function play() {
   }
   void loadBuffer(target, VICTORY_SOUND_URL);
   const music = await loadBuffer(target, BATTLE_MUSIC_URL);
-  if (music && !source && isWanted && getIsMusicOn()) {
+  if (music && !source && isWanted && musicSwitch.getIsOn()) {
     source = target.createBufferSource();
     source.buffer = music;
     source.loop = true;
@@ -123,6 +97,7 @@ async function play() {
 }
 
 function pauseWhenHidden() {
+  const context = getAudioContext();
   if (document.visibilityState === "hidden") {
     void context?.suspend();
   } else {
@@ -143,7 +118,7 @@ export function startBattleMusic() {
 }
 
 export function playVictorySound() {
-  const target = getIsMusicOn() ? openContext() : null;
+  const target = musicSwitch.getIsOn() ? openAudioContext() : null;
   if (!target) {
     return;
   }
@@ -169,18 +144,11 @@ export function playVictorySound() {
 }
 
 export function toggleMusic() {
-  isOn = !getIsMusicOn();
-  listeners.forEach((listener) => listener());
-  if (isOn) {
+  if (musicSwitch.toggle()) {
     void play();
   } else {
     fadeToTarget();
     stopSource();
-  }
-  try {
-    window.localStorage.setItem(STORAGE_KEY, isOn ? "on" : "off");
-  } catch {
-    return;
   }
 }
 

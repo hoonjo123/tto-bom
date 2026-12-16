@@ -1,0 +1,40 @@
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 66px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.track {
+  width: 58px;
+  height: 34px;
+  padding: 4px;
+  border-radius: 17px;
+  background: #8fa9b8;
+  transition: background 180ms ease-out;
+}
+
+.knob {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 180ms ease-out;
+}
+
+.setting[aria-checked="true"] .track {
+  background: var(--blue-deep);
+}
+
+.setting[aria-checked="true"] .knob {
+  transform: translateX(24px);
+}

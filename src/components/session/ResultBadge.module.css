@@ -1,0 +1,61 @@
+.badge {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #ffffff;
+  animation: pop 520ms cubic-bezier(0.3, 1.7, 0.5, 1) 100ms backwards;
+}
+
+.correct {
+  background: #1f8a5b;
+}
+
+.wrong {
+  background: #b8662b;
+}
+
+.spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: spark 720ms ease-out 180ms;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes spark {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateX(8px) scale(1);
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(var(--distance)) scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge,
+  .spark {
+    animation: none;
+  }
+}

@@ -104,7 +104,7 @@ function draw(
   context.fill();
 }
 
-export function Fireworks() {
+export function Fireworks({ hasBursts }: { hasBursts: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -124,7 +124,7 @@ export function Fireworks() {
     context.scale(ratio, ratio);
 
     const particles = [
-      ...createSparks(width, height),
+      ...(hasBursts ? createSparks(width, height) : []),
       ...createPapers(width, height),
     ];
     const startedAt = performance.now();
@@ -145,7 +145,7 @@ export function Fireworks() {
     };
     frame = requestAnimationFrame(render);
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [hasBursts]);
 
   return <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />;
 }

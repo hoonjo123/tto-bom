@@ -22,6 +22,27 @@
   align-items: flex-end;
 }
 
+.cheering > svg:first-child {
+  transform-origin: 50% 100%;
+  animation: cheer 700ms ease-in-out 3;
+}
+
+@keyframes cheer {
+  30% {
+    transform: translateY(-16px) scale(0.97, 1.04);
+  }
+
+  60% {
+    transform: translateY(0) scale(1.05, 0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cheering > svg:first-child {
+    animation: none;
+  }
+}
+
 .list {
   margin-top: 24px;
   padding: 6px 18px;

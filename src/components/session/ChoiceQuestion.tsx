@@ -5,21 +5,27 @@ import { NoteButton } from "@/components/notes/NoteButton";
 import button from "@/components/ui/button.module.css";
 import { Icon } from "@/components/ui/Icon";
 import { Pronunciation } from "@/components/words/Pronunciation";
+import { playCorrectSound, playWrongSound } from "@/lib/effects";
 import { MONSTER_NAMES } from "@/lib/monster";
 import type { ChoiceType, Question } from "@/lib/quiz";
 import { speak } from "@/lib/speak";
 import { getShortMeaning, splitExample, type Word } from "@/lib/words";
 import { QuestionTitle } from "./QuestionTitle";
+import { ResultBadge } from "./ResultBadge";
 import question from "./question.module.css";
 import styles from "./ChoiceQuestion.module.css";
 
 type Props = {
   question: Extract<Question, { kind: "choice" }>;
   battle?: Battle;
+  streak: number;
   onNext: (isCorrect: boolean) => void;
   onWrong: () => void;
   onStopListening: () => void;
 };
+
+const SPEAK_DELAY_MS = 480;
+const MIN_SHOWN_STREAK = 3;
 
 const TITLES: Record<ChoiceType, string> = {
   meaning: "무슨 뜻일까요?",
@@ -105,6 +111,7 @@ function Prompt({ type, word, isChecked, picked }: {
 export function ChoiceQuestion({
   question: { type, word, options },
   battle,
+  streak,
   onNext,
   onWrong,
   onStopListening,
@@ -113,12 +120,24 @@ export function ChoiceQuestion({
   const [isChecked, setIsChecked] = useState(false);
   const isCorrect = picked?.id === word.id;
   const isKorean = type === "meaning";
+  const nextStreak = streak + 1;
 
   useEffect(() => {
     if (type === "listen") {
       speak(word.word);
     }
   }, [type, word]);
+
+  useEffect(() => {
+    if (!isChecked || type === "listen") {
+      return;
+    }
+    const timer = setTimeout(
+      () => speak(type === "blank" ? word.example : word.word),
+      SPEAK_DELAY_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [isChecked, type, word]);
 
   const pick = (option: Word) => {
     setPicked(option);
@@ -129,11 +148,11 @@ export function ChoiceQuestion({
 
   const check = () => {
     setIsChecked(true);
-    if (!isCorrect) {
+    if (isCorrect) {
+      playCorrectSound(nextStreak);
+    } else {
+      playWrongSound();
       onWrong();
-    }
-    if (type !== "listen") {
-      speak(type === "blank" ? word.example : word.word);
     }
   };
 
@@ -157,7 +176,7 @@ export function ChoiceQuestion({
           />
         )}
         <QuestionTitle>{TITLES[type]}</QuestionTitle>
-        <div className={styles.prompt}>
+        <div className={`${styles.prompt} ${question.enter}`}>
           {!battle && (
             <Tomi pose="read" width={104} className={styles.rabbit} />
           )}
@@ -171,7 +190,7 @@ export function ChoiceQuestion({
           </div>
         </div>
         <fieldset
-          className={isKorean && !battle ? styles.meanings : styles.options}
+          className={`${isKorean && !battle ? styles.meanings : styles.options} ${question.enter}`}
           disabled={isChecked}
           lang={isKorean ? undefined : "en"}
         >
@@ -199,14 +218,24 @@ export function ChoiceQuestion({
         <div className={question.footerInner}>
           <div role="status">
             {isChecked && (
-              <div className={styles.result}>
+              <div className={`${styles.result} ${battle ? styles.compact : ""}`}>
                 {!battle && (
-                  <Tomi pose={isCorrect ? "happy" : "comfort"} width={84} />
+                  <Tomi
+                    pose={isCorrect ? "happy" : "comfort"}
+                    width={84}
+                    className={isCorrect ? styles.jumping : ""}
+                  />
                 )}
                 <div className={styles.resultText}>
                   <strong className={styles.resultTitle}>
+                    <ResultBadge isCorrect={isCorrect} />
                     {getResultTitle(isCorrect, battle)}
                   </strong>
+                  {isCorrect && nextStreak >= MIN_SHOWN_STREAK && (
+                    <span className={styles.streak}>
+                      {nextStreak}번 연속 정답!
+                    </span>
+                  )}
                   <p>
                     <b lang="en">{word.word}</b> {word.meaning}
                   </p>
