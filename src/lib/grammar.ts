@@ -21,41 +21,44 @@ type Grammar =
       plural?: string;
     };
 
-export type GrammarItem = {
+type WordForm = {
   name: string;
   value: string;
-  isEnglish: boolean;
 };
 
-const COUNTABILITY_LABELS: Record<Countability, string> = {
-  countable: "가산명사",
-  uncountable: "불가산명사",
-  both: "가산·불가산 둘 다",
-  mostlyPlural: "가산명사, 주로 복수형",
-  pluralOnly: "항상 복수형",
-  sameForm: "단수·복수 같은 형태",
+export type WordGrammar = {
+  tags: string[];
+  forms: WordForm[];
+};
+
+const COUNTABILITY_TAGS: Record<Countability, string[]> = {
+  countable: ["가산"],
+  uncountable: ["불가산"],
+  both: ["가산", "불가산"],
+  mostlyPlural: ["가산", "주로 복수형"],
+  pluralOnly: ["항상 복수형"],
+  sameForm: ["단수·복수 같은 형태"],
 };
 
 const grammarById = grammarData as Partial<Record<string, Grammar>>;
 
-export function getGrammarItems(wordId: number): GrammarItem[] {
+export function getWordGrammar(wordId: number): WordGrammar | null {
   const grammar = grammarById[wordId];
   if (!grammar) {
-    return [];
+    return null;
   }
   if (grammar.kind === "verb") {
-    return [
-      { name: "과거", value: grammar.past, isEnglish: true },
-      { name: "과거분사", value: grammar.participle, isEnglish: true },
-      { name: "진행형", value: grammar.progressive, isEnglish: true },
-    ];
+    return {
+      tags: [],
+      forms: [
+        { name: "과거", value: grammar.past },
+        { name: "과거분사", value: grammar.participle },
+        { name: "진행형", value: grammar.progressive },
+      ],
+    };
   }
-  const kind = {
-    name: "종류",
-    value: COUNTABILITY_LABELS[grammar.countability],
-    isEnglish: false,
+  return {
+    tags: COUNTABILITY_TAGS[grammar.countability],
+    forms: grammar.plural ? [{ name: "복수형", value: grammar.plural }] : [],
   };
-  return grammar.plural
-    ? [kind, { name: "복수형", value: grammar.plural, isEnglish: true }]
-    : [kind];
 }

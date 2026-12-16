@@ -1,22 +1,34 @@
-import { getGrammarItems } from "@/lib/grammar";
+import { getWordGrammar } from "@/lib/grammar";
 import styles from "./WordGrammar.module.css";
 
-export function WordGrammar({ wordId }: { wordId: number }) {
-  const items = getGrammarItems(wordId);
+const UNCOUNTABLE = "불가산";
 
-  if (items.length === 0) {
+export function WordGrammar({ wordId }: { wordId: number }) {
+  const grammar = getWordGrammar(wordId);
+
+  if (!grammar) {
     return null;
   }
   return (
-    <dl className={styles.grammar}>
-      {items.map(({ name, value, isEnglish }) => (
-        <div key={name} className={styles.item}>
-          <dt className={styles.name}>{name}</dt>
-          <dd className={styles.value} lang={isEnglish ? "en" : undefined}>
-            {value}
-          </dd>
-        </div>
+    <div className={styles.grammar}>
+      {grammar.tags.length > 0 && (
+        <ul className={styles.tags}>
+          {grammar.tags.map((tag) => (
+            <li
+              key={tag}
+              className={`${styles.tag} ${tag === UNCOUNTABLE ? styles.uncountable : ""}`}
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )}
+      {grammar.forms.map(({ name, value }) => (
+        <p key={name} className={styles.form}>
+          <span className={styles.name}>{name}</span>
+          <b lang="en">{value}</b>
+        </p>
       ))}
-    </dl>
+    </div>
   );
 }

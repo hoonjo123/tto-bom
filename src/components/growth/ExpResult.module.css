@@ -2,7 +2,7 @@
   margin-top: 18px;
   padding: 16px 18px;
   border-radius: 22px;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 0 0 2px var(--outline);
 }
 

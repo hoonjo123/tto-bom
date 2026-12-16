@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Gothic_A1, Jua, Nunito } from "next/font/google";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { AppShell } from "@/components/layout/AppShell";
+import { ThemeSync } from "@/components/theme/ThemeSync";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const jua = Jua({
@@ -47,9 +49,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ko"
+      data-theme="light"
+      suppressHydrationWarning
       className={`${jua.variable} ${gothic.variable} ${nunito.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
+        <ThemeSync />
         <AuthProvider>
           <AppShell>{children}</AppShell>
         </AuthProvider>

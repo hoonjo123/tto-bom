@@ -8,7 +8,7 @@
   width: 100%;
   padding: 18px max(20px, calc((100% - 480px) / 2)) 14px;
   border-radius: 0 0 22px 22px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .summary {
@@ -50,12 +50,12 @@
 
 .progress::-webkit-progress-value {
   border-radius: 6px;
-  background: var(--blue);
+  background: var(--bar);
 }
 
 .progress::-moz-progress-bar {
   border-radius: 6px;
-  background: var(--blue);
+  background: var(--bar);
 }
 
 .count {

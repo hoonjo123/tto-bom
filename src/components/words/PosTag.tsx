@@ -8,5 +8,14 @@ const COLORS: Record<string, string> = {
 };
 
 export function PosTag({ pos }: { pos: string }) {
-  return <span className={`${styles.tag} ${COLORS[pos] ?? ""}`}>{pos}</span>;
+  return (
+    <span
+      className={`${styles.tag} ${COLORS[pos] ?? ""}`}
+      role="img"
+      aria-label={pos}
+      title={pos}
+    >
+      {pos[0]}
+    </span>
+  );
 }

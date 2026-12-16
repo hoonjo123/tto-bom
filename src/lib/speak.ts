@@ -40,6 +40,15 @@ function pickMixedAccent(text: string): Accent {
   return accent;
 }
 
+export function stopSpeaking() {
+  if (!canSpeak()) {
+    return;
+  }
+  current = null;
+  window.speechSynthesis.cancel();
+  duckMusic(false);
+}
+
 export function speak(text: string) {
   if (!canSpeak()) {
     return;

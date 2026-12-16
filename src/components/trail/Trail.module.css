@@ -20,7 +20,7 @@
   width: 152px;
   padding: 11px 10px 10px;
   border-radius: 20px;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 5px 0 var(--shade);
   color: var(--ink-soft);
   font-size: 15px;
@@ -64,7 +64,7 @@
 
 .today {
   width: 200px;
-  box-shadow: 0 5px 0 #8fcbe4;
+  box-shadow: 0 5px 0 var(--shade);
 }
 
 .today .signTitle {
@@ -102,8 +102,8 @@
 
 .open,
 .locked {
-  background: #ffffff;
-  box-shadow: 0 5px 0 #a9cfdf;
+  background: var(--surface);
+  box-shadow: 0 5px 0 var(--stone-edge);
 }
 
 .locked {
@@ -206,9 +206,9 @@
   gap: 1px;
   width: max-content;
   padding: 10px 16px 11px;
-  border: 3px solid #2b5f7d;
+  border: 3px solid var(--line);
   border-radius: 22px;
-  background: #ffffff;
+  background: var(--surface);
   font-size: 14px;
   pointer-events: none;
   transform: translateY(-50%);
@@ -223,10 +223,10 @@
   top: 50%;
   width: 14px;
   height: 14px;
-  border: solid #2b5f7d;
+  border: solid var(--line);
   border-width: 0 0 3px 3px;
   border-radius: 0 0 0 4px;
-  background: #ffffff;
+  background: var(--surface);
   content: "";
 }
 

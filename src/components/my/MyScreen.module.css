@@ -24,7 +24,7 @@
   justify-content: space-between;
   padding: 10px 10px 10px 16px;
   border-radius: 18px;
-  background: #ffffff;
+  background: var(--surface);
   font-size: 16px;
   font-weight: 700;
 }

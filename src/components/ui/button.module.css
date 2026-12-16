@@ -13,14 +13,19 @@
   min-height: 60px;
   padding: 0 20px;
   border-radius: 20px;
-  background: var(--ink);
-  color: #ffffff;
+  background: var(--button);
+  color: var(--button-ink);
   font-size: 20px;
 }
 
 .primary:disabled {
-  background: #d8e6ed;
+  background: var(--disabled);
   color: var(--ink-soft);
+  cursor: default;
+}
+
+.secondary:disabled {
+  opacity: 0.4;
   cursor: default;
 }
 

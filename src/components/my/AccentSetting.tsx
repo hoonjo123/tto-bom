@@ -9,7 +9,7 @@ import {
   type AccentChoice,
 } from "@/lib/accent";
 import { getAvailableAccents, speak, subscribeVoices } from "@/lib/speak";
-import styles from "./AccentSetting.module.css";
+import { OptionGroup } from "./OptionGroup";
 
 const SAMPLE = "The meeting starts at nine in the morning.";
 
@@ -44,31 +44,19 @@ export function AccentSetting() {
     speak(SAMPLE);
   };
 
+  const note =
+    availableCount === 0
+      ? "이 기기에서는 발음을 고를 수 없어요."
+      : `이 기기에는 ${missing.map(({ label }) => label).join(", ")} 발음이 없어요.`;
+
   return (
-    <fieldset className={styles.setting}>
-      <legend className={styles.title}>영어 발음</legend>
-      <div className={styles.options}>
-        {options.map(({ id, label, isDisabled }) => (
-          <label key={id} className={styles.option}>
-            <input
-              className={styles.radio}
-              type="radio"
-              name="accent"
-              checked={choice === id}
-              disabled={isDisabled}
-              onChange={() => change(id)}
-            />
-            {label}
-          </label>
-        ))}
-      </div>
-      {missing.length > 0 && (
-        <p className={styles.note}>
-          {availableCount === 0
-            ? "이 기기에서는 발음을 고를 수 없어요."
-            : `이 기기에는 ${missing.map(({ label }) => label).join(", ")} 발음이 없어요.`}
-        </p>
-      )}
-    </fieldset>
+    <OptionGroup
+      title="영어 발음"
+      name="accent"
+      options={options}
+      value={choice}
+      note={missing.length > 0 ? note : undefined}
+      onChange={change}
+    />
   );
 }

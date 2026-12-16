@@ -3,7 +3,7 @@
   padding: 14px 16px 16px;
   border: none;
   border-radius: 18px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .title {
@@ -17,7 +17,7 @@
 .options {
   clear: both;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(var(--columns), 1fr);
   gap: 6px;
 }
 

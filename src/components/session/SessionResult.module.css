@@ -47,7 +47,7 @@
   margin-top: 24px;
   padding: 6px 18px;
   border-radius: 22px;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 0 0 2px var(--outline);
   list-style: none;
 }
@@ -75,6 +75,6 @@
 }
 
 .mistake {
-  color: #8a5424;
+  color: var(--mistake);
   font-size: 14px;
 }

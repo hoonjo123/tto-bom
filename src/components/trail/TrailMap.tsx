@@ -1,5 +1,6 @@
 import { memo } from "react";
 import { Ambush } from "@/components/battle/Ambush";
+import { useIsDark } from "@/components/theme/useIsDark";
 import {
   getPointOnPath,
   toPath,
@@ -32,12 +33,12 @@ const OUTER_PROP_X = { left: -88, right: TRAIL_WIDTH + 88 };
 const AMBUSH_WIDTH = 92;
 const BUBBLE_OFFSET = 42;
 
-function getChapters(nodes: TrailNode[]): Chapter[] {
+function getChapters(nodes: TrailNode[], isDark: boolean): Chapter[] {
   const starts = nodes.flatMap((node, index) =>
     index === 0 || nodes[index - 1].chapter !== node.chapter ? [index] : [],
   );
   return starts.map((start, index) => ({
-    theme: getTheme(nodes[start].chapter),
+    theme: getTheme(nodes[start].chapter, isDark),
     start,
     end: starts[index + 1] ?? nodes.length,
   }));
@@ -45,7 +46,7 @@ function getChapters(nodes: TrailNode[]): Chapter[] {
 
 function Footprints({ points }: { points: Point[] }) {
   return (
-    <g fill="#7cc6e4">
+    <g fill="var(--footprint)">
       {points.slice(1).flatMap((point, index) =>
         FOOTPRINT_POSITIONS.map((position) => {
           const { x, y, angle } = getPointOnPath(points[index], point, position);
@@ -69,10 +70,11 @@ type SceneryProps = {
   point: Point;
   index: number;
   hasMascot: boolean;
+  isDark: boolean;
 };
 
-function Scenery({ node, point, index, hasMascot }: SceneryProps) {
-  const { patch, props, details, detailPath } = getTheme(node.chapter);
+function Scenery({ node, point, index, hasMascot, isDark }: SceneryProps) {
+  const { patch, props, details, detailPath } = getTheme(node.chapter, isDark);
   const side = point.x < TRAIL_WIDTH / 2 ? "right" : "left";
   const Prop = props[index % props.length];
   const OuterProp = props[(index + 1) % props.length];
@@ -120,11 +122,12 @@ export const TrailMap = memo(function TrailMap({
   mascotIndex,
   height,
 }: Props) {
+  const isDark = useIsDark();
   const start = { x: points[0].x, y: height + EDGE };
   const last = points[points.length - 1];
   const route = [start, ...points, { x: last.x, y: -EDGE }];
   const walkedPoints = route.slice(0, mascotIndex + 2);
-  const chapters = getChapters(nodes);
+  const chapters = getChapters(nodes, isDark);
   const borders = chapters
     .slice(1)
     .map((chapter) => ({ from: points[chapter.start - 1], to: points[chapter.start] }));
@@ -165,6 +168,7 @@ export const TrailMap = memo(function TrailMap({
           point={points[index]}
           index={index}
           hasMascot={index === mascotIndex}
+          isDark={isDark}
         />
       ))}
       {chapters.map(({ theme, start: first, end }) => {
@@ -176,7 +180,7 @@ export const TrailMap = memo(function TrailMap({
           </g>
         );
       })}
-      <path d={toPath(walkedPoints)} stroke="#c9ecfa" strokeWidth={52} />
+      <path d={toPath(walkedPoints)} stroke="var(--walked)" strokeWidth={52} />
       {borders.map(({ from, to }) => (
         <Bridge key={from.y} from={from} to={to} />
       ))}

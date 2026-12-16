@@ -1,7 +1,7 @@
 .card {
   padding: 18px 16px 14px;
   border-radius: 22px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .current {
@@ -47,6 +47,10 @@
 .locked svg {
   filter: brightness(0);
   opacity: 0.14;
+}
+
+[data-theme="dark"] .locked svg {
+  filter: brightness(0) invert(1);
 }
 
 .stages li {

@@ -1,15 +1,17 @@
 .tag {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
   margin-right: 7px;
-  padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: 50%;
   background: #e4ecf0;
   color: #3c5664;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.5;
-  white-space: nowrap;
-  vertical-align: 0.15em;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: 0.08em;
 }
 
 .noun {
@@ -30,4 +32,29 @@
 .adverb {
   background: #e7e0fc;
   color: #55409c;
+}
+
+[data-theme="dark"] .tag {
+  background: #3a4f5c;
+  color: #dbe7ee;
+}
+
+[data-theme="dark"] .noun {
+  background: #24566f;
+  color: #cdeefc;
+}
+
+[data-theme="dark"] .verb {
+  background: #703c36;
+  color: #ffdcd6;
+}
+
+[data-theme="dark"] .adjective {
+  background: #255a42;
+  color: #cbf3df;
+}
+
+[data-theme="dark"] .adverb {
+  background: #4b3f80;
+  color: #e4dcff;
 }

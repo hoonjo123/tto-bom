@@ -20,9 +20,9 @@ export function Bridge({ from, to }: Props) {
 
   return (
     <>
-      <path d={getWave(y)} stroke="#ffffff" strokeWidth={66} />
-      <path d={getWave(y)} stroke="#a3def6" strokeWidth={52} />
-      <g stroke="#d6f2fd" strokeWidth={4}>
+      <path d={getWave(y)} stroke="var(--shore)" strokeWidth={66} />
+      <path d={getWave(y)} stroke="var(--river)" strokeWidth={52} />
+      <g stroke="var(--ripple)" strokeWidth={4}>
         {RIPPLES.map((ripple, index) => (
           <path
             key={ripple}

@@ -1,7 +1,8 @@
 .grammar {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 18px;
+  gap: 6px 16px;
+  align-items: center;
   margin-top: 12px;
   padding: 10px 14px;
   border-radius: 14px;
@@ -9,10 +10,32 @@
   line-height: 1.5;
 }
 
-.item {
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.tag {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.uncountable {
+  background: #ffd9b8;
+  color: #6f3d12;
+}
+
+.form {
   display: flex;
   gap: 6px;
   align-items: baseline;
+  font-size: 16px;
 }
 
 .name {
@@ -21,7 +44,7 @@
   font-size: 14px;
 }
 
-.value {
-  font-size: 16px;
-  font-weight: 700;
+[data-theme="dark"] .uncountable {
+  background: #70472a;
+  color: #ffe0c6;
 }

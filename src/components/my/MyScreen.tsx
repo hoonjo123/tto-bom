@@ -16,6 +16,7 @@ import { words } from "@/lib/words";
 import { AccentSetting } from "./AccentSetting";
 import { Calendar } from "./Calendar";
 import { EffectSetting } from "./EffectSetting";
+import { ThemeSetting } from "./ThemeSetting";
 import styles from "./MyScreen.module.css";
 
 function getModeText(plan: Plan | null): string {
@@ -50,6 +51,7 @@ export function MyScreen() {
       />
       <AccentSetting />
       <EffectSetting />
+      <ThemeSetting />
       <div className={styles.row}>
         <span>{getModeText(plan)}</span>
         <Link className={button.secondary} href="/plan">

@@ -1,7 +1,7 @@
 .calendar {
   padding: 6px 10px 16px;
   border-radius: 22px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .header {
@@ -68,7 +68,7 @@
 }
 
 .some {
-  background: #b9e6f8;
+  background: var(--blue-soft);
 }
 
 .many {

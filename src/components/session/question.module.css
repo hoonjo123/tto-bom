@@ -52,13 +52,13 @@
 }
 
 .correct {
-  background: #b4efd0;
-  box-shadow: 0 -5px 0 #74cfa1;
+  background: var(--correct-pale);
+  box-shadow: 0 -5px 0 var(--correct-edge);
 }
 
 .wrong {
-  background: #ffe0c4;
-  box-shadow: 0 -5px 0 #efb889;
+  background: var(--wrong-pale);
+  box-shadow: 0 -5px 0 var(--wrong-edge);
 }
 
 .enter {

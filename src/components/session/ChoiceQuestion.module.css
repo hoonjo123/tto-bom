@@ -15,7 +15,7 @@
   margin-bottom: 16px;
   padding: 16px;
   border-radius: 22px 22px 22px 6px;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 0 0 2px var(--outline);
 }
 
@@ -56,7 +56,7 @@
   display: inline-block;
   min-width: 92px;
   padding: 0 4px;
-  border-bottom: 3px solid var(--blue-deep);
+  border-bottom: 3px solid var(--bar);
   font-weight: 800;
   line-height: 1.35;
   text-align: center;
@@ -109,7 +109,7 @@
   padding: 8px 10px;
   border: none;
   border-radius: 20px;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow:
     0 5px 0 var(--shade),
     0 0 0 2px var(--track);
@@ -136,16 +136,16 @@
 }
 
 .option.optionCorrect {
-  background: #8fe0b6;
+  background: var(--correct);
   box-shadow:
-    0 5px 0 #4fae80,
-    0 0 0 5px rgb(143 224 182 / 45%);
+    0 5px 0 var(--correct-deep),
+    0 0 0 5px var(--correct-ring);
   animation: pop 480ms cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
 .option.optionWrong {
-  background: #ffd0a8;
-  box-shadow: 0 5px 0 #e0a672;
+  background: var(--wrong);
+  box-shadow: 0 5px 0 var(--wrong-deep);
   animation: shake 420ms linear;
 }
 
@@ -190,8 +190,8 @@
   align-self: flex-start;
   padding: 3px 12px;
   border-radius: 999px;
-  background: var(--ink);
-  color: #ffffff;
+  background: var(--button);
+  color: var(--button-ink);
   font-family: var(--font-title);
   font-size: 16px;
   animation: pop 480ms cubic-bezier(0.3, 1.6, 0.5, 1) 180ms backwards;

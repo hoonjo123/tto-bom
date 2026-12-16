@@ -7,7 +7,7 @@
   padding: 10px 16px;
   border: none;
   border-radius: 18px;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--ink);
   font-size: 16px;
   font-weight: 700;
@@ -32,7 +32,7 @@
 }
 
 .setting[aria-checked="true"] .track {
-  background: var(--blue-deep);
+  background: var(--bar-ink);
 }
 
 .setting[aria-checked="true"] .knob {

@@ -23,7 +23,7 @@
   gap: 12px;
   padding: 16px;
   border-radius: 20px;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 5px 0 var(--shade);
   font-size: 15px;
   line-height: 1.6;

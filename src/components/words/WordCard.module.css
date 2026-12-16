@@ -4,7 +4,7 @@
   margin-top: 20px;
   padding: 24px 22px;
   border-radius: 26px;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 0 0 2px var(--outline);
 }
 
@@ -46,7 +46,7 @@
 
 .target {
   border-radius: 6px;
-  background: #bfe9fb;
+  background: var(--mark);
   color: inherit;
   font-weight: 800;
 }
@@ -56,4 +56,17 @@
   color: var(--ink-soft);
   font-size: 16px;
   line-height: 1.6;
+}
+
+.sound {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: var(--blue-pale);
+  color: var(--ink);
 }

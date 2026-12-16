@@ -21,12 +21,12 @@
 
 .bar::-webkit-progress-value {
   border-radius: 6px;
-  background: var(--blue);
+  background: var(--bar);
 }
 
 .bar::-moz-progress-bar {
   border-radius: 6px;
-  background: var(--blue);
+  background: var(--bar);
 }
 
 .text {

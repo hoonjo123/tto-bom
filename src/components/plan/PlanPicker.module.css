@@ -34,16 +34,16 @@
   gap: 2px;
   padding: 14px 16px;
   border-radius: 20px;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 5px 0 var(--shade);
   font-size: 14px;
   cursor: pointer;
 }
 
 .mode:has(:checked) {
-  background: var(--ink);
-  box-shadow: 0 5px 0 #0b2536;
-  color: #ffffff;
+  background: var(--button);
+  box-shadow: 0 5px 0 var(--button-deep);
+  color: var(--button-ink);
 }
 
 .mode:has(:focus-visible) {
@@ -61,7 +61,7 @@
   margin: 24px 0;
   padding: 20px;
   border-radius: 22px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .infoTitle {
@@ -79,7 +79,7 @@
 }
 
 .infoList li::marker {
-  color: var(--blue-deep);
+  color: var(--bar-ink);
 }
 
 .warningTitle {
@@ -115,7 +115,7 @@
   align-items: baseline;
   padding: 18px 20px;
   border-radius: 22px;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 5px 0 var(--shade);
   cursor: pointer;
 }

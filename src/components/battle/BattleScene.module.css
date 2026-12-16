@@ -5,7 +5,7 @@
   margin-bottom: 12px;
   border-radius: 24px;
   overflow: hidden;
-  background: linear-gradient(var(--blue-pale) 58%, #cdeedd 58%);
+  background: linear-gradient(var(--blue-pale) 58%, var(--grass) 58%);
 }
 
 .hp {
@@ -13,7 +13,7 @@
   width: min(46%, 190px);
   padding: 6px 12px 9px;
   border-radius: 14px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .monsterHp {
@@ -53,12 +53,12 @@
 .bar {
   height: 100%;
   border-radius: 5px;
-  background: var(--blue);
+  background: var(--bar);
   transition: width 450ms ease-out 250ms;
 }
 
 .monsterHp .bar {
-  background: #f3ac62;
+  background: var(--monster-bar);
 }
 
 .monster {
