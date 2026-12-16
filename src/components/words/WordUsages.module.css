@@ -1,0 +1,69 @@
+.usages {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 2px solid var(--blue-pale);
+}
+
+.title {
+  color: var(--ink-soft);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+  list-style: none;
+}
+
+.usage {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sound {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blue-pale);
+  color: inherit;
+  cursor: pointer;
+}
+
+.word {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.word b {
+  margin-right: 8px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.example {
+  margin-top: 3px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.target {
+  border-radius: 5px;
+  background: #bfe9fb;
+  color: inherit;
+}
+
+.translation {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.6;
+}

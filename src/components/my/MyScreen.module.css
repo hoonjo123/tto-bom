@@ -1,0 +1,36 @@
+.heroTitle {
+  font-size: 18px;
+}
+
+.total {
+  color: var(--ink-soft);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.number {
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 10px 16px;
+  border-radius: 18px;
+  background: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.email {
+  min-width: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,62 @@
+.setting {
+  min-width: 0;
+  padding: 14px 16px 16px;
+  border: none;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.title {
+  float: left;
+  width: 100%;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.options {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 14px;
+  background: var(--sky);
+  font-family: var(--font-title);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.option:has(:checked) {
+  background: var(--blue);
+}
+
+.option:has(:disabled) {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--track);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.option:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.note {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}

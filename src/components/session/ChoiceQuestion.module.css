@@ -1,0 +1,168 @@
+.prompt {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  margin-top: 16px;
+}
+
+.rabbit {
+  flex-shrink: 0;
+}
+
+.bubble {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 16px;
+  padding: 16px;
+  border-radius: 22px 22px 22px 6px;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px var(--outline);
+}
+
+.bubble.plain {
+  margin-bottom: 0;
+  padding: 13px 16px;
+  border-radius: 22px;
+}
+
+.wordRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.word {
+  min-width: 0;
+  font-size: clamp(22px, 6.5vw, 30px);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.korean {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.sentence {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.blank {
+  display: inline-block;
+  min-width: 92px;
+  padding: 0 4px;
+  border-bottom: 3px solid var(--blue-deep);
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.translation {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.listen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto;
+  border: none;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 5px 0 var(--blue-deep);
+  color: var(--ink);
+}
+
+.options,
+.meanings {
+  display: grid;
+  gap: 15px 12px;
+  margin: 18px 0 12px;
+  border: none;
+}
+
+.options {
+  grid-template-columns: 1fr 1fr;
+}
+
+.legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.option {
+  min-width: 0;
+  min-height: 62px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow:
+    0 5px 0 var(--shade),
+    0 0 0 2px var(--track);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option[aria-pressed="true"] {
+  background: var(--blue);
+  box-shadow: 0 5px 0 var(--blue-deep);
+}
+
+.option.optionCorrect {
+  background: #a5e5c6;
+  box-shadow: 0 5px 0 #5fb98e;
+}
+
+.option.optionWrong {
+  background: #ffd9b8;
+  box-shadow: 0 5px 0 #e0a672;
+}
+
+.result {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.result > svg {
+  flex-shrink: 0;
+}
+
+.result > button {
+  align-self: center;
+}
+
+.resultText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.resultTitle {
+  font-family: var(--font-title);
+  font-size: 23px;
+  font-weight: 400;
+}

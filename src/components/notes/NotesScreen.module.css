@@ -1,0 +1,9 @@
+.title {
+  font-size: 28px;
+}
+
+.description {
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.6;
+}

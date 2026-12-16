@@ -1,0 +1,22 @@
+.peeking {
+  animation: peek 4s ease-in-out infinite;
+}
+
+@keyframes peek {
+  0%,
+  12%,
+  100% {
+    transform: translateY(70px);
+  }
+
+  30%,
+  80% {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peeking {
+    animation: none;
+  }
+}

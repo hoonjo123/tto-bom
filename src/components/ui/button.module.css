@@ -1,0 +1,34 @@
+.primary,
+.secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  font-family: var(--font-title);
+  text-align: center;
+}
+
+.primary {
+  width: 100%;
+  min-height: 60px;
+  padding: 0 20px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.primary:disabled {
+  background: #d8e6ed;
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.secondary {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: var(--blue-pale);
+  color: var(--ink);
+  font-size: 16px;
+}

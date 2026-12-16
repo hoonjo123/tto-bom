@@ -1,0 +1,124 @@
+.scene {
+  position: relative;
+  flex-shrink: 0;
+  height: 168px;
+  margin-bottom: 12px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(var(--blue-pale) 58%, #cdeedd 58%);
+}
+
+.hp {
+  position: absolute;
+  width: min(46%, 190px);
+  padding: 6px 12px 9px;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.monsterHp {
+  top: 12px;
+  left: 12px;
+}
+
+.tomiHp {
+  right: 12px;
+  bottom: 12px;
+}
+
+.hpText {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hpText strong {
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.track {
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--track);
+}
+
+.bar {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--blue);
+  transition: width 450ms ease-out 250ms;
+}
+
+.monsterHp .bar {
+  background: #f3ac62;
+}
+
+.monster {
+  position: absolute;
+  top: 4px;
+  right: 14px;
+}
+
+.tomi {
+  position: absolute;
+  bottom: 4px;
+  left: 22px;
+}
+
+.attackRight {
+  animation: attack-right 450ms ease-in-out;
+}
+
+.attackLeft {
+  animation: attack-left 450ms ease-in-out;
+}
+
+.damaged {
+  animation: damaged 420ms linear 220ms;
+}
+
+@keyframes attack-right {
+  45% {
+    transform: translate(64px, -30px) rotate(10deg);
+  }
+}
+
+@keyframes attack-left {
+  45% {
+    transform: translate(-64px, 30px) rotate(-10deg);
+  }
+}
+
+@keyframes damaged {
+  20%,
+  60% {
+    opacity: 0.35;
+    transform: translateX(8px);
+  }
+
+  40%,
+  80% {
+    opacity: 1;
+    transform: translateX(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attackRight,
+  .attackLeft,
+  .damaged {
+    animation: none;
+  }
+
+  .bar {
+    transition: none;
+  }
+}

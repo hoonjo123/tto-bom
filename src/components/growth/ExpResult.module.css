@@ -1,0 +1,25 @@
+.result {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px var(--outline);
+}
+
+.grown {
+  background: var(--mint-pale);
+  box-shadow: none;
+}
+
+.message {
+  margin-bottom: 8px;
+  font-family: var(--font-title);
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.gained {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 800;
+}

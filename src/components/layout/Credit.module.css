@@ -1,0 +1,9 @@
+.credit {
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.credit a {
+  text-decoration: underline;
+}

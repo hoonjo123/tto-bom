@@ -1,0 +1,82 @@
+.calendar {
+  padding: 6px 10px 16px;
+  border-radius: 22px;
+  background: #ffffff;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+}
+
+.arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.month {
+  font-size: 20px;
+}
+
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  list-style: none;
+}
+
+.weekdays {
+  padding-bottom: 4px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-align: center;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.day[aria-current="date"] {
+  border-color: var(--ink);
+}
+
+.few {
+  background: var(--sky);
+}
+
+.some {
+  background: #b9e6f8;
+}
+
+.many {
+  background: var(--blue);
+}
+
+.count {
+  min-height: 20px;
+  font-size: 16px;
+  font-weight: 800;
+}

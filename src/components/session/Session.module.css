@@ -1,0 +1,49 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  background: var(--paper);
+}
+
+.header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px 22px 0 10px;
+}
+
+.close,
+.music {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+}
+
+.music {
+  margin-right: -14px;
+}
+
+.track {
+  flex: 1;
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--track);
+}
+
+.bar {
+  height: 100%;
+  border-radius: 8px;
+  background: var(--blue);
+  transition: width 300ms ease-out;
+}

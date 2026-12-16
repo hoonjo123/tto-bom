@@ -1,0 +1,52 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  background: var(--paper);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.figures {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.list {
+  margin-top: 22px;
+  padding: 6px 18px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px var(--outline);
+  list-style: none;
+}
+
+.item {
+  padding: 14px 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.item + .item {
+  border-top: 2px solid var(--blue-pale);
+}
+
+.word b {
+  margin-right: 4px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.translation {
+  color: var(--ink-soft);
+  font-size: 15px;
+}

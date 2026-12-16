@@ -1,0 +1,59 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+  padding: 24px 22px;
+  border-radius: 26px;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px var(--outline);
+}
+
+.wordRow,
+.example {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.word {
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: clamp(30px, 9.5vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.meaning {
+  margin-top: 10px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.example {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 2px solid var(--blue-pale);
+}
+
+.sentence {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.target {
+  border-radius: 6px;
+  background: #bfe9fb;
+  color: inherit;
+  font-weight: 800;
+}
+
+.translation {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.6;
+}

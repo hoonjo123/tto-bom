@@ -1,0 +1,16 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  padding: 36px 20px;
+  border-radius: 22px;
+  background: #ffffff;
+  line-height: 1.6;
+  text-align: center;
+  white-space: pre-line;
+}
+
+.title {
+  font-size: 22px;
+}

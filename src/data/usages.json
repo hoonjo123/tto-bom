@@ -1,0 +1,1343 @@
+{
+  "1": [
+    {
+      "word": "apply",
+      "pos": "동사",
+      "meaning": "지원하다, 신청하다 (apply for)",
+      "example": "More than 50 people applied for the position.",
+      "exampleKo": "50명이 넘는 사람이 그 자리에 지원했습니다."
+    },
+    {
+      "word": "application",
+      "pos": "명사",
+      "meaning": "지원서, 신청",
+      "example": "Please fill out the application form.",
+      "exampleKo": "지원서를 작성해 주세요."
+    }
+  ],
+  "2": [
+    {
+      "word": "qualify",
+      "pos": "동사",
+      "meaning": "자격을 얻다, 자격이 있다",
+      "example": "You qualify for a discount if you order today.",
+      "exampleKo": "오늘 주문하시면 할인받을 자격이 됩니다."
+    },
+    {
+      "word": "qualification",
+      "pos": "명사",
+      "meaning": "자격, 자격 요건",
+      "example": "What qualifications are required for this job?",
+      "exampleKo": "이 일에는 어떤 자격이 필요합니까?"
+    }
+  ],
+  "3": [
+    {
+      "word": "candidate",
+      "pos": "명사",
+      "meaning": "후보자, 지원자",
+      "example": "She is the most suitable candidate for the position.",
+      "exampleKo": "그녀는 그 자리에 가장 적합한 후보자입니다."
+    }
+  ],
+  "4": [
+    {
+      "word": "recruit",
+      "pos": "명사",
+      "meaning": "신입 사원",
+      "example": "New recruits will receive two weeks of training.",
+      "exampleKo": "신입 사원들은 2주간 교육을 받을 것입니다."
+    },
+    {
+      "word": "recruitment",
+      "pos": "명사",
+      "meaning": "채용",
+      "example": "The recruitment process takes about a month.",
+      "exampleKo": "채용 과정은 한 달 정도 걸립니다."
+    }
+  ],
+  "5": [
+    {
+      "word": "promote",
+      "pos": "동사",
+      "meaning": "홍보하다",
+      "example": "They are promoting the new product online.",
+      "exampleKo": "그들은 신제품을 온라인으로 홍보하고 있습니다."
+    },
+    {
+      "word": "promotion",
+      "pos": "명사",
+      "meaning": "승진; 홍보, 판촉",
+      "example": "He got a promotion after three years.",
+      "exampleKo": "그는 3년 만에 승진했습니다."
+    },
+    {
+      "word": "promotional",
+      "pos": "형용사",
+      "meaning": "홍보의, 판촉의",
+      "example": "We sent promotional emails to our customers.",
+      "exampleKo": "저희는 고객들에게 홍보 이메일을 보냈습니다."
+    }
+  ],
+  "6": [
+    {
+      "word": "resignation",
+      "pos": "명사",
+      "meaning": "사직, 사직서",
+      "example": "She submitted her resignation on Monday.",
+      "exampleKo": "그녀는 월요일에 사직서를 제출했습니다."
+    }
+  ],
+  "7": [
+    {
+      "word": "benefit",
+      "pos": "동사",
+      "meaning": "도움이 되다, 혜택을 보다 (benefit from)",
+      "example": "Small companies will benefit from the new program.",
+      "exampleKo": "소규모 회사들은 새 프로그램의 혜택을 볼 것입니다."
+    },
+    {
+      "word": "beneficial",
+      "pos": "형용사",
+      "meaning": "유익한, 이로운",
+      "example": "Regular exercise is beneficial to your health.",
+      "exampleKo": "규칙적인 운동은 건강에 이롭습니다."
+    }
+  ],
+  "8": [
+    {
+      "word": "evaluation",
+      "pos": "명사",
+      "meaning": "평가",
+      "example": "The results of the evaluation will be announced soon.",
+      "exampleKo": "평가 결과는 곧 발표될 것입니다."
+    }
+  ],
+  "9": [
+    {
+      "word": "reference",
+      "pos": "명사",
+      "meaning": "참고",
+      "example": "Keep this manual for future reference.",
+      "exampleKo": "나중에 참고할 수 있도록 이 설명서를 보관하세요."
+    },
+    {
+      "word": "refer",
+      "pos": "동사",
+      "meaning": "참고하다; 문의하게 하다 (refer to)",
+      "example": "Please refer to the manual for more details.",
+      "exampleKo": "자세한 내용은 설명서를 참고하세요."
+    }
+  ],
+  "10": [
+    {
+      "word": "supervise",
+      "pos": "동사",
+      "meaning": "감독하다",
+      "example": "He supervises a team of ten engineers.",
+      "exampleKo": "그는 엔지니어 10명으로 된 팀을 감독합니다."
+    },
+    {
+      "word": "supervision",
+      "pos": "명사",
+      "meaning": "감독, 관리",
+      "example": "New staff work under the supervision of a manager.",
+      "exampleKo": "신입 직원은 관리자의 감독 아래 일합니다."
+    }
+  ],
+  "11": [
+    {
+      "word": "agenda",
+      "pos": "명사",
+      "meaning": "안건, 의제",
+      "example": "Copies of the agenda were handed out before the meeting.",
+      "exampleKo": "회의 전에 안건 사본이 배부되었습니다."
+    }
+  ],
+  "12": [
+    {
+      "word": "postpone",
+      "pos": "동사",
+      "meaning": "연기하다",
+      "example": "We had to postpone the event because of the rain.",
+      "exampleKo": "저희는 비 때문에 행사를 연기해야 했습니다."
+    },
+    {
+      "word": "postponement",
+      "pos": "명사",
+      "meaning": "연기",
+      "example": "The postponement of the trip disappointed everyone.",
+      "exampleKo": "여행 연기는 모두를 실망시켰습니다."
+    }
+  ],
+  "13": [
+    {
+      "word": "attendance",
+      "pos": "명사",
+      "meaning": "참석, 참석자 수",
+      "example": "Attendance at the workshop was higher than expected.",
+      "exampleKo": "워크숍 참석자 수는 예상보다 많았습니다."
+    },
+    {
+      "word": "attendee",
+      "pos": "명사",
+      "meaning": "참석자",
+      "example": "All attendees must register in advance.",
+      "exampleKo": "모든 참석자는 미리 등록해야 합니다."
+    }
+  ],
+  "14": [
+    {
+      "word": "conduct",
+      "pos": "명사",
+      "meaning": "행동, 품행",
+      "example": "The company has a strict code of conduct.",
+      "exampleKo": "그 회사에는 엄격한 행동 규범이 있습니다."
+    },
+    {
+      "word": "conduct",
+      "pos": "동사",
+      "meaning": "실시하다",
+      "example": "They conducted a survey of 500 customers.",
+      "exampleKo": "그들은 고객 500명을 대상으로 설문 조사를 실시했습니다."
+    }
+  ],
+  "15": [
+    {
+      "word": "propose",
+      "pos": "동사",
+      "meaning": "제안하다",
+      "example": "Mr. Lim proposed a new schedule.",
+      "exampleKo": "임 씨가 새 일정을 제안했습니다."
+    },
+    {
+      "word": "proposed",
+      "pos": "형용사",
+      "meaning": "제안된",
+      "example": "The proposed changes will save money.",
+      "exampleKo": "제안된 변경 사항은 비용을 절약해 줄 것입니다."
+    }
+  ],
+  "16": [
+    {
+      "word": "deadline",
+      "pos": "명사",
+      "meaning": "마감일, 기한",
+      "example": "The deadline has been extended by one week.",
+      "exampleKo": "마감일이 일주일 연장되었습니다."
+    }
+  ],
+  "17": [
+    {
+      "word": "approval",
+      "pos": "명사",
+      "meaning": "승인",
+      "example": "You need your manager's approval to travel.",
+      "exampleKo": "출장을 가려면 관리자의 승인이 필요합니다."
+    },
+    {
+      "word": "approve",
+      "pos": "동사",
+      "meaning": "찬성하다 (approve of)",
+      "example": "Most employees approve of the new policy.",
+      "exampleKo": "직원 대부분이 새 정책에 찬성합니다."
+    }
+  ],
+  "18": [
+    {
+      "word": "assignment",
+      "pos": "명사",
+      "meaning": "업무, 과제",
+      "example": "She finished the assignment ahead of schedule.",
+      "exampleKo": "그녀는 예정보다 일찍 업무를 끝냈습니다."
+    },
+    {
+      "word": "assigned",
+      "pos": "형용사",
+      "meaning": "배정된",
+      "example": "Please sit in your assigned seat.",
+      "exampleKo": "배정된 좌석에 앉아 주세요."
+    }
+  ],
+  "19": [
+    {
+      "word": "colleague",
+      "pos": "명사",
+      "meaning": "동료",
+      "example": "A colleague of mine recommended this restaurant.",
+      "exampleKo": "제 동료 한 명이 이 식당을 추천했습니다."
+    }
+  ],
+  "20": [
+    {
+      "word": "summary",
+      "pos": "명사",
+      "meaning": "요약",
+      "example": "A summary of the meeting will be sent by email.",
+      "exampleKo": "회의 요약은 이메일로 발송될 것입니다."
+    }
+  ],
+  "21": [
+    {
+      "word": "invoice",
+      "pos": "동사",
+      "meaning": "청구서를 보내다",
+      "example": "We will invoice you at the end of the month.",
+      "exampleKo": "월말에 청구서를 보내 드리겠습니다."
+    },
+    {
+      "word": "invoice",
+      "pos": "명사",
+      "meaning": "송장, 청구서",
+      "example": "The invoice must be paid within 30 days.",
+      "exampleKo": "청구서는 30일 이내에 지불해야 합니다."
+    }
+  ],
+  "22": [
+    {
+      "word": "budget",
+      "pos": "동사",
+      "meaning": "예산을 세우다",
+      "example": "The company budgeted $5,000 for the event.",
+      "exampleKo": "그 회사는 행사 예산으로 5천 달러를 책정했습니다."
+    },
+    {
+      "word": "budget",
+      "pos": "형용사",
+      "meaning": "저렴한",
+      "example": "They stayed at a budget hotel near the station.",
+      "exampleKo": "그들은 역 근처의 저렴한 호텔에 묵었습니다."
+    }
+  ],
+  "23": [
+    {
+      "word": "reimbursement",
+      "pos": "명사",
+      "meaning": "환급, 변제",
+      "example": "Submit your receipts to request reimbursement.",
+      "exampleKo": "환급을 신청하려면 영수증을 제출하세요."
+    }
+  ],
+  "24": [
+    {
+      "word": "expensive",
+      "pos": "형용사",
+      "meaning": "비싼",
+      "example": "The repairs were more expensive than we expected.",
+      "exampleKo": "수리비는 저희 예상보다 비쌌습니다."
+    },
+    {
+      "word": "expenditure",
+      "pos": "명사",
+      "meaning": "지출",
+      "example": "We need to reduce our expenditure this year.",
+      "exampleKo": "저희는 올해 지출을 줄여야 합니다."
+    }
+  ],
+  "25": [
+    {
+      "word": "revenue",
+      "pos": "명사",
+      "meaning": "수익, 매출",
+      "example": "Advertising is the company's main source of revenue.",
+      "exampleKo": "광고는 그 회사의 주요 수입원입니다."
+    }
+  ],
+  "26": [
+    {
+      "word": "audit",
+      "pos": "동사",
+      "meaning": "회계 감사를 하다",
+      "example": "An outside firm audits our accounts every year.",
+      "exampleKo": "외부 업체가 매년 저희 회계를 감사합니다."
+    },
+    {
+      "word": "auditor",
+      "pos": "명사",
+      "meaning": "회계 감사관",
+      "example": "The auditor asked for copies of all receipts.",
+      "exampleKo": "회계 감사관은 모든 영수증의 사본을 요청했습니다."
+    }
+  ],
+  "27": [
+    {
+      "word": "estimate",
+      "pos": "동사",
+      "meaning": "추정하다, 견적을 내다",
+      "example": "We estimate that the work will take two weeks.",
+      "exampleKo": "저희는 그 작업에 2주가 걸릴 것으로 추정합니다."
+    },
+    {
+      "word": "estimated",
+      "pos": "형용사",
+      "meaning": "예상되는, 추정된",
+      "example": "The estimated cost is about $2,000.",
+      "exampleKo": "예상 비용은 약 2천 달러입니다."
+    }
+  ],
+  "28": [
+    {
+      "word": "deposit",
+      "pos": "동사",
+      "meaning": "예금하다, 맡기다",
+      "example": "She deposited the money into her account.",
+      "exampleKo": "그녀는 그 돈을 자기 계좌에 예금했습니다."
+    }
+  ],
+  "29": [
+    {
+      "word": "transact",
+      "pos": "동사",
+      "meaning": "거래하다",
+      "example": "Most customers now transact business online.",
+      "exampleKo": "고객 대부분은 이제 온라인으로 거래합니다."
+    },
+    {
+      "word": "transaction",
+      "pos": "명사",
+      "meaning": "거래",
+      "example": "The bank charges a small fee for each transaction.",
+      "exampleKo": "그 은행은 거래마다 소액의 수수료를 받습니다."
+    }
+  ],
+  "30": [
+    {
+      "word": "profit",
+      "pos": "명사",
+      "meaning": "이익, 수익",
+      "example": "The company made a large profit last year.",
+      "exampleKo": "그 회사는 작년에 큰 이익을 냈습니다."
+    },
+    {
+      "word": "profitability",
+      "pos": "명사",
+      "meaning": "수익성",
+      "example": "The new system improved the store's profitability.",
+      "exampleKo": "새 시스템은 매장의 수익성을 높였습니다."
+    }
+  ],
+  "31": [
+    {
+      "word": "contract",
+      "pos": "동사",
+      "meaning": "계약하다; 줄어들다",
+      "example": "They contracted a local company to clean the office.",
+      "exampleKo": "그들은 사무실 청소를 지역 업체와 계약했습니다."
+    },
+    {
+      "word": "contractor",
+      "pos": "명사",
+      "meaning": "도급업자, 하청업체",
+      "example": "The contractor will start work on Monday.",
+      "exampleKo": "도급업자는 월요일에 작업을 시작할 것입니다."
+    }
+  ],
+  "32": [
+    {
+      "word": "negotiation",
+      "pos": "명사",
+      "meaning": "협상",
+      "example": "The negotiations lasted for three days.",
+      "exampleKo": "협상은 사흘 동안 계속되었습니다."
+    },
+    {
+      "word": "negotiable",
+      "pos": "형용사",
+      "meaning": "협상할 수 있는",
+      "example": "The salary for this position is negotiable.",
+      "exampleKo": "이 자리의 급여는 협상할 수 있습니다."
+    }
+  ],
+  "33": [
+    {
+      "word": "term",
+      "pos": "명사",
+      "meaning": "기간, 임기; 용어",
+      "example": "He served a two-year term as president.",
+      "exampleKo": "그는 2년 임기의 회장을 지냈습니다."
+    },
+    {
+      "word": "terms",
+      "pos": "명사",
+      "meaning": "(계약) 조건",
+      "example": "Both sides agreed to the terms of the contract.",
+      "exampleKo": "양측은 계약 조건에 동의했습니다."
+    }
+  ],
+  "34": [
+    {
+      "word": "expiration",
+      "pos": "명사",
+      "meaning": "만료",
+      "example": "Check the expiration date on the package.",
+      "exampleKo": "포장에 있는 유효 기간을 확인하세요."
+    },
+    {
+      "word": "expired",
+      "pos": "형용사",
+      "meaning": "만료된",
+      "example": "You cannot travel with an expired passport.",
+      "exampleKo": "만료된 여권으로는 여행할 수 없습니다."
+    }
+  ],
+  "35": [
+    {
+      "word": "renewal",
+      "pos": "명사",
+      "meaning": "갱신",
+      "example": "The renewal fee is $30 a year.",
+      "exampleKo": "갱신 요금은 1년에 30달러입니다."
+    },
+    {
+      "word": "renewable",
+      "pos": "형용사",
+      "meaning": "갱신할 수 있는; 재생 가능한",
+      "example": "The lease is renewable every two years.",
+      "exampleKo": "그 임대 계약은 2년마다 갱신할 수 있습니다."
+    }
+  ],
+  "36": [
+    {
+      "word": "compliance",
+      "pos": "명사",
+      "meaning": "(규정) 준수",
+      "example": "The factory was checked for compliance with the rules.",
+      "exampleKo": "그 공장은 규정 준수 여부를 점검받았습니다."
+    }
+  ],
+  "37": [
+    {
+      "word": "mandatory",
+      "pos": "형용사",
+      "meaning": "의무적인",
+      "example": "It is mandatory to wear a helmet at the site.",
+      "exampleKo": "현장에서는 안전모를 의무적으로 써야 합니다."
+    },
+    {
+      "word": "mandate",
+      "pos": "명사",
+      "meaning": "명령, 권한",
+      "example": "The team has a mandate to reduce costs.",
+      "exampleKo": "그 팀에는 비용을 줄일 권한이 주어졌습니다."
+    }
+  ],
+  "38": [
+    {
+      "word": "effective",
+      "pos": "형용사",
+      "meaning": "효과적인",
+      "example": "Email is an effective way to reach customers.",
+      "exampleKo": "이메일은 고객에게 다가가는 효과적인 방법입니다."
+    },
+    {
+      "word": "effectively",
+      "pos": "부사",
+      "meaning": "효과적으로",
+      "example": "This course teaches you to manage time effectively.",
+      "exampleKo": "이 강좌는 시간을 효과적으로 관리하는 법을 가르칩니다."
+    },
+    {
+      "word": "effect",
+      "pos": "명사",
+      "meaning": "효과, 영향",
+      "example": "The new law had little effect on sales.",
+      "exampleKo": "새 법은 매출에 거의 영향을 주지 않았습니다."
+    }
+  ],
+  "39": [
+    {
+      "word": "confidentiality",
+      "pos": "명사",
+      "meaning": "기밀 유지",
+      "example": "All employees must sign a confidentiality agreement.",
+      "exampleKo": "모든 직원은 기밀 유지 계약서에 서명해야 합니다."
+    },
+    {
+      "word": "confidentially",
+      "pos": "부사",
+      "meaning": "비밀로, 은밀히",
+      "example": "Your information will be handled confidentially.",
+      "exampleKo": "귀하의 정보는 비밀로 처리될 것입니다."
+    }
+  ],
+  "40": [
+    {
+      "word": "amendment",
+      "pos": "명사",
+      "meaning": "수정, 개정",
+      "example": "An amendment to the contract was made last week.",
+      "exampleKo": "지난주에 계약서가 수정되었습니다."
+    }
+  ],
+  "41": [
+    {
+      "word": "itinerary",
+      "pos": "명사",
+      "meaning": "여행 일정표",
+      "example": "The itinerary includes a visit to the museum.",
+      "exampleKo": "여행 일정에는 박물관 방문이 포함되어 있습니다."
+    }
+  ],
+  "42": [
+    {
+      "word": "reserve",
+      "pos": "동사",
+      "meaning": "예약하다; 따로 남겨 두다",
+      "example": "I reserved a table for seven o'clock.",
+      "exampleKo": "저는 7시로 자리를 예약했습니다."
+    },
+    {
+      "word": "reserved",
+      "pos": "형용사",
+      "meaning": "예약된, 지정된",
+      "example": "These seats are reserved for guests.",
+      "exampleKo": "이 좌석은 손님용으로 지정되어 있습니다."
+    }
+  ],
+  "43": [
+    {
+      "word": "accommodate",
+      "pos": "동사",
+      "meaning": "수용하다; (요구에) 맞추다",
+      "example": "The hotel can accommodate up to 300 guests.",
+      "exampleKo": "그 호텔은 손님을 300명까지 수용할 수 있습니다."
+    },
+    {
+      "word": "accommodating",
+      "pos": "형용사",
+      "meaning": "친절한, 잘 협조하는",
+      "example": "The staff were friendly and accommodating.",
+      "exampleKo": "직원들은 다정하고 친절했습니다."
+    }
+  ],
+  "44": [
+    {
+      "word": "depart",
+      "pos": "동사",
+      "meaning": "출발하다",
+      "example": "The train departs from Platform 3.",
+      "exampleKo": "그 기차는 3번 승강장에서 출발합니다."
+    }
+  ],
+  "45": [
+    {
+      "word": "delay",
+      "pos": "명사",
+      "meaning": "지연, 지체",
+      "example": "We apologize for the delay in shipping your order.",
+      "exampleKo": "주문하신 상품의 배송이 지연되어 죄송합니다."
+    },
+    {
+      "word": "delayed",
+      "pos": "형용사",
+      "meaning": "지연된",
+      "example": "Passengers on the delayed flight received free meals.",
+      "exampleKo": "지연된 항공편의 승객들은 무료 식사를 받았습니다."
+    }
+  ],
+  "46": [
+    {
+      "word": "board",
+      "pos": "동사",
+      "meaning": "탑승하다",
+      "example": "Passengers may now board the plane.",
+      "exampleKo": "승객들은 이제 비행기에 탑승하셔도 됩니다."
+    },
+    {
+      "word": "board",
+      "pos": "명사",
+      "meaning": "이사회; 게시판",
+      "example": "The board will vote on the plan tomorrow.",
+      "exampleKo": "이사회는 내일 그 계획에 대해 투표할 것입니다."
+    }
+  ],
+  "47": [
+    {
+      "word": "destination",
+      "pos": "명사",
+      "meaning": "목적지",
+      "example": "Jeju is a popular tourist destination.",
+      "exampleKo": "제주는 인기 있는 관광지입니다."
+    }
+  ],
+  "48": [
+    {
+      "word": "luggage",
+      "pos": "명사",
+      "meaning": "수하물, 짐",
+      "example": "Each passenger can bring one piece of luggage.",
+      "exampleKo": "승객은 각자 짐을 하나씩 가져올 수 있습니다."
+    }
+  ],
+  "49": [
+    {
+      "word": "transfer",
+      "pos": "명사",
+      "meaning": "이체; 전근; 환승",
+      "example": "The bank transfer takes one business day.",
+      "exampleKo": "은행 이체는 영업일로 하루가 걸립니다."
+    },
+    {
+      "word": "transfer",
+      "pos": "동사",
+      "meaning": "전근 가다, 옮기다",
+      "example": "She was transferred to the Tokyo office.",
+      "exampleKo": "그녀는 도쿄 지사로 전근되었습니다."
+    }
+  ],
+  "50": [
+    {
+      "word": "fare",
+      "pos": "명사",
+      "meaning": "(교통) 요금",
+      "example": "Children under six do not have to pay the fare.",
+      "exampleKo": "6세 미만 어린이는 요금을 내지 않아도 됩니다."
+    }
+  ],
+  "51": [
+    {
+      "word": "purchase",
+      "pos": "명사",
+      "meaning": "구매, 구매품",
+      "example": "Keep the receipt as proof of purchase.",
+      "exampleKo": "구매 증거로 영수증을 보관하세요."
+    },
+    {
+      "word": "purchaser",
+      "pos": "명사",
+      "meaning": "구매자",
+      "example": "The purchaser must sign the delivery form.",
+      "exampleKo": "구매자는 배송 확인서에 서명해야 합니다."
+    }
+  ],
+  "52": [
+    {
+      "word": "ship",
+      "pos": "동사",
+      "meaning": "배송하다, 운송하다",
+      "example": "We ship all orders within two days.",
+      "exampleKo": "저희는 모든 주문을 이틀 안에 배송합니다."
+    },
+    {
+      "word": "shipping",
+      "pos": "명사",
+      "meaning": "배송, 배송비",
+      "example": "Shipping is free for orders over $50.",
+      "exampleKo": "50달러가 넘는 주문은 배송비가 무료입니다."
+    }
+  ],
+  "53": [
+    {
+      "word": "inventory",
+      "pos": "명사",
+      "meaning": "재고, 재고 목록",
+      "example": "The store is reducing its inventory before summer.",
+      "exampleKo": "그 매장은 여름 전에 재고를 줄이고 있습니다."
+    }
+  ],
+  "54": [
+    {
+      "word": "supply",
+      "pos": "동사",
+      "meaning": "공급하다",
+      "example": "The farm supplies fresh eggs to local restaurants.",
+      "exampleKo": "그 농장은 지역 식당에 신선한 달걀을 공급합니다."
+    },
+    {
+      "word": "supply",
+      "pos": "명사",
+      "meaning": "공급; 비품 (supplies)",
+      "example": "Office supplies are kept in the cabinet.",
+      "exampleKo": "사무용 비품은 캐비닛에 보관되어 있습니다."
+    }
+  ],
+  "55": [
+    {
+      "word": "warehouse",
+      "pos": "명사",
+      "meaning": "창고",
+      "example": "The warehouse is closed on weekends.",
+      "exampleKo": "그 창고는 주말에 문을 닫습니다."
+    }
+  ],
+  "56": [
+    {
+      "word": "delivery",
+      "pos": "명사",
+      "meaning": "배달, 배송",
+      "example": "Delivery usually takes three to five days.",
+      "exampleKo": "배송은 보통 3일에서 5일 걸립니다."
+    },
+    {
+      "word": "deliver",
+      "pos": "동사",
+      "meaning": "(연설을) 하다",
+      "example": "The president delivered a speech at the ceremony.",
+      "exampleKo": "회장은 기념식에서 연설을 했습니다."
+    }
+  ],
+  "57": [
+    {
+      "word": "out of stock",
+      "pos": "숙어",
+      "meaning": "재고가 없는, 품절된",
+      "example": "The blue shirt is currently out of stock.",
+      "exampleKo": "그 파란 셔츠는 현재 품절입니다."
+    },
+    {
+      "word": "stock",
+      "pos": "동사",
+      "meaning": "(상품을) 갖춰 두다",
+      "example": "The store stocks a wide range of shoes.",
+      "exampleKo": "그 매장은 다양한 신발을 갖추고 있습니다."
+    }
+  ],
+  "58": [
+    {
+      "word": "refund",
+      "pos": "동사",
+      "meaning": "환불하다",
+      "example": "The store refunded the full amount.",
+      "exampleKo": "그 매장은 전액을 환불해 주었습니다."
+    },
+    {
+      "word": "refundable",
+      "pos": "형용사",
+      "meaning": "환불 가능한",
+      "example": "The deposit is not refundable.",
+      "exampleKo": "보증금은 환불되지 않습니다."
+    }
+  ],
+  "59": [
+    {
+      "word": "defect",
+      "pos": "명사",
+      "meaning": "결함",
+      "example": "The engineers found a defect in the battery.",
+      "exampleKo": "엔지니어들이 배터리에서 결함을 발견했습니다."
+    }
+  ],
+  "60": [
+    {
+      "word": "bulk",
+      "pos": "형용사",
+      "meaning": "대량의",
+      "example": "We offer a discount on bulk orders.",
+      "exampleKo": "저희는 대량 주문에 할인을 제공합니다."
+    },
+    {
+      "word": "bulky",
+      "pos": "형용사",
+      "meaning": "부피가 큰",
+      "example": "The box is too bulky to carry by hand.",
+      "exampleKo": "그 상자는 손으로 들기에는 부피가 너무 큽니다."
+    }
+  ],
+  "61": [
+    {
+      "word": "launch",
+      "pos": "명사",
+      "meaning": "출시, 개시",
+      "example": "The launch of the new model was a success.",
+      "exampleKo": "새 모델의 출시는 성공적이었습니다."
+    }
+  ],
+  "62": [
+    {
+      "word": "survey",
+      "pos": "동사",
+      "meaning": "설문 조사하다",
+      "example": "We surveyed 1,000 customers about our service.",
+      "exampleKo": "저희는 고객 천 명에게 서비스에 대해 설문 조사를 했습니다."
+    }
+  ],
+  "63": [
+    {
+      "word": "compete",
+      "pos": "동사",
+      "meaning": "경쟁하다",
+      "example": "It is hard to compete with larger companies.",
+      "exampleKo": "더 큰 회사들과 경쟁하기는 어렵습니다."
+    },
+    {
+      "word": "competitive",
+      "pos": "형용사",
+      "meaning": "경쟁력 있는; 경쟁이 심한",
+      "example": "We offer quality products at competitive prices.",
+      "exampleKo": "저희는 좋은 제품을 경쟁력 있는 가격에 제공합니다."
+    },
+    {
+      "word": "competition",
+      "pos": "명사",
+      "meaning": "경쟁; 대회",
+      "example": "There is strong competition in the phone market.",
+      "exampleKo": "휴대폰 시장은 경쟁이 치열합니다."
+    }
+  ],
+  "64": [
+    {
+      "word": "advertisement",
+      "pos": "명사",
+      "meaning": "광고",
+      "example": "I saw your advertisement in the newspaper.",
+      "exampleKo": "신문에서 귀사의 광고를 보았습니다."
+    },
+    {
+      "word": "advertising",
+      "pos": "명사",
+      "meaning": "광고업, 광고 활동",
+      "example": "She has ten years of experience in advertising.",
+      "exampleKo": "그녀는 광고 분야에서 10년의 경력이 있습니다."
+    }
+  ],
+  "65": [
+    {
+      "word": "discount",
+      "pos": "동사",
+      "meaning": "할인하다",
+      "example": "All winter coats are discounted this week.",
+      "exampleKo": "이번 주에는 모든 겨울 코트를 할인합니다."
+    },
+    {
+      "word": "discounted",
+      "pos": "형용사",
+      "meaning": "할인된",
+      "example": "Members can buy tickets at a discounted price.",
+      "exampleKo": "회원은 할인된 가격에 표를 살 수 있습니다."
+    }
+  ],
+  "66": [
+    {
+      "word": "loyalty",
+      "pos": "명사",
+      "meaning": "충성, 충성도",
+      "example": "The card rewards customers for their loyalty.",
+      "exampleKo": "그 카드는 단골 고객에게 보상을 제공합니다."
+    }
+  ],
+  "67": [
+    {
+      "word": "demand",
+      "pos": "동사",
+      "meaning": "요구하다",
+      "example": "The customer demanded a full refund.",
+      "exampleKo": "그 고객은 전액 환불을 요구했습니다."
+    },
+    {
+      "word": "demanding",
+      "pos": "형용사",
+      "meaning": "힘든, 요구가 많은",
+      "example": "Nursing is a demanding job.",
+      "exampleKo": "간호는 힘든 직업입니다."
+    }
+  ],
+  "68": [
+    {
+      "word": "brochure",
+      "pos": "명사",
+      "meaning": "안내 책자",
+      "example": "Free brochures are available at the front desk.",
+      "exampleKo": "무료 안내 책자는 프런트에서 받을 수 있습니다."
+    }
+  ],
+  "69": [
+    {
+      "word": "expansion",
+      "pos": "명사",
+      "meaning": "확장, 확대",
+      "example": "The expansion of the airport will take two years.",
+      "exampleKo": "공항 확장에는 2년이 걸릴 것입니다."
+    },
+    {
+      "word": "expand",
+      "pos": "동사",
+      "meaning": "확장하다",
+      "example": "We are expanding our product line.",
+      "exampleKo": "저희는 제품군을 확장하고 있습니다."
+    }
+  ],
+  "70": [
+    {
+      "word": "feature",
+      "pos": "동사",
+      "meaning": "특별히 포함하다, 특징으로 하다",
+      "example": "The exhibition features works by local artists.",
+      "exampleKo": "그 전시회는 지역 예술가들의 작품을 선보입니다."
+    }
+  ],
+  "71": [
+    {
+      "word": "facility",
+      "pos": "명사",
+      "meaning": "시설",
+      "example": "The new facility will open in October.",
+      "exampleKo": "새 시설은 10월에 문을 열 것입니다."
+    },
+    {
+      "word": "facilitate",
+      "pos": "동사",
+      "meaning": "용이하게 하다, 촉진하다",
+      "example": "The software facilitates communication between teams.",
+      "exampleKo": "그 소프트웨어는 팀 간의 소통을 원활하게 해 줍니다."
+    }
+  ],
+  "72": [
+    {
+      "word": "maintain",
+      "pos": "동사",
+      "meaning": "유지하다; 정비하다",
+      "example": "It is important to maintain good customer relations.",
+      "exampleKo": "고객과 좋은 관계를 유지하는 것이 중요합니다."
+    }
+  ],
+  "73": [
+    {
+      "word": "renovation",
+      "pos": "명사",
+      "meaning": "개조, 보수 공사",
+      "example": "The hotel is closed for renovations.",
+      "exampleKo": "그 호텔은 보수 공사로 문을 닫았습니다."
+    },
+    {
+      "word": "renovated",
+      "pos": "형용사",
+      "meaning": "개조된, 보수된",
+      "example": "The renovated museum attracts many visitors.",
+      "exampleKo": "새로 보수된 박물관은 많은 방문객을 끌어모읍니다."
+    }
+  ],
+  "74": [
+    {
+      "word": "equip",
+      "pos": "동사",
+      "meaning": "장비를 갖추다 (be equipped with)",
+      "example": "Every room is equipped with a projector.",
+      "exampleKo": "모든 방에는 프로젝터가 갖춰져 있습니다."
+    }
+  ],
+  "75": [
+    {
+      "word": "installation",
+      "pos": "명사",
+      "meaning": "설치",
+      "example": "Installation of the new system will take a day.",
+      "exampleKo": "새 시스템 설치에는 하루가 걸릴 것입니다."
+    }
+  ],
+  "76": [
+    {
+      "word": "repair",
+      "pos": "명사",
+      "meaning": "수리",
+      "example": "The elevator is under repair.",
+      "exampleKo": "그 엘리베이터는 수리 중입니다."
+    }
+  ],
+  "77": [
+    {
+      "word": "inspection",
+      "pos": "명사",
+      "meaning": "점검, 검사",
+      "example": "The building passed the safety inspection.",
+      "exampleKo": "그 건물은 안전 점검을 통과했습니다."
+    },
+    {
+      "word": "inspector",
+      "pos": "명사",
+      "meaning": "검사관",
+      "example": "An inspector will visit the factory next week.",
+      "exampleKo": "검사관이 다음 주에 공장을 방문할 것입니다."
+    }
+  ],
+  "78": [
+    {
+      "word": "replacement",
+      "pos": "명사",
+      "meaning": "교체, 교체품; 후임자",
+      "example": "We will send you a replacement free of charge.",
+      "exampleKo": "무료로 교체품을 보내 드리겠습니다."
+    },
+    {
+      "word": "replace",
+      "pos": "동사",
+      "meaning": "대신하다, 후임이 되다",
+      "example": "Ms. Oh will replace Mr. Kang as manager.",
+      "exampleKo": "오 씨가 강 씨의 후임으로 관리자가 될 것입니다."
+    }
+  ],
+  "79": [
+    {
+      "word": "in order",
+      "pos": "숙어",
+      "meaning": "정돈된, 순서대로",
+      "example": "Please put the files in order.",
+      "exampleKo": "파일을 순서대로 정리해 주세요."
+    }
+  ],
+  "80": [
+    {
+      "word": "premises",
+      "pos": "명사",
+      "meaning": "구내, 건물 부지",
+      "example": "Visitors must leave the premises by 6 p.m.",
+      "exampleKo": "방문객은 오후 6시까지 구내에서 나가야 합니다."
+    }
+  ],
+  "81": [
+    {
+      "word": "inquire",
+      "pos": "동사",
+      "meaning": "문의하다 (inquire about)",
+      "example": "Many people inquired about the job.",
+      "exampleKo": "많은 사람이 그 일자리에 대해 문의했습니다."
+    }
+  ],
+  "82": [
+    {
+      "word": "complain",
+      "pos": "동사",
+      "meaning": "불평하다, 항의하다",
+      "example": "Several guests complained about the noise.",
+      "exampleKo": "손님 여러 명이 소음에 대해 항의했습니다."
+    }
+  ],
+  "83": [
+    {
+      "word": "warranty",
+      "pos": "명사",
+      "meaning": "품질 보증",
+      "example": "The repair is covered by the warranty.",
+      "exampleKo": "그 수리는 품질 보증 대상입니다."
+    },
+    {
+      "word": "under warranty",
+      "pos": "숙어",
+      "meaning": "보증 기간 중인",
+      "example": "Is your camera still under warranty?",
+      "exampleKo": "카메라가 아직 보증 기간 중인가요?"
+    }
+  ],
+  "84": [
+    {
+      "word": "satisfy",
+      "pos": "동사",
+      "meaning": "만족시키다",
+      "example": "Our goal is to satisfy every customer.",
+      "exampleKo": "저희의 목표는 모든 고객을 만족시키는 것입니다."
+    },
+    {
+      "word": "satisfied",
+      "pos": "형용사",
+      "meaning": "만족한 (satisfied with)",
+      "example": "Most guests were satisfied with the service.",
+      "exampleKo": "손님 대부분은 서비스에 만족했습니다."
+    },
+    {
+      "word": "satisfactory",
+      "pos": "형용사",
+      "meaning": "만족스러운",
+      "example": "The test results were satisfactory.",
+      "exampleKo": "시험 결과는 만족스러웠습니다."
+    }
+  ],
+  "85": [
+    {
+      "word": "response",
+      "pos": "명사",
+      "meaning": "응답, 반응",
+      "example": "We have not received a response from the client.",
+      "exampleKo": "저희는 고객에게서 답변을 받지 못했습니다."
+    },
+    {
+      "word": "responsive",
+      "pos": "형용사",
+      "meaning": "반응이 빠른",
+      "example": "The support team is friendly and responsive.",
+      "exampleKo": "지원팀은 친절하고 대응이 빠릅니다."
+    }
+  ],
+  "86": [
+    {
+      "word": "apology",
+      "pos": "명사",
+      "meaning": "사과",
+      "example": "Please accept our apology for the mistake.",
+      "exampleKo": "실수에 대한 저희의 사과를 받아 주세요."
+    }
+  ],
+  "87": [
+    {
+      "word": "complimentary",
+      "pos": "형용사",
+      "meaning": "칭찬하는",
+      "example": "The reviews of the show were very complimentary.",
+      "exampleKo": "그 공연에 대한 평은 칭찬 일색이었습니다."
+    },
+    {
+      "word": "compliment",
+      "pos": "명사",
+      "meaning": "칭찬",
+      "example": "She received many compliments on her speech.",
+      "exampleKo": "그녀는 연설에 대해 많은 칭찬을 받았습니다."
+    }
+  ],
+  "88": [
+    {
+      "word": "availability",
+      "pos": "명사",
+      "meaning": "이용 가능 여부",
+      "example": "Please check the availability of the meeting room.",
+      "exampleKo": "회의실을 쓸 수 있는지 확인해 주세요."
+    },
+    {
+      "word": "unavailable",
+      "pos": "형용사",
+      "meaning": "이용할 수 없는, 만날 수 없는",
+      "example": "The manager is unavailable this afternoon.",
+      "exampleKo": "관리자는 오늘 오후에 자리에 없습니다."
+    }
+  ],
+  "89": [
+    {
+      "word": "convenience",
+      "pos": "명사",
+      "meaning": "편의, 편리함",
+      "example": "Online payment was added for your convenience.",
+      "exampleKo": "고객님의 편의를 위해 온라인 결제가 추가되었습니다."
+    },
+    {
+      "word": "conveniently",
+      "pos": "부사",
+      "meaning": "편리하게",
+      "example": "The hotel is conveniently located near the airport.",
+      "exampleKo": "그 호텔은 공항 근처의 편리한 곳에 있습니다."
+    }
+  ],
+  "90": [
+    {
+      "word": "assistance",
+      "pos": "명사",
+      "meaning": "도움, 지원",
+      "example": "Please call this number if you need assistance.",
+      "exampleKo": "도움이 필요하시면 이 번호로 전화해 주세요."
+    },
+    {
+      "word": "assistant",
+      "pos": "명사",
+      "meaning": "조수, 비서",
+      "example": "My assistant will arrange the meeting.",
+      "exampleKo": "제 비서가 회의를 준비할 것입니다."
+    }
+  ],
+  "91": [
+    {
+      "word": "significant",
+      "pos": "형용사",
+      "meaning": "상당한, 중요한",
+      "example": "There was a significant increase in sales.",
+      "exampleKo": "매출이 상당히 증가했습니다."
+    }
+  ],
+  "92": [
+    {
+      "word": "temporary",
+      "pos": "형용사",
+      "meaning": "일시적인, 임시의",
+      "example": "We hired temporary workers for the holiday season.",
+      "exampleKo": "저희는 연휴 기간에 임시 직원을 고용했습니다."
+    }
+  ],
+  "93": [
+    {
+      "word": "recent",
+      "pos": "형용사",
+      "meaning": "최근의",
+      "example": "According to a recent report, prices are rising.",
+      "exampleKo": "최근 보고서에 따르면 물가가 오르고 있습니다."
+    }
+  ],
+  "94": [
+    {
+      "word": "approximate",
+      "pos": "형용사",
+      "meaning": "대략적인",
+      "example": "Can you tell me the approximate cost?",
+      "exampleKo": "대략적인 비용을 알려 주시겠어요?"
+    }
+  ],
+  "95": [
+    {
+      "word": "decline",
+      "pos": "동사",
+      "meaning": "거절하다",
+      "example": "She politely declined the job offer.",
+      "exampleKo": "그녀는 일자리 제안을 정중히 거절했습니다."
+    },
+    {
+      "word": "decline",
+      "pos": "명사",
+      "meaning": "감소, 하락",
+      "example": "There has been a decline in sales this year.",
+      "exampleKo": "올해 매출이 감소했습니다."
+    }
+  ],
+  "96": [
+    {
+      "word": "excess",
+      "pos": "명사",
+      "meaning": "초과, 과잉",
+      "example": "Passengers must pay for excess baggage.",
+      "exampleKo": "승객은 초과 수하물에 대한 요금을 내야 합니다."
+    },
+    {
+      "word": "excessive",
+      "pos": "형용사",
+      "meaning": "지나친, 과도한",
+      "example": "The report criticized excessive spending.",
+      "exampleKo": "그 보고서는 과도한 지출을 비판했습니다."
+    }
+  ],
+  "97": [
+    {
+      "word": "requirement",
+      "pos": "명사",
+      "meaning": "요건, 필요조건",
+      "example": "A driver's license is a requirement for this job.",
+      "exampleKo": "운전면허증은 이 일의 필수 요건입니다."
+    },
+    {
+      "word": "required",
+      "pos": "형용사",
+      "meaning": "필수의, 요구되는",
+      "example": "Please complete all required fields.",
+      "exampleKo": "필수 항목을 모두 작성해 주세요."
+    }
+  ],
+  "98": [
+    {
+      "word": "notification",
+      "pos": "명사",
+      "meaning": "알림, 통지",
+      "example": "You will receive a notification by email.",
+      "exampleKo": "이메일로 알림을 받게 될 것입니다."
+    }
+  ],
+  "99": [
+    {
+      "word": "accordingly",
+      "pos": "부사",
+      "meaning": "그에 맞춰, 따라서",
+      "example": "The date changed, so please plan accordingly.",
+      "exampleKo": "날짜가 바뀌었으니 그에 맞춰 계획해 주세요."
+    }
+  ],
+  "100": [
+    {
+      "word": "due",
+      "pos": "형용사",
+      "meaning": "기한이 된, ~할 예정인",
+      "example": "The rent is due on the first of each month.",
+      "exampleKo": "집세는 매달 1일이 납부일입니다."
+    }
+  ]
+}
