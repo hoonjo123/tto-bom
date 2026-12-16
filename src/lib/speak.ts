@@ -1,23 +1,33 @@
-import { ACCENTS, getAccentChoice, type Accent } from "./accent";
+import {
+  ACCENTS,
+  getAccentChoice,
+  type Accent,
+  type AccentChoice,
+} from "./accent";
 import { duckMusic } from "./music";
+import { pickRandomVoice } from "./voice";
 
 let current: SpeechSynthesisUtterance | null = null;
-let lastMixed: { text: string; accent: Accent } | null = null;
+let last: {
+  text: string;
+  choice: AccentChoice;
+  accent: Accent;
+  voice: SpeechSynthesisVoice | null;
+} | null = null;
 
 export function canSpeak(): boolean {
   return "speechSynthesis" in window;
 }
 
-function findVoice(accent: Accent): SpeechSynthesisVoice | undefined {
-  const voices = window.speechSynthesis
+function getVoices(accent: Accent): SpeechSynthesisVoice[] {
+  return window.speechSynthesis
     .getVoices()
     .filter(({ lang }) => lang.replace("_", "-") === accent);
-  return voices.find((voice) => voice.default) ?? voices[0];
 }
 
 export function getAvailableAccents(): Accent[] {
   return canSpeak()
-    ? ACCENTS.map(({ id }) => id).filter((id) => findVoice(id))
+    ? ACCENTS.map(({ id }) => id).filter((id) => getVoices(id).length > 0)
     : [];
 }
 
@@ -30,14 +40,20 @@ export function subscribeVoices(listener: () => void) {
     window.speechSynthesis.removeEventListener("voiceschanged", listener);
 }
 
-function pickMixedAccent(text: string): Accent {
-  if (lastMixed?.text === text) {
-    return lastMixed.accent;
-  }
+function pickMixedAccent(): Accent {
   const accents = getAvailableAccents();
-  const accent = accents[Math.floor(Math.random() * accents.length)] ?? "en-US";
-  lastMixed = { text, accent };
-  return accent;
+  return accents[Math.floor(Math.random() * accents.length)] ?? "en-US";
+}
+
+function getSpeaker(text: string) {
+  const choice = getAccentChoice();
+  if (last?.text === text && last.choice === choice && last.voice) {
+    return last;
+  }
+  const accent = choice === "mixed" ? pickMixedAccent() : choice;
+  const voice = pickRandomVoice(getVoices(accent)) ?? null;
+  last = { text, choice, accent, voice };
+  return last;
 }
 
 export function stopSpeaking() {
@@ -53,11 +69,10 @@ export function speak(text: string) {
   if (!canSpeak()) {
     return;
   }
-  const choice = getAccentChoice();
-  const accent = choice === "mixed" ? pickMixedAccent(text) : choice;
+  const { accent, voice } = getSpeaker(text);
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = accent;
-  utterance.voice = findVoice(accent) ?? null;
+  utterance.voice = voice;
   utterance.rate = 0.95;
   const finish = () => {
     if (current === utterance) {
