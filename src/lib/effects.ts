@@ -138,3 +138,15 @@ export function playCupSound() {
     BELL_PARTIALS,
   );
 }
+
+export function playLiftSound() {
+  playNotes(
+    [523.25, 659.26, 783.99, 1046.5, 1318.51].map((frequency, index) => ({
+      frequency,
+      at: index * 0.16,
+      seconds: 1,
+      volume: 0.07,
+    })),
+    SOFT_PARTIALS,
+  );
+}

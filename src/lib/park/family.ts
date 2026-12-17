@@ -1,3 +1,4 @@
+import { getDeckSpot } from "./balloon";
 import { getBoatHeight, type BoatPose } from "./floaters";
 import {
   BALL_GAME,
@@ -481,6 +482,31 @@ export function getSeat(
   };
 }
 
+function createBalloonGuests(base: Vec3, moment: Moment): Resident[] {
+  const guests: [LookName, number, number][] = [
+    ["skyGirl", 2.2, 0.7],
+    ["tealBoy", 2.62, 0.7],
+  ];
+  return guests.map(([look, angle, scale]) => {
+    const edge = {
+      x: base[0] + Math.sin(angle) * 1.72,
+      z: base[2] + Math.cos(angle) * 1.72,
+    };
+    const gap = Math.hypot(edge.x - moment.guest.x, edge.z - moment.guest.z);
+    const reach = 1.72 - smooth(1.5, 0.7, gap) * 0.85;
+    const spot = { x: Math.sin(angle) * reach, z: Math.cos(angle) * reach };
+    const [x, y, z] = getDeckSpot(base, spot);
+    const resident = createStanding(look, { x, z }, angle, moment, {
+      scale,
+      left: { up: scale < 1 ? wave(moment.time, 2.1, angle) * 0.7 : 0.1 },
+      headTurn: Math.sin(moment.time * 0.4 + angle) * 0.4,
+    });
+    resident.isWalking = false;
+    resident.motion.position = [x, y, z];
+    return resident;
+  });
+}
+
 function createHearts(
   spots: { at: Ground; height: number }[],
   time: number,
@@ -501,7 +527,12 @@ function createHearts(
 const point = (at: MapPoint) => toGround(at);
 
 export function createFamily(route: Ground[]) {
-  return (time: number, guest: Ground, boats: BoatPose[]): FamilyScene => {
+  return (
+    time: number,
+    guest: Ground,
+    boats: BoatPose[],
+    balloon: Vec3,
+  ): FamilyScene => {
     const moment = { time, guest };
     const ballGame = createBallGame(moment);
     const bubblePlay = createBubblePlay(moment);
@@ -516,6 +547,7 @@ export function createFamily(route: Ground[]) {
         ...bubblePlay.residents,
         ...plazaPlay.residents,
         ...createDuckFeeding(moment),
+        ...createBalloonGuests(balloon, moment),
         ...createStroll(
           route,
           [

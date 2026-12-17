@@ -1,4 +1,6 @@
+import { createBalloonPad } from "./balloon";
 import {
+  BALLOON,
   BENCHES,
   BRIDGE,
   CAFE,
@@ -9,16 +11,12 @@ import {
   getBridgeHeight,
   LAKE,
   LAMPS,
-  MAP_HEIGHT,
-  MAP_WIDTH,
-  METERS_PER_PIXEL,
   PICNIC,
   PLAZA,
   resample,
   smoothLoop,
   TABLES,
   toGround,
-  TOWER,
   WATER_LEVEL,
   type Ground,
 } from "./layout";
@@ -733,59 +731,6 @@ function addTown(mesh: MeshBuilder) {
   }
 }
 
-function addStreet(mesh: MeshBuilder) {
-  const x = (MAP_WIDTH * METERS_PER_PIXEL) / 2;
-  const z = (MAP_HEIGHT * METERS_PER_PIXEL) / 2;
-  const far = 320;
-  const lay = (left: number, right: number, back: number, front: number) =>
-    mesh.quad(
-      [left, -0.04, front],
-      [right, -0.04, front],
-      [right, -0.04, back],
-      [left, -0.04, back],
-    );
-  mesh.paint("#b9cfa6");
-  lay(-far, far, -far, -z);
-  lay(-far, far, z, far);
-  lay(-far, -x, -z, z);
-  lay(x, far, -z, z);
-}
-
-function addTower(mesh: MeshBuilder) {
-  const levels = 30;
-  const radiusAt = (t: number) => 8.4 * (1 - t * 0.28 - t ** 5 * 0.3);
-  for (let level = 0; level < levels; level += 1) {
-    const y0 = level * 3.1;
-    const r0 = radiusAt(level / levels);
-    const r1 = radiusAt((level + 0.9) / levels);
-    mesh.paint(
-      shade(hex("#9fcbe6"), 0.94 + (level % 2) * 0.09),
-      level % 3 === 0 ? 0.45 : 0.1,
-    );
-    mesh.at([0, y0, 0], () =>
-      mesh.lathe(
-        [
-          [r0, 0],
-          [r1, 2.8],
-        ],
-        4,
-      ),
-    );
-    mesh.paint("#dcebf4").at([0, y0 + 2.8, 0], () =>
-      mesh.lathe(
-        [
-          [r1 + 0.05, 0],
-          [r1 + 0.05, 0.3],
-        ],
-        4,
-      ),
-    );
-  }
-  mesh
-    .paint("#e8f1f6")
-    .at([0, levels * 3.1, 0], () => mesh.cylinder(0.3, 0.05, 9, 6));
-}
-
 export function createScenery(): MeshData {
   const mesh = new MeshBuilder();
   const place = (point: Ground, draw: () => void, turn = 0, y = 0) =>
@@ -807,6 +752,7 @@ export function createScenery(): MeshData {
     }
   });
   addDock(mesh);
+  place(toGround(BALLOON), () => createBalloonPad(mesh));
   place(toGround(PICNIC), () => addPicnic(mesh));
   place(toGround(CAFE), () => addCafe(mesh));
   place(toGround(GAZEBO), () => addGazebo(mesh));
@@ -814,9 +760,7 @@ export function createScenery(): MeshData {
     addFountain(mesh);
     addWishes(mesh);
   });
-  addStreet(mesh);
   addTown(mesh);
-  place(toGround(TOWER), () => addTower(mesh), 0.5);
   return mesh.data;
 }
 

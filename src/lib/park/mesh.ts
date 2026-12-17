@@ -1,5 +1,6 @@
 import {
   compose,
+  cross,
   identity,
   multiply,
   normalize,
@@ -7,6 +8,7 @@ import {
   rotationY,
   rotationZ,
   scaling,
+  subtract,
   translation,
   type Mat4,
   type Vec3,
@@ -123,6 +125,29 @@ export class MeshBuilder {
     this.quad([-x, 0, -z], [-x, 0, z], [-x, h, z], [-x, h, -z]);
     this.quad([-x, h, z], [x, h, z], [x, h, -z], [-x, h, -z]);
     this.quad([-x, 0, -z], [x, 0, -z], [x, 0, z], [-x, 0, z]);
+    return this;
+  }
+
+  surface(rows: Vec3[][]): this {
+    const last = rows.length - 1;
+    const ids = rows.map((row, r) =>
+      row.map((point, c) => {
+        const left = row[Math.max(c - 1, 0)];
+        const right = row[Math.min(c + 1, row.length - 1)];
+        const low = rows[Math.max(r - 1, 0)][c];
+        const high = rows[Math.min(r + 1, last)][c];
+        const along = subtract(right, left);
+        const up = subtract(high, low);
+        return this.vertex(point, normalize(cross(along, up)));
+      }),
+    );
+    for (let r = 0; r < last; r += 1) {
+      for (let c = 0; c < rows[r].length - 1; c += 1) {
+        const [a, b] = [ids[r][c], ids[r][c + 1]];
+        const [d, e] = [ids[r + 1][c], ids[r + 1][c + 1]];
+        this.data.indices.push(a, b, e, a, e, d);
+      }
+    }
     return this;
   }
 

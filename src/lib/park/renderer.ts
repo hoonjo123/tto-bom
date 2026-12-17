@@ -1,3 +1,6 @@
+import { createBalloonMesh, createRope } from "./balloon";
+import { createBird, createCar, createCity, createWheel } from "./city";
+import { createTower } from "./tower";
 import { createFoliage, type GroundProbe } from "./foliage";
 import {
   createColorTarget,
@@ -57,6 +60,7 @@ import {
   SKIN,
   SKY,
   SOLID,
+  TOWN,
   WATER,
 } from "./shaders";
 
@@ -64,16 +68,21 @@ const WIDTH = MAP_WIDTH * METERS_PER_PIXEL;
 const DEPTH = MAP_HEIGHT * METERS_PER_PIXEL;
 const SHADOW_SIZE = 2048;
 const SHADOW_REACH = 34;
+const PARK_REACH = 92;
+const HIGH_PLACE = 13;
+const HAZE = { low: 0.0085, high: 0.0021 };
+const FAR = 1900;
 const SHADOW_STEP = 5;
 const MIRROR_SCALE = 0.45;
 const PETAL_COUNT = 420;
 const DROP_COUNT = 260;
 const NO_CLIP = -1000;
-const RESIDENT_DETAIL = 0.6;
+const RESIDENT_DETAIL = 0.52;
 const RESIDENT_SIGHT = 78;
 const MIRROR_SIGHT = 42;
 const SOLID_FADE = 3.6;
 const RESIDENT_FADE = 4.7;
+const DECK_FADE = 2;
 const SPRITE_LIMIT = 96;
 const SPRITE_MODES = {
   shadows: 3,
@@ -101,9 +110,16 @@ export type Scene = {
   rush: number;
   rabbits: { look: LookName; at: Vec3; bones: Float32Array }[];
   hero: { at: Vec3; radius: number };
+  height: number;
+  sightline: [number, number, number, number];
   boats: Mat4[];
   wakes: number[];
   ducks: Mat4[];
+  balloon: Mat4;
+  rope: Mat4;
+  wheel: Mat4;
+  cars: Mat4[];
+  birds: Mat4[];
   props: { name: PropName; model: Mat4 }[];
   sprites: Record<keyof typeof SPRITE_MODES, Sprite[]>;
 };
@@ -126,7 +142,7 @@ function createCamera(
   const height = Math.tan(fov / 2);
   const width = height * aspect;
   return {
-    view: multiply(perspective(fov, aspect, 0.15, 620), look),
+    view: multiply(perspective(fov, aspect, 0.15, FAR), look),
     eye,
     right: [look[0] * width, look[4] * width, look[8] * width],
     up: [look[1] * height, look[5] * height, look[9] * height],
@@ -203,6 +219,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
 
   const programs = {
     solid: new Program(gl, SOLID),
+    town: new Program(gl, TOWN),
     skin: new Program(gl, SKIN),
     foliage: new Program(gl, FOLIAGE),
     shadowSolid: new Program(gl, SHADOW_SOLID),
@@ -226,14 +243,23 @@ export async function createRenderer(gl: Gl, assetPath: string) {
   images.forEach((image) => image.close());
 
   const { foliage, trunks, reflectedCount } = createFoliage(probe);
+  const city = createCity();
   const drawables = {
     scenery: uploadMesh(gl, createScenery()),
     trunks: uploadMesh(gl, trunks),
     foliage: uploadFoliage(gl, foliage),
     boat: uploadMesh(gl, createSwanBoat()),
     duck: uploadMesh(gl, createDuck()),
+    balloon: uploadMesh(gl, createBalloonMesh()),
+    rope: uploadMesh(gl, createRope()),
+    town: uploadMesh(gl, city.town),
+    tower: uploadMesh(gl, createTower()),
+    plants: uploadMesh(gl, city.plants),
+    wheel: uploadMesh(gl, createWheel()),
+    car: uploadMesh(gl, createCar()),
+    bird: uploadMesh(gl, createBird()),
     ground: uploadGrid(gl, WIDTH, DEPTH),
-    city: uploadCylinder(gl, 250, -6, 58, 2),
+    city: uploadCylinder(gl, 620, -15, 143, 2),
     petals: uploadParticles(gl, createSeeds(PETAL_COUNT, 5)),
     drops: uploadParticles(gl, createSeeds(DROP_COUNT, 9)),
     halos: uploadParticles(
@@ -274,23 +300,30 @@ export async function createRenderer(gl: Gl, assetPath: string) {
     gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0);
   };
 
-  const renderShadow = ({ palette, hero }: Scene) => {
-    const centerX = Math.round(hero.at[0] / SHADOW_STEP) * SHADOW_STEP;
-    const centerZ = Math.round(hero.at[2] / SHADOW_STEP) * SHADOW_STEP;
-    const key = `${centerX}/${centerZ}/${palette.sun.join()}`;
+  const renderShadow = ({ palette, hero, height }: Scene) => {
+    const isHigh = height > HIGH_PLACE;
+    const reach = isHigh ? PARK_REACH : SHADOW_REACH;
+    const centerX = isHigh
+      ? 0
+      : Math.round(hero.at[0] / SHADOW_STEP) * SHADOW_STEP;
+    const centerZ = isHigh
+      ? 0
+      : Math.round(hero.at[2] / SHADOW_STEP) * SHADOW_STEP;
+    const key = `${centerX}/${centerZ}/${reach}/${palette.sun.join()}`;
     if (key === shadowKey) {
       return;
     }
     shadowKey = key;
     const sun = normalize(palette.sun);
+    const away = reach * 2.06;
     const center: Vec3 = [centerX, 0, centerZ];
     const eye: Vec3 = [
-      center[0] + sun[0] * 70,
-      center[1] + sun[1] * 70,
-      center[2] + sun[2] * 70,
+      center[0] + sun[0] * away,
+      center[1] + sun[1] * away,
+      center[2] + sun[2] * away,
     ];
     shadowView = multiply(
-      orthographic(SHADOW_REACH, 1, 140),
+      orthographic(reach, 1, away * 2),
       lookAt(eye, center),
     );
     gl.bindFramebuffer(gl.FRAMEBUFFER, shadow.frame);
@@ -310,7 +343,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
   };
 
   const renderWorld = (camera: Camera, scene: Scene, isMirror: boolean) => {
-    const { palette, time, hero } = scene;
+    const { palette, time, hero, height } = scene;
     const shared = {
       uView: camera.view,
       uEye: camera.eye,
@@ -322,6 +355,11 @@ export async function createRenderer(gl: Gl, assetPath: string) {
       uFog: palette.fog,
       uHorizon: palette.horizon,
       uNight: palette.night,
+      uSightline: scene.sightline,
+      uHaze:
+        HAZE.low +
+        (HAZE.high - HAZE.low) *
+          Math.min(Math.max(scene.height - 4, 0) / 45, 1),
       uClipY: isMirror ? WATER_LEVEL : NO_CLIP,
       uHero: [...hero.at, hero.radius],
       uShadowView: shadowView,
@@ -339,18 +377,30 @@ export async function createRenderer(gl: Gl, assetPath: string) {
 
     gl.disable(gl.BLEND);
     begin(programs.solid);
-    programs.solid.set({ uModel: identity(), uFur: 0, uFade: SOLID_FADE });
+    programs.solid.set({
+      uModel: identity(),
+      uFur: 0,
+      uFade: SOLID_FADE,
+      uShine: 0,
+    });
     draw(drawables.scenery);
     draw(drawables.trunks);
     [
       [drawables.boat, scene.boats] as const,
       [drawables.duck, scene.ducks] as const,
+      [drawables.rope, [scene.rope]] as const,
+      [drawables.wheel, height > 0 ? [scene.wheel] : []] as const,
+      [drawables.car, isMirror ? [] : scene.cars] as const,
+      [drawables.bird, scene.birds] as const,
     ].forEach(([drawable, models]) =>
       models.forEach((model) => {
         programs.solid.set({ uModel: model });
         draw(drawable);
       }),
     );
+    programs.solid.set({ uModel: scene.balloon, uShine: 0.26 });
+    draw(drawables.balloon);
+    programs.solid.set({ uShine: 0 });
     scene.props.forEach(({ name, model }) => {
       programs.solid.set({ uModel: model });
       draw(props[name]);
@@ -363,7 +413,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
       if (isInSight(camera, at, sight)) {
         programs.skin.set({
           uBones: bones,
-          uFade: look === "tomi" ? 0 : RESIDENT_FADE,
+          uFade: look === "tomi" ? 0 : height > 0 ? DECK_FADE : RESIDENT_FADE,
         });
         draw(skins[look]);
       }
@@ -383,6 +433,20 @@ export async function createRenderer(gl: Gl, assetPath: string) {
       programs.ground.bind("uStone", 5, textures.stone);
       programs.ground.bind("uPlank", 6, textures.plank);
       draw(drawables.ground);
+    }
+
+    begin(programs.town);
+    programs.town.set({
+      uWater: palette.water,
+      uDeep: palette.deepWater,
+      uZenith: palette.zenith,
+    });
+    draw(drawables.tower);
+    if (!isMirror) {
+      draw(drawables.town);
+      if (height > 0) {
+        draw(drawables.plants);
+      }
     }
 
     begin(programs.city);

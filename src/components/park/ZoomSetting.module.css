@@ -1,0 +1,26 @@
+.group {
+  position: absolute;
+  top: calc(70px + env(safe-area-inset-top));
+  left: 14px;
+  display: flex;
+  padding: 4px;
+  border-radius: 23px;
+  background: var(--surface);
+}
+
+.option {
+  min-width: 48px;
+  height: 38px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 19px;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.option[aria-pressed="true"] {
+  background: var(--blue);
+  color: var(--ink);
+}

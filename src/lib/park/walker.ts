@@ -1,5 +1,6 @@
 import type { GroundProbe } from "./foliage";
 import {
+  BALLOON,
   BENCHES,
   BOUNDS,
   BRIDGE,
@@ -56,6 +57,7 @@ const BLOCKS = [
   [[PLAZA.at], 4.6],
   [[GAZEBO], 3.4],
   [[PICNIC], 1.9],
+  [[BALLOON], 3.2],
 ].flatMap(([points, radius]) =>
   (points as MapPoint[]).map((point) => ({
     ...toGround(point),
@@ -175,6 +177,7 @@ export function createWalker(probe: GroundProbe, route: Ground[]) {
     rise: 0,
     climb: 0,
     isJumping: false,
+    hasTapped: false,
   };
   let routeIndex = -1;
   let errand: { seat: Seat; spot: Ground; left: number } | null = null;
@@ -282,9 +285,10 @@ export function createWalker(probe: GroundProbe, route: Ground[]) {
   };
 
   const jump = (delta: number) => {
-    if (state.isJumping && state.rise === 0) {
+    if ((state.isJumping || state.hasTapped) && state.rise === 0) {
       state.climb = JUMP_SPEED;
     }
+    state.hasTapped = false;
     if (state.rise === 0 && state.climb === 0) {
       return;
     }

@@ -217,8 +217,6 @@ export const PINE_TREES: MapPoint[] = [
   [52, 560],
   [172, 684],
   [207, 690],
-  [1235, 690],
-  [1195, 704],
   [778, 66],
 ];
 
@@ -269,9 +267,10 @@ export const BALL_GAME: MapPoint = [842, 580];
 export const BUBBLE_PLAY: MapPoint = [500, 582];
 export const PLAZA_PLAY: MapPoint = [672, 666];
 export const DUCK_FEEDING: MapPoint = [1004, 577];
+export const BALLOON: MapPoint = [1196, 647];
 export const CAFE: MapPoint = [1166, 390];
 export const GAZEBO: MapPoint = [272, 408];
-export const TOWER: MapPoint = [1330, -30];
+export const TOWER: Ground = { x: 80, z: -85.3 };
 
 export const BRIDGE = {
   x: 0,

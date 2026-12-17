@@ -1,3 +1,5 @@
+import { TOWER } from "./layout";
+
 const HEADER = `#version 300 es
 precision highp float;
 precision highp sampler2DShadow;
@@ -47,9 +49,10 @@ float sunlit(vec3 p, vec3 n) {
   return mix(1., sum * .25, fade);
 }
 
+uniform float uHaze;
 vec3 mist(vec3 color, vec3 p) {
   float far = length(p - uEye);
-  float amount = 1. - exp(-max(far - 16., 0.) * .0085);
+  float amount = 1. - exp(-max(far - 16., 0.) * uHaze);
   return mix(color, uFog, min(amount, .86));
 }
 
@@ -66,8 +69,16 @@ vec3 illuminate(vec3 color, vec3 n, vec3 p, float wrap, float shadow) {
 `;
 
 const FADE = `
+uniform vec4 uSightline;
 void fadeNear(vec3 p, float from, float to) {
   float near = length(p - uEye);
+  vec3 gap = uSightline.xyz - uEye;
+  float reach = length(gap);
+  float along = dot(p - uEye, gap / reach);
+  float aside = length(p - uEye - gap / reach * along);
+  if (to > 0. && p.y > uSightline.y - .55 && along > 0. && along < reach - 1. && aside < uSightline.w) {
+    near = min(near, mix(from, to, .12 + .88 * smoothstep(uSightline.w * .55, uSightline.w, aside)));
+  }
   if (near < to) {
     vec2 cell = mod(floor(gl_FragCoord.xy), 4.);
     float order = fract((cell.x * 4. + cell.y * 9. + cell.x * cell.y * 3.) / 16.);
@@ -123,6 +134,7 @@ in vec3 vNormal;
 in vec4 vColor;
 uniform float uFur;
 uniform float uFade;
+uniform float uShine;
 out vec4 outColor;
 void main() {
   if (vPosition.y < uClipY) discard;
@@ -131,6 +143,7 @@ void main() {
   vec3 eye = normalize(uEye - vPosition);
   float shadow = uFur > 0. ? mix(1., sunlit(vPosition, n), .55) : sunlit(vPosition, n);
   vec3 color = illuminate(vColor.rgb, n, vPosition, mix(.25, .9, uFur), shadow);
+  color *= 1. + uShine * (1. - uNight * .7) * step(.25, vColor.a);
   float rim = pow(1. - max(dot(n, eye), 0.), 2.4);
   color += rim * uFur * (uAmbientSky * .22 + uLight * .12) * vColor.rgb;
   vec3 glow = mix(vColor.rgb, vec3(1., .84, .52), .55) * 1.18;
@@ -408,6 +421,117 @@ void main() {
 }`,
 };
 
+export const TOWN = {
+  vertex: `${HEADER}
+layout(location = 0) in vec3 aPosition;
+layout(location = 1) in vec3 aNormal;
+layout(location = 2) in vec4 aColor;
+uniform mat4 uView;
+out vec3 vPosition;
+out vec3 vNormal;
+out vec4 vColor;
+void main() {
+  vPosition = aPosition;
+  vNormal = aNormal;
+  vColor = aColor;
+  gl_Position = uView * vec4(aPosition, 1.);
+}`,
+  fragment: `${HEADER}${LIGHTING}${NOISE}
+in vec3 vPosition;
+in vec3 vNormal;
+in vec4 vColor;
+uniform float uTime;
+uniform vec3 uWater;
+uniform vec3 uDeep;
+uniform vec3 uZenith;
+out vec4 outColor;
+const vec2 TOWER = vec2(${TOWER.x.toFixed(2)}, ${TOWER.z.toFixed(2)});
+const vec2 BLOCK = vec2(40., 42.6667);
+float dash(float across, float along, float soft) {
+  return smoothstep(.16 + soft, .1, abs(across)) * step(fract(along / 7.), .5);
+}
+void main() {
+  vec3 p = vPosition;
+  vec3 n = normalize(vNormal);
+  vec3 eye = normalize(uEye - p);
+  float kind = vColor.a;
+  vec3 color = vColor.rgb;
+  float facing = smoothstep(-.35, 1., dot(n, uSun));
+  vec3 light = mix(uAmbientGround, uAmbientSky, n.y * .5 + .5) + uLight * facing;
+  vec3 glow = vec3(0.);
+  if (kind > .9) {
+    float a = noise(p.xz * .09 + uTime * .12);
+    float b = noise(vec2(p.x * .05, p.z * .4) + uTime * .1);
+    float fresnel = pow(1. - max(eye.y, 0.), 2.2);
+    color = mix(mix(uDeep, uWater, .35 + a * .4), uHorizon, fresnel * .75);
+    color += smoothstep(.62, .85, b) * .1 * (uLight + .25);
+    vec3 m = normalize(vec3((a - .5) * .5, 1., (b - .5) * .5));
+    color += pow(max(dot(reflect(-eye, m), uSun), 0.), 40.) * uLight * .9;
+    outColor = vec4(mist(color, p), 1.);
+    return;
+  }
+  if (kind > .75) {
+    vec2 around = p.xz - TOWER;
+    vec2 cell = vec2(atan(around.x, around.y) * 24., p.y / 2.7);
+    vec2 f = fract(cell);
+    float blur = clamp(max(fwidth(cell.y) * 1.5 - .3, 0.), 0., 1.);
+    float floorLine = mix(smoothstep(.16, .08, f.y), .12, blur);
+    float fin = mix(smoothstep(.12, .05, abs(f.x - .5)), .1, blur);
+    float high = smoothstep(20., 165., p.y);
+    vec3 sky = mix(uHorizon, uZenith, .25 + high * .4);
+    float edge = pow(1. - max(dot(n, eye), 0.), 2.);
+    color = mix(color * light, sky * 1.04, .36 + edge * .4);
+    color *= 1. - floorLine * .2;
+    color = mix(color, color * 1.18 + .03, fin);
+    color += pow(max(dot(reflect(-eye, n), uSun), 0.), 14.) * uLight * .7;
+    float who = hash(floor(cell * vec2(.5, 1.)) + 3.);
+    float lit = mix(step(.26, who) * (1. - floorLine) * (1. - fin * .7), .58, blur) * smoothstep(.97, .5, high);
+    vec3 warm = mix(vec3(1., .7, .34), vec3(1., .88, .62), who);
+    float dusk = smoothstep(.3, 1., uNight);
+    color = mix(color, warm * (.75 + who * .3), lit * dusk * .8);
+    color += vec3(.95, .72, .92) * dusk * smoothstep(.83, .97, p.y / 168.) * .85;
+    outColor = vec4(mix(color, mist(color, p), .5), 1.);
+    return;
+  }
+  if (kind > .65) {
+    vec3 shine = mix(vec3(1., .9, .72), vec3(1., .84, .95), smoothstep(120., 160., p.y));
+    color = mix(color * light, shine * 1.1, smoothstep(.2, .9, uNight));
+    outColor = vec4(mix(color, mist(color, p), .45), 1.);
+    return;
+  }
+  if (kind > .3) {
+    if (abs(n.y) < .5) {
+      bool isGlass = kind > .5;
+      vec2 size = isGlass ? vec2(2.6, 3.4) : vec2(3.3, 3.4);
+      vec2 cell = vec2(abs(n.x) > .5 ? p.z : p.x, p.y) / size;
+      vec2 f = fract(cell);
+      float blur = clamp(max(fwidth(cell.x), fwidth(cell.y)) * 1.6 - .35, 0., 1.);
+      vec2 low = isGlass ? vec2(.06, .1) : vec2(.24, .28);
+      float pane = step(low.x, f.x) * step(f.x, 1. - low.x) * step(low.y, f.y) * step(f.y, 1. - low.y * .6);
+      pane = mix(pane, isGlass ? .72 : .3, blur);
+      vec3 sky = mix(uHorizon, vec3(.55, .75, .9) * (uAmbientSky + .1), .5);
+      vec3 glass = isGlass ? mix(color * .82, sky, .35 + .25 * smoothstep(0., 60., p.y)) : mix(color * .62, sky * .8, .4);
+      color = mix(color * (isGlass ? 1.05 : 1.), glass, pane);
+      float who = hash(floor(cell) + floor(p.xz / 9.) * 3.1 + abs(n.x) * 17.);
+      float lit = mix(step(.56, who), .42, blur) * pane;
+      glow = mix(vec3(1., .8, .48), vec3(1., .93, .78), hash(floor(cell) + 5.)) * lit * smoothstep(.25, 1., uNight) * .95;
+      color *= mix(.8, 1., smoothstep(0., 9., p.y));
+    }
+  } else if (kind > .1) {
+    vec2 line = mod(p.xz - vec2(100., 64.) + BLOCK * .5, BLOCK) - BLOCK * .5;
+    float far = length(p - uEye);
+    float soft = far * .0016;
+    float marks = dash(line.x, p.z, soft) * step(6., abs(line.y)) + dash(line.y, p.x, soft) * step(6., abs(line.x));
+    color = mix(color, vec3(.97, .95, .9), clamp(marks, 0., 1.) * .8);
+    float street = exp(-abs(line.x) * .35) + exp(-abs(line.y) * .35);
+    vec2 pole = fract(p.xz / 14.) - .5;
+    glow = vec3(1., .68, .36) * uNight * min(street, 1.) * (.12 + .2 * smoothstep(.5, .0, length(pole)));
+  }
+  color = color * light;
+  outColor = vec4(mist(color * (1. - min(dot(glow, vec3(.5)), .6)) + glow, p), 1.);
+}`,
+};
+
 export const CITY = {
   vertex: `${HEADER}
 layout(location = 0) in vec3 aPosition;
@@ -417,7 +541,7 @@ uniform vec3 uEye;
 out vec2 vUv;
 void main() {
   vUv = aUv;
-  gl_Position = uView * vec4(aPosition + vec3(uEye.x, 0., uEye.z) * .75, 1.);
+  gl_Position = uView * vec4(aPosition + vec3(uEye.x, 0., uEye.z) * .85, 1.);
 }`,
   fragment: `${HEADER}
 in vec2 vUv;

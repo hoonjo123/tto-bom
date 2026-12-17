@@ -1,8 +1,16 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+  type WheelEvent,
+} from "react";
 import type { Park } from "@/lib/park/createPark";
 import styles from "./ParkControls.module.css";
 
 const STICK_REACH = 46;
+const PINCH_RATIO = 1.3;
+const WHEEL_STEP = 90;
 
 const KEYS: Record<string, [number, number]> = {
   ArrowUp: [0, 1],
@@ -32,10 +40,13 @@ type Props = {
   park: Park;
   isRunning: boolean;
   isPaused: boolean;
+  onZoom: (step: number) => void;
 };
 
-export function ParkControls({ park, isRunning, isPaused }: Props) {
+export function ParkControls({ park, isRunning, isPaused, onZoom }: Props) {
   const drags = useRef(new Map<number, Drag>());
+  const pinch = useRef<number | null>(null);
+  const wheel = useRef(0);
   const [stick, setStick] = useState<Stick | null>(null);
 
   useEffect(() => {
@@ -117,6 +128,21 @@ export function ParkControls({ park, isRunning, isPaused }: Props) {
     const dx = event.clientX - drag.x;
     const dy = event.clientY - drag.y;
     if (!drag.isStick) {
+      const looks = [...drags.current.values()].filter(
+        ({ isStick }) => !isStick,
+      );
+      if (looks.length > 1) {
+        drag.x = event.clientX;
+        drag.y = event.clientY;
+        const [a, b] = looks;
+        const gap = Math.hypot(a.x - b.x, a.y - b.y);
+        const start = (pinch.current ??= gap);
+        if (gap > start * PINCH_RATIO || gap < start / PINCH_RATIO) {
+          pinch.current = gap;
+          onZoom(gap > start ? -1 : 1);
+        }
+        return;
+      }
       park.rotate(dx, dy);
       drag.x = event.clientX;
       drag.y = event.clientY;
@@ -132,15 +158,25 @@ export function ParkControls({ park, isRunning, isPaused }: Props) {
   const handleEnd = (event: PointerEvent<HTMLDivElement>) => {
     const drag = drags.current.get(event.pointerId);
     drags.current.delete(event.pointerId);
+    pinch.current = null;
     if (drag?.isStick) {
       park.setStick(0, 0);
       setStick(null);
     }
   };
 
+  const handleWheel = ({ deltaY }: WheelEvent<HTMLDivElement>) => {
+    wheel.current += deltaY;
+    if (Math.abs(wheel.current) > WHEEL_STEP) {
+      onZoom(Math.sign(wheel.current));
+      wheel.current = 0;
+    }
+  };
+
   return (
     <div
       className={styles.area}
+      onWheel={handleWheel}
       onPointerDown={handleDown}
       onPointerMove={handleMove}
       onPointerUp={handleEnd}

@@ -59,6 +59,19 @@
   cursor: default;
 }
 
+.height {
+  position: absolute;
+  top: calc(132px + env(safe-area-inset-top));
+  left: 14px;
+  padding: 8px 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
 .wish {
   position: absolute;
   top: 22%;

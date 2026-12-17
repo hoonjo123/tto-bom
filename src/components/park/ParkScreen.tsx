@@ -8,6 +8,7 @@ import {
   playCoinSound,
   playCupSound,
   playJumpSound,
+  playLiftSound,
   playSplashSound,
 } from "@/lib/effects";
 import { startParkMusic, wakeMusic } from "@/lib/music";
@@ -18,6 +19,7 @@ import type {
   ParkSpot,
   ParkStatus,
 } from "@/lib/park/createPark";
+import type { Zoom } from "@/lib/park/camera";
 import type { TimeOfDay } from "@/lib/park/palettes";
 import { DrinkPanel } from "./DrinkPanel";
 import { MusicMenu } from "./MusicMenu";
@@ -26,7 +28,10 @@ import { ParkControls } from "./ParkControls";
 import { ParkHint } from "./ParkHint";
 import { TimeSetting } from "./TimeSetting";
 import { WishPanel } from "./WishPanel";
+import { ZoomSetting } from "./ZoomSetting";
 import styles from "./ParkScreen.module.css";
+
+const ZOOMS: Zoom[] = ["near", "middle", "far"];
 
 type Panel = "music" | "wish" | "drink";
 
@@ -36,6 +41,7 @@ const START_STATUS: ParkStatus = {
   isAuto: false,
   isRunning: false,
   isReturning: false,
+  height: 0,
 };
 
 const SOUNDS: Record<ParkSound, () => void> = {
@@ -43,6 +49,7 @@ const SOUNDS: Record<ParkSound, () => void> = {
   coin: playCoinSound,
   splash: playSplashSound,
   cup: playCupSound,
+  lift: playLiftSound,
 };
 
 export function ParkScreen() {
@@ -54,6 +61,7 @@ export function ParkScreen() {
   const [chosenTime, setChosenTime] = useState<TimeOfDay | null>(null);
   const [panel, setPanel] = useState<Panel | null>(null);
   const [wish, setWish] = useState("");
+  const [zoom, setZoom] = useState<Zoom>("middle");
   const isDark = useIsDark();
   const time = chosenTime ?? (isDark ? "night" : "day");
 
@@ -108,6 +116,14 @@ export function ParkScreen() {
     park?.start();
   }, [park, time]);
 
+  useEffect(() => {
+    park?.setZoom(zoom);
+  }, [park, zoom]);
+
+  const stepZoom = (step: number) => {
+    setZoom((current) => ZOOMS[ZOOMS.indexOf(current) + step] ?? current);
+  };
+
   const retry = () => {
     setHasFailed(false);
     setStatus(START_STATUS);
@@ -117,6 +133,8 @@ export function ParkScreen() {
   const visit = (spot: ParkSpot) => {
     if (spot === "boat") {
       park?.boardBoat();
+    } else if (spot === "balloon") {
+      park?.boardBalloon();
     } else if (spot === "bench") {
       park?.sit();
     } else {
@@ -146,15 +164,22 @@ export function ParkScreen() {
             park={park}
             isRunning={status.isRunning}
             isPaused={panel !== null}
+            onZoom={stepZoom}
           />
           {panel !== "wish" && panel !== "drink" && (
-            <ParkActions park={park} status={status} onVisit={visit} />
+            <>
+              <ParkActions park={park} status={status} onVisit={visit} />
+              <ZoomSetting zoom={zoom} onChange={setZoom} />
+            </>
           )}
           {status.mode === "wishing" && (
             <p className={styles.wish} role="status">
               {wish && <strong>{wish}</strong>}
               소원이 분수에 닿았어요. 꼭 이루어질 거예요!
             </p>
+          )}
+          {status.mode === "ballooning" && (
+            <p className={styles.height}>높이 {status.height}m</p>
           )}
           {panel && (
             <button

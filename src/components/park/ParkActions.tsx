@@ -1,12 +1,24 @@
 import { Icon } from "@/components/ui/Icon";
-import type { Park, ParkSpot, ParkStatus } from "@/lib/park/createPark";
+import type {
+  Park,
+  ParkMode,
+  ParkSpot,
+  ParkStatus,
+} from "@/lib/park/createPark";
 import styles from "./ParkActions.module.css";
 
 const SPOT_LABELS: Record<ParkSpot, string> = {
   boat: "오리배 타기",
+  balloon: "기구 타기",
   fountain: "소원 빌기",
   cafe: "커피 마시기",
   bench: "앉아서 쉬기",
+};
+
+const AUTO_LABELS: Partial<Record<ParkMode, string>> = {
+  walking: "자동 산책",
+  boating: "둥둥 떠다니기",
+  ballooning: "천천히 둘러보기",
 };
 
 type Props = {
@@ -17,9 +29,10 @@ type Props = {
 
 export function ParkActions({ park, status, onVisit }: Props) {
   const { mode, near, isAuto, isReturning } = status;
+  const autoLabel = AUTO_LABELS[mode];
   const isWalking = mode === "walking";
   const isBoating = mode === "boating";
-  const autoLabel = isBoating ? "둥둥 떠다니기" : "자동 산책";
+  const isBallooning = mode === "ballooning";
 
   return (
     <div className={styles.actions}>
@@ -42,7 +55,16 @@ export function ParkActions({ park, status, onVisit }: Props) {
           {isReturning ? "선착장으로 가는 중" : "선착장으로 가기"}
         </button>
       )}
-      {(isWalking || isBoating) && (
+      {isBallooning && (
+        <button
+          className={styles.action}
+          disabled={isReturning}
+          onClick={park.returnBalloon}
+        >
+          {isReturning ? "내려가는 중" : "내려가기"}
+        </button>
+      )}
+      {autoLabel && (
         <button
           className={styles.action}
           aria-pressed={isAuto}

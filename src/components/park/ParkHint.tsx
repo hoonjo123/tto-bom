@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styles from "./ParkHint.module.css";
 
-const STORAGE_KEY = "ttobom:park-hint-2";
+const STORAGE_KEY = "ttobom:park-hint-3";
 
 function readIsSeen(): boolean {
   try {
@@ -64,7 +64,7 @@ export function ParkHint() {
         </div>
         <div>
           <dt>놀거리</dt>
-          <dd>오리배, 분수, 카페, 벤치에 가까이 가 보세요</dd>
+          <dd>기구, 오리배, 분수, 카페, 벤치에 가까이 가 보세요</dd>
         </div>
       </dl>
       <button className={styles.close} onClick={close}>
