@@ -19,6 +19,7 @@ import {
 } from "@/lib/trail";
 import { consumeWalk } from "@/lib/walk";
 import { TrailMap } from "./TrailMap";
+import { isInRange, useVisibleRange } from "./useVisibleRange";
 import styles from "./Trail.module.css";
 
 type Props = {
@@ -139,6 +140,7 @@ export function Trail({
   finishedMessage,
   canStudyMore,
 }: Props) {
+  const trailRef = useRef<HTMLDivElement>(null);
   const mascotRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [practice, setPractice] = useState<Practice | null>(null);
@@ -149,6 +151,7 @@ export function Trail({
   const mascotNode = nodes[mascotIndex];
   const mascotPoint = points[mascotIndex];
   const previousPoint = points[mascotIndex - 1];
+  const range = useVisibleRange(trailRef, mascotPoint.y);
 
   const { x, y } = mascotPoint;
   const previousX = previousPoint?.x ?? x;
@@ -199,26 +202,40 @@ export function Trail({
 
   return (
     <div className={styles.viewport}>
-      <div className={styles.trail} style={{ width: TRAIL_WIDTH, height }}>
-        <TrailMap nodes={nodes} points={points} mascotIndex={mascotIndex} height={height} />
-        {nodes.map((node, index) =>
-          node.kind === "sign" ? (
+      <div
+        ref={trailRef}
+        className={styles.trail}
+        style={{ width: TRAIL_WIDTH, height }}
+      >
+        <TrailMap
+          nodes={nodes}
+          points={points}
+          mascotIndex={mascotIndex}
+          height={height}
+          range={range}
+        />
+        {nodes.map((node, index) => {
+          const point = points[index];
+          if (!isInRange(range, point.y)) {
+            return null;
+          }
+          return node.kind === "sign" ? (
             <Sign
               key={node.key}
               node={node}
-              point={points[index]}
+              point={point}
               onPractice={openPractice}
             />
           ) : (
             <Stop
               key={node.key}
               node={node}
-              point={points[index]}
+              point={point}
               hasMascot={index === mascotIndex}
               onPractice={openPractice}
             />
-          ),
-        )}
+          );
+        })}
         <div
           ref={mascotRef}
           className={`${styles.mascot} ${isOnStop ? "" : styles.onSign}`}

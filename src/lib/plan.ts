@@ -32,6 +32,7 @@ export const DEFAULT_PLAN_DAYS: PlanDays = 30;
 
 export const LESSON_SIZE = 5;
 export const REVIEW_SIZE = 12;
+export const NOTE_PRACTICE_SIZE = 10;
 
 const NEW_WORD_RATIO = 0.8;
 const OVERLOAD_RATIO = 1.5;

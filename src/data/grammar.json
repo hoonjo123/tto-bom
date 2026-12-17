@@ -1594,5 +1594,3545 @@
     "past": "deleted",
     "participle": "deleted",
     "progressive": "deleting"
+  },
+  "374": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "pets"
+  },
+  "375": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "textbooks"
+  },
+  "377": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "cabins"
+  },
+  "378": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "conductors"
+  },
+  "379": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "inspectors"
+  },
+  "380": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "interns"
+  },
+  "381": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "semesters"
+  },
+  "382": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "confirmations"
+  },
+  "383": {
+    "kind": "noun",
+    "countability": "mostlyPlural",
+    "plural": "congratulations"
+  },
+  "384": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "385": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "graphs"
+  },
+  "386": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "takers"
+  },
+  "387": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "utilities"
+  },
+  "388": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "vouchers"
+  },
+  "389": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "bankers"
+  },
+  "390": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "391": {
+    "kind": "verb",
+    "past": "minimized",
+    "participle": "minimized",
+    "progressive": "minimizing"
+  },
+  "393": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "paychecks"
+  },
+  "396": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "sellers"
+  },
+  "397": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "sidewalks"
+  },
+  "399": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "soups"
+  },
+  "400": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "401": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "wallets"
+  },
+  "402": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "cashiers"
+  },
+  "404": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "drills"
+  },
+  "405": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "fountains"
+  },
+  "406": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "juices"
+  },
+  "407": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "lanes"
+  },
+  "408": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "409": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "posters"
+  },
+  "411": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "retailers"
+  },
+  "412": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "vacancies"
+  },
+  "413": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "benches"
+  },
+  "415": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "directories"
+  },
+  "416": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "417": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "housekeepers"
+  },
+  "418": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "internships"
+  },
+  "420": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "organizers"
+  },
+  "422": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "predictions"
+  },
+  "423": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "subscribers"
+  },
+  "424": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "booklets"
+  },
+  "425": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "conditioners"
+  },
+  "426": {
+    "kind": "verb",
+    "past": "enrolled",
+    "participle": "enrolled",
+    "progressive": "enrolling"
+  },
+  "427": {
+    "kind": "verb",
+    "past": "frustrated",
+    "participle": "frustrated",
+    "progressive": "frustrating"
+  },
+  "428": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "garments"
+  },
+  "429": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "orientations"
+  },
+  "430": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "outlets"
+  },
+  "431": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "packets"
+  },
+  "432": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "plumbers"
+  },
+  "433": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "specifications"
+  },
+  "434": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "autos"
+  },
+  "435": {
+    "kind": "verb",
+    "past": "decorated",
+    "participle": "decorated",
+    "progressive": "decorating"
+  },
+  "436": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "deductions"
+  },
+  "440": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "flyers"
+  },
+  "441": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "franchises"
+  },
+  "443": {
+    "kind": "verb",
+    "past": "interrupted",
+    "participle": "interrupted",
+    "progressive": "interrupting"
+  },
+  "444": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "ovens"
+  },
+  "445": {
+    "kind": "noun",
+    "countability": "pluralOnly"
+  },
+  "446": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "refrigerators"
+  },
+  "447": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "showrooms"
+  },
+  "448": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "vegetarians"
+  },
+  "449": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "administrators"
+  },
+  "450": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "brokers"
+  },
+  "451": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "cancellations"
+  },
+  "452": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "jets"
+  },
+  "455": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "456": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "458": {
+    "kind": "verb",
+    "past": "automated",
+    "participle": "automated",
+    "progressive": "automating"
+  },
+  "459": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "ferries"
+  },
+  "460": {
+    "kind": "verb",
+    "past": "finalized",
+    "participle": "finalized",
+    "progressive": "finalizing"
+  },
+  "461": {
+    "kind": "verb",
+    "past": "incurred",
+    "participle": "incurred",
+    "progressive": "incurring"
+  },
+  "462": {
+    "kind": "verb",
+    "past": "instructed",
+    "participle": "instructed",
+    "progressive": "instructing"
+  },
+  "463": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "luncheons"
+  },
+  "464": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "microphones"
+  },
+  "465": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "overviews"
+  },
+  "466": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "projectors"
+  },
+  "467": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "shortages"
+  },
+  "469": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "accomplishments"
+  },
+  "470": {
+    "kind": "verb",
+    "past": "accustomed",
+    "participle": "accustomed",
+    "progressive": "accustoming"
+  },
+  "471": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "clinics"
+  },
+  "472": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "desktops"
+  },
+  "473": {
+    "kind": "verb",
+    "past": "jogged",
+    "participle": "jogged",
+    "progressive": "jogging"
+  },
+  "474": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "475": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "naps"
+  },
+  "476": {
+    "kind": "verb",
+    "past": "reinforced",
+    "participle": "reinforced",
+    "progressive": "reinforcing"
+  },
+  "477": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "senders"
+  },
+  "478": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "vacuums"
+  },
+  "481": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "482": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "cargoes"
+  },
+  "483": {
+    "kind": "verb",
+    "past": "cooperated",
+    "participle": "cooperated",
+    "progressive": "cooperating"
+  },
+  "484": {
+    "kind": "verb",
+    "past": "distracted",
+    "participle": "distracted",
+    "progressive": "distracting"
+  },
+  "485": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "dividends"
+  },
+  "486": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "exemptions"
+  },
+  "487": {
+    "kind": "verb",
+    "past": "furnished",
+    "participle": "furnished",
+    "progressive": "furnishing"
+  },
+  "489": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "491": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "pharmacies"
+  },
+  "495": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "scholarships"
+  },
+  "496": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "seekers"
+  },
+  "497": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "towels"
+  },
+  "501": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "apologies"
+  },
+  "502": {
+    "kind": "verb",
+    "past": "assembled",
+    "participle": "assembled",
+    "progressive": "assembling"
+  },
+  "504": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "boardrooms"
+  },
+  "505": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "carpenters"
+  },
+  "506": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "caterers"
+  },
+  "507": {
+    "kind": "verb",
+    "past": "classified",
+    "participle": "classified",
+    "progressive": "classifying"
+  },
+  "508": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "consultations"
+  },
+  "510": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "gloves"
+  },
+  "511": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "512": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "malfunctions"
+  },
+  "514": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "515": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "postcards"
+  },
+  "517": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "revisions"
+  },
+  "519": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "tomatoes"
+  },
+  "520": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "trays"
+  },
+  "521": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "vendors"
+  },
+  "522": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "withdrawals"
+  },
+  "524": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "badges"
+  },
+  "525": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "brakes"
+  },
+  "526": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "calculations"
+  },
+  "527": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "coordinators"
+  },
+  "529": {
+    "kind": "verb",
+    "past": "equipped",
+    "participle": "equipped",
+    "progressive": "equipping"
+  },
+  "530": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "excursions"
+  },
+  "532": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "534": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "librarians"
+  },
+  "535": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "536": {
+    "kind": "verb",
+    "past": "merged",
+    "participle": "merged",
+    "progressive": "merging"
+  },
+  "537": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "performers"
+  },
+  "538": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "pharmacists"
+  },
+  "539": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "pizzas"
+  },
+  "540": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "resignations"
+  },
+  "541": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "reviewers"
+  },
+  "542": {
+    "kind": "verb",
+    "past": "terminated",
+    "participle": "terminated",
+    "progressive": "terminating"
+  },
+  "543": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "translations"
+  },
+  "545": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "actresses"
+  },
+  "548": {
+    "kind": "verb",
+    "past": "congratulated",
+    "participle": "congratulated",
+    "progressive": "congratulating"
+  },
+  "549": {
+    "kind": "verb",
+    "past": "escorted",
+    "participle": "escorted",
+    "progressive": "escorting"
+  },
+  "551": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "masks"
+  },
+  "552": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "purchasers"
+  },
+  "553": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "purses"
+  },
+  "554": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "realtors"
+  },
+  "555": {
+    "kind": "verb",
+    "past": "rearranged",
+    "participle": "rearranged",
+    "progressive": "rearranging"
+  },
+  "556": {
+    "kind": "verb",
+    "past": "reopened",
+    "participle": "reopened",
+    "progressive": "reopening"
+  },
+  "557": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "soaps"
+  },
+  "558": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "spokespeople"
+  },
+  "560": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "airfares"
+  },
+  "561": {
+    "kind": "verb",
+    "past": "baked",
+    "participle": "baked",
+    "progressive": "baking"
+  },
+  "565": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "hobbies"
+  },
+  "567": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "kilometers"
+  },
+  "568": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "lawns"
+  },
+  "569": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "microscopes"
+  },
+  "570": {
+    "kind": "verb",
+    "past": "misled",
+    "participle": "misled",
+    "progressive": "misleading"
+  },
+  "571": {
+    "kind": "verb",
+    "past": "misplaced",
+    "participle": "misplaced",
+    "progressive": "misplacing"
+  },
+  "572": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "newsstands"
+  },
+  "574": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "portfolios"
+  },
+  "575": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "racks"
+  },
+  "576": {
+    "kind": "verb",
+    "past": "remodeled",
+    "participle": "remodeled",
+    "progressive": "remodeling"
+  },
+  "577": {
+    "kind": "noun",
+    "countability": "pluralOnly"
+  },
+  "578": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "tunnels"
+  },
+  "580": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "vitamins"
+  },
+  "581": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "zoos"
+  },
+  "582": {
+    "kind": "verb",
+    "past": "alerted",
+    "participle": "alerted",
+    "progressive": "alerting"
+  },
+  "583": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "auditoriums"
+  },
+  "584": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "celebrities"
+  },
+  "585": {
+    "kind": "verb",
+    "past": "deducted",
+    "participle": "deducted",
+    "progressive": "deducting"
+  },
+  "586": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "disruptions"
+  },
+  "587": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "electricians"
+  },
+  "589": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "graduations"
+  },
+  "592": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "logins"
+  },
+  "594": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "minerals"
+  },
+  "595": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "motorcycles"
+  },
+  "596": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "necessities"
+  },
+  "597": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "planners"
+  },
+  "598": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "programmers"
+  },
+  "599": {
+    "kind": "verb",
+    "past": "proofread",
+    "participle": "proofread",
+    "progressive": "proofreading"
+  },
+  "600": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "recruiters"
+  },
+  "601": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "remainders"
+  },
+  "602": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "statues"
+  },
+  "604": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "stockholders"
+  },
+  "606": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "accessories"
+  },
+  "607": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "assemblies"
+  },
+  "608": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "baskets"
+  },
+  "609": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "certifications"
+  },
+  "610": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "closures"
+  },
+  "611": {
+    "kind": "verb",
+    "past": "disliked",
+    "participle": "disliked",
+    "progressive": "disliking"
+  },
+  "613": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "614": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "headaches"
+  },
+  "615": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "jams"
+  },
+  "616": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "nails"
+  },
+  "618": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "pedestrians"
+  },
+  "619": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "projections"
+  },
+  "620": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "sleeves"
+  },
+  "621": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "suburbs"
+  },
+  "622": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "takeovers"
+  },
+  "626": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "visas"
+  },
+  "627": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "628": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "workforces"
+  },
+  "630": {
+    "kind": "verb",
+    "past": "accumulated",
+    "participle": "accumulated",
+    "progressive": "accumulating"
+  },
+  "631": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "appraisals"
+  },
+  "632": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "apprentices"
+  },
+  "633": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "businessmen"
+  },
+  "634": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "ceilings"
+  },
+  "636": {
+    "kind": "verb",
+    "past": "compensated",
+    "participle": "compensated",
+    "progressive": "compensating"
+  },
+  "637": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "costumes"
+  },
+  "638": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "editorials"
+  },
+  "639": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "640": {
+    "kind": "verb",
+    "past": "facilitated",
+    "participle": "facilitated",
+    "progressive": "facilitating"
+  },
+  "641": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "firefighters"
+  },
+  "642": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "644": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "645": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "landlords"
+  },
+  "646": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "layouts"
+  },
+  "647": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "lunchtimes"
+  },
+  "648": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "payrolls"
+  },
+  "651": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "premiums"
+  },
+  "653": {
+    "kind": "verb",
+    "past": "simplified",
+    "participle": "simplified",
+    "progressive": "simplifying"
+  },
+  "654": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "specialties"
+  },
+  "655": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "658": {
+    "kind": "verb",
+    "past": "adhered",
+    "participle": "adhered",
+    "progressive": "adhering"
+  },
+  "660": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "661": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "clips"
+  },
+  "662": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "diners"
+  },
+  "663": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "duplicates"
+  },
+  "665": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "economists"
+  },
+  "666": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "embassies"
+  },
+  "667": {
+    "kind": "verb",
+    "past": "fastened",
+    "participle": "fastened",
+    "progressive": "fastening"
+  },
+  "670": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "institutes"
+  },
+  "671": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "kits"
+  },
+  "673": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "mentors"
+  },
+  "674": {
+    "kind": "verb",
+    "past": "nominated",
+    "participle": "nominated",
+    "progressive": "nominating"
+  },
+  "675": {
+    "kind": "verb",
+    "past": "opted",
+    "participle": "opted",
+    "progressive": "opting"
+  },
+  "676": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "parades"
+  },
+  "677": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "physicians"
+  },
+  "678": {
+    "kind": "verb",
+    "past": "polished",
+    "participle": "polished",
+    "progressive": "polishing"
+  },
+  "679": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "681": {
+    "kind": "verb",
+    "past": "rehearsed",
+    "participle": "rehearsed",
+    "progressive": "rehearsing"
+  },
+  "682": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "686": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "turnovers"
+  },
+  "689": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "apples"
+  },
+  "691": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "auctions"
+  },
+  "692": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "balconies"
+  },
+  "693": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "basements"
+  },
+  "696": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "documentaries"
+  },
+  "697": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "downturns"
+  },
+  "698": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "earthquakes"
+  },
+  "702": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "703": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "lifetimes"
+  },
+  "704": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "massages"
+  },
+  "705": {
+    "kind": "verb",
+    "past": "maximized",
+    "participle": "maximized",
+    "progressive": "maximizing"
+  },
+  "709": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "pies"
+  },
+  "710": {
+    "kind": "verb",
+    "past": "plugged",
+    "participle": "plugged",
+    "progressive": "plugging"
+  },
+  "711": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "712": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "referees"
+  },
+  "713": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "referrals"
+  },
+  "714": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "715": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "runners"
+  },
+  "716": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "socks"
+  },
+  "717": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "718": {
+    "kind": "verb",
+    "past": "surfed",
+    "participle": "surfed",
+    "progressive": "surfing"
+  },
+  "719": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "timetables"
+  },
+  "720": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "vases"
+  },
+  "722": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "advancements"
+  },
+  "723": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "advertisers"
+  },
+  "725": {
+    "kind": "verb",
+    "past": "amused",
+    "participle": "amused",
+    "progressive": "amusing"
+  },
+  "726": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "attorneys"
+  },
+  "727": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "authorizations"
+  },
+  "728": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "campuses"
+  },
+  "729": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "candies"
+  },
+  "730": {
+    "kind": "verb",
+    "past": "certified",
+    "participle": "certified",
+    "progressive": "certifying"
+  },
+  "731": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "checkouts"
+  },
+  "732": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "733": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "circulations"
+  },
+  "734": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "concierges"
+  },
+  "735": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "737": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "cookies"
+  },
+  "738": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "decks"
+  },
+  "740": {
+    "kind": "verb",
+    "past": "detached",
+    "participle": "detached",
+    "progressive": "detaching"
+  },
+  "741": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "742": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "entrepreneurs"
+  },
+  "744": {
+    "kind": "verb",
+    "past": "familiarized",
+    "participle": "familiarized",
+    "progressive": "familiarizing"
+  },
+  "745": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "hotlines"
+  },
+  "746": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "intonations"
+  },
+  "747": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "inventions"
+  },
+  "748": {
+    "kind": "verb",
+    "past": "irritated",
+    "participle": "irritated",
+    "progressive": "irritating"
+  },
+  "749": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "lockers"
+  },
+  "750": {
+    "kind": "verb",
+    "past": "overlooked",
+    "participle": "overlooked",
+    "progressive": "overlooking"
+  },
+  "751": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "patents"
+  },
+  "754": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "salesmen"
+  },
+  "755": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "saunas"
+  },
+  "757": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "758": {
+    "kind": "verb",
+    "past": "towed",
+    "participle": "towed",
+    "progressive": "towing"
+  },
+  "759": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "translators"
+  },
+  "760": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "762": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "violations"
+  },
+  "763": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "webpages"
+  },
+  "764": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "765": {
+    "kind": "verb",
+    "past": "allocated",
+    "participle": "allocated",
+    "progressive": "allocating"
+  },
+  "767": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "appendices"
+  },
+  "768": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "booths"
+  },
+  "769": {
+    "kind": "verb",
+    "past": "clarified",
+    "participle": "clarified",
+    "progressive": "clarifying"
+  },
+  "770": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "classmates"
+  },
+  "771": {
+    "kind": "verb",
+    "past": "compiled",
+    "participle": "compiled",
+    "progressive": "compiling"
+  },
+  "772": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "corrections"
+  },
+  "773": {
+    "kind": "verb",
+    "past": "customized",
+    "participle": "customized",
+    "progressive": "customizing"
+  },
+  "774": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "775": {
+    "kind": "verb",
+    "past": "diagnosed",
+    "participle": "diagnosed",
+    "progressive": "diagnosing"
+  },
+  "776": {
+    "kind": "verb",
+    "past": "discontinued",
+    "participle": "discontinued",
+    "progressive": "discontinuing"
+  },
+  "777": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "dishwashers"
+  },
+  "778": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "droughts"
+  },
+  "779": {
+    "kind": "verb",
+    "past": "economized",
+    "participle": "economized",
+    "progressive": "economizing"
+  },
+  "780": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "entrées"
+  },
+  "781": {
+    "kind": "noun",
+    "countability": "mostlyPlural",
+    "plural": "fireworks"
+  },
+  "782": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "783": {
+    "kind": "verb",
+    "past": "fried",
+    "participle": "fried",
+    "progressive": "frying"
+  },
+  "784": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "gallons"
+  },
+  "785": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "gardeners"
+  },
+  "790": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "792": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "794": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "pans"
+  },
+  "795": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "parcels"
+  },
+  "796": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "pastas"
+  },
+  "797": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "periodicals"
+  },
+  "798": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "pills"
+  },
+  "801": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "recreations"
+  },
+  "802": {
+    "kind": "verb",
+    "past": "relieved",
+    "participle": "relieved",
+    "progressive": "relieving"
+  },
+  "803": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "reminders"
+  },
+  "804": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "rumors"
+  },
+  "805": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "scarves"
+  },
+  "806": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "807": {
+    "kind": "verb",
+    "past": "shortened",
+    "participle": "shortened",
+    "progressive": "shortening"
+  },
+  "809": {
+    "kind": "verb",
+    "past": "spilled",
+    "participle": "spilled",
+    "progressive": "spilling"
+  },
+  "810": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "spouses"
+  },
+  "811": {
+    "kind": "verb",
+    "past": "subtracted",
+    "participle": "subtracted",
+    "progressive": "subtracting"
+  },
+  "812": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "tablets"
+  },
+  "813": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "tons"
+  },
+  "814": {
+    "kind": "verb",
+    "past": "vended",
+    "participle": "vended",
+    "progressive": "vending"
+  },
+  "815": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "816": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "accents"
+  },
+  "820": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "bakeries"
+  },
+  "821": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "cartons"
+  },
+  "822": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "compartments"
+  },
+  "824": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "826": {
+    "kind": "noun",
+    "countability": "mostlyPlural",
+    "plural": "cosmetics"
+  },
+  "827": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "courtesies"
+  },
+  "828": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "829": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "disagreements"
+  },
+  "830": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "disappointments"
+  },
+  "831": {
+    "kind": "verb",
+    "past": "dissatisfied",
+    "participle": "dissatisfied",
+    "progressive": "dissatisfying"
+  },
+  "833": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "faculties"
+  },
+  "835": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "foremen"
+  },
+  "836": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "forums"
+  },
+  "837": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "founders"
+  },
+  "838": {
+    "kind": "verb",
+    "past": "fundraised",
+    "participle": "fundraised",
+    "progressive": "fundraising"
+  },
+  "839": {
+    "kind": "noun",
+    "countability": "pluralOnly"
+  },
+  "842": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "843": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "846": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "pads"
+  },
+  "847": {
+    "kind": "verb",
+    "past": "paraphrased",
+    "participle": "paraphrased",
+    "progressive": "paraphrasing"
+  },
+  "848": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "placements"
+  },
+  "850": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "851": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "renters"
+  },
+  "854": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "restrooms"
+  },
+  "856": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "spas"
+  },
+  "857": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "spreadsheets"
+  },
+  "858": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "staplers"
+  },
+  "859": {
+    "kind": "verb",
+    "past": "streamlined",
+    "participle": "streamlined",
+    "progressive": "streamlining"
+  },
+  "861": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "tellers"
+  },
+  "863": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "tolls"
+  },
+  "864": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "866": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "walkways"
+  },
+  "867": {
+    "kind": "verb",
+    "past": "absorbed",
+    "participle": "absorbed",
+    "progressive": "absorbing"
+  },
+  "868": {
+    "kind": "verb",
+    "past": "administered",
+    "participle": "administered",
+    "progressive": "administering"
+  },
+  "870": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "antiques"
+  },
+  "871": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "beans"
+  },
+  "872": {
+    "kind": "verb",
+    "past": "browsed",
+    "participle": "browsed",
+    "progressive": "browsing"
+  },
+  "875": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "collectors"
+  },
+  "876": {
+    "kind": "verb",
+    "past": "conformed",
+    "participle": "conformed",
+    "progressive": "conforming"
+  },
+  "877": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "878": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "contradictions"
+  },
+  "880": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "diplomas"
+  },
+  "881": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "distributors"
+  },
+  "882": {
+    "kind": "verb",
+    "past": "dived",
+    "participle": "dived",
+    "progressive": "diving"
+  },
+  "885": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "escalators"
+  },
+  "887": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "fabrics"
+  },
+  "888": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "generalizations"
+  },
+  "889": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "890": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "gums"
+  },
+  "892": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "indicators"
+  },
+  "895": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "lifestyles"
+  },
+  "897": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "898": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "orchestras"
+  },
+  "900": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "outlooks"
+  },
+  "901": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "902": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "poles"
+  },
+  "903": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "puzzles"
+  },
+  "906": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "steaks"
+  },
+  "907": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "stickers"
+  },
+  "908": {
+    "kind": "noun",
+    "countability": "mostlyPlural",
+    "plural": "telecommunications"
+  },
+  "911": {
+    "kind": "noun",
+    "countability": "mostlyPlural",
+    "plural": "amenities"
+  },
+  "913": {
+    "kind": "verb",
+    "past": "awaited",
+    "participle": "awaited",
+    "progressive": "awaiting"
+  },
+  "914": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "barbecues"
+  },
+  "915": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "beginners"
+  },
+  "916": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "917": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "blankets"
+  },
+  "918": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "chairpersons"
+  },
+  "920": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "checkups"
+  },
+  "921": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "coolers"
+  },
+  "922": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "cranes"
+  },
+  "923": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "dealerships"
+  },
+  "925": {
+    "kind": "verb",
+    "past": "disconnected",
+    "participle": "disconnected",
+    "progressive": "disconnecting"
+  },
+  "926": {
+    "kind": "verb",
+    "past": "disposed",
+    "participle": "disposed",
+    "progressive": "disposing"
+  },
+  "927": {
+    "kind": "verb",
+    "past": "disrupted",
+    "participle": "disrupted",
+    "progressive": "disrupting"
+  },
+  "931": {
+    "kind": "verb",
+    "past": "grilled",
+    "participle": "grilled",
+    "progressive": "grilling"
+  },
+  "935": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "messengers"
+  },
+  "936": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "paperbacks"
+  },
+  "937": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "rebates"
+  },
+  "938": {
+    "kind": "verb",
+    "past": "recurred",
+    "participle": "recurred",
+    "progressive": "recurring"
+  },
+  "939": {
+    "kind": "verb",
+    "past": "reproduced",
+    "participle": "reproduced",
+    "progressive": "reproducing"
+  },
+  "940": {
+    "kind": "verb",
+    "past": "sprayed",
+    "participle": "sprayed",
+    "progressive": "spraying"
+  },
+  "941": {
+    "kind": "verb",
+    "past": "stapled",
+    "participle": "stapled",
+    "progressive": "stapling"
+  },
+  "943": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "stripes"
+  },
+  "944": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "teens"
+  },
+  "945": {
+    "kind": "verb",
+    "past": "tempted",
+    "participle": "tempted",
+    "progressive": "tempting"
+  },
+  "946": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "timers"
+  },
+  "947": {
+    "kind": "verb",
+    "past": "unloaded",
+    "participle": "unloaded",
+    "progressive": "unloading"
+  },
+  "949": {
+    "kind": "verb",
+    "past": "vacated",
+    "participle": "vacated",
+    "progressive": "vacating"
+  },
+  "950": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "whales"
+  },
+  "952": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "amateurs"
+  },
+  "953": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "ambassadors"
+  },
+  "956": {
+    "kind": "verb",
+    "past": "attained",
+    "participle": "attained",
+    "progressive": "attaining"
+  },
+  "957": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "balloons"
+  },
+  "958": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "blueprints"
+  },
+  "959": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "bugs"
+  },
+  "961": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "circuits"
+  },
+  "962": {
+    "kind": "verb",
+    "past": "clapped",
+    "participle": "clapped",
+    "progressive": "clapping"
+  },
+  "963": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "964": {
+    "kind": "verb",
+    "past": "conveyed",
+    "participle": "conveyed",
+    "progressive": "conveying"
+  },
+  "965": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "cords"
+  },
+  "966": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "counselors"
+  },
+  "967": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "debits"
+  },
+  "969": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "970": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "distractions"
+  },
+  "971": {
+    "kind": "verb",
+    "past": "downsized",
+    "participle": "downsized",
+    "progressive": "downsizing"
+  },
+  "972": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "elephants"
+  },
+  "973": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "974": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "enthusiasts"
+  },
+  "976": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "977": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "979": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "freighters"
+  },
+  "980": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "generators"
+  },
+  "981": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "hallways"
+  },
+  "982": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "hamburgers"
+  },
+  "983": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "hazards"
+  },
+  "984": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "homeowners"
+  },
+  "986": {
+    "kind": "verb",
+    "past": "inflated",
+    "participle": "inflated",
+    "progressive": "inflating"
+  },
+  "987": {
+    "kind": "verb",
+    "past": "inserted",
+    "participle": "inserted",
+    "progressive": "inserting"
+  },
+  "988": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "lecturers"
+  },
+  "990": {
+    "kind": "verb",
+    "past": "memorized",
+    "participle": "memorized",
+    "progressive": "memorizing"
+  },
+  "991": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "merchants"
+  },
+  "992": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "modifications"
+  },
+  "993": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "occupants"
+  },
+  "994": {
+    "kind": "verb",
+    "past": "overcharged",
+    "participle": "overcharged",
+    "progressive": "overcharging"
+  },
+  "995": {
+    "kind": "verb",
+    "past": "oversaw",
+    "participle": "overseen",
+    "progressive": "overseeing"
+  },
+  "996": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "petitions"
+  },
+  "997": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "pillows"
+  },
+  "998": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "999": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1001": {
+    "kind": "verb",
+    "past": "publicized",
+    "participle": "publicized",
+    "progressive": "publicizing"
+  },
+  "1002": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "rays"
+  },
+  "1003": {
+    "kind": "verb",
+    "past": "redecorated",
+    "participle": "redecorated",
+    "progressive": "redecorating"
+  },
+  "1004": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "refineries"
+  },
+  "1005": {
+    "kind": "verb",
+    "past": "refreshed",
+    "participle": "refreshed",
+    "progressive": "refreshing"
+  },
+  "1007": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "reimbursements"
+  },
+  "1008": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1010": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "sewers"
+  },
+  "1011": {
+    "kind": "verb",
+    "past": "skated",
+    "participle": "skated",
+    "progressive": "skating"
+  },
+  "1012": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "skateboards"
+  },
+  "1014": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "tailors"
+  },
+  "1015": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "terminations"
+  },
+  "1016": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "thefts"
+  },
+  "1017": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "thunderstorms"
+  },
+  "1018": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "transmissions"
+  },
+  "1019": {
+    "kind": "verb",
+    "past": "transmitted",
+    "participle": "transmitted",
+    "progressive": "transmitting"
+  },
+  "1021": {
+    "kind": "verb",
+    "past": "waived",
+    "participle": "waived",
+    "progressive": "waiving"
+  },
+  "1022": {
+    "kind": "noun",
+    "countability": "sameForm"
+  },
+  "1023": {
+    "kind": "verb",
+    "past": "activated",
+    "participle": "activated",
+    "progressive": "activating"
+  },
+  "1026": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "bakers"
+  },
+  "1027": {
+    "kind": "verb",
+    "past": "brainstormed",
+    "participle": "brainstormed",
+    "progressive": "brainstorming"
+  },
+  "1028": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "cages"
+  },
+  "1029": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "cinemas"
+  },
+  "1030": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "collaborations"
+  },
+  "1031": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "condominiums"
+  },
+  "1036": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "discrepancies"
+  },
+  "1037": {
+    "kind": "verb",
+    "past": "dispatched",
+    "participle": "dispatched",
+    "progressive": "dispatching"
+  },
+  "1038": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "drawbacks"
+  },
+  "1042": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1044": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "farewells"
+  },
+  "1045": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1047": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "fleets"
+  },
+  "1048": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1049": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "fogs"
+  },
+  "1051": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "grams"
+  },
+  "1052": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "handbooks"
+  },
+  "1053": {
+    "kind": "noun",
+    "countability": "mostlyPlural",
+    "plural": "headphones"
+  },
+  "1054": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "heaters"
+  },
+  "1055": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "helmets"
+  },
+  "1056": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "hikers"
+  },
+  "1058": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "lighters"
+  },
+  "1060": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "loyalties"
+  },
+  "1061": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "microwaves"
+  },
+  "1062": {
+    "kind": "verb",
+    "past": "misidentified",
+    "participle": "misidentified",
+    "progressive": "misidentifying"
+  },
+  "1064": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "nominations"
+  },
+  "1066": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "outfits"
+  },
+  "1067": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "pastries"
+  },
+  "1068": {
+    "kind": "verb",
+    "past": "personalized",
+    "participle": "personalized",
+    "progressive": "personalizing"
+  },
+  "1071": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "pursers"
+  },
+  "1072": {
+    "kind": "verb",
+    "past": "reassured",
+    "participle": "reassured",
+    "progressive": "reassuring"
+  },
+  "1073": {
+    "kind": "verb",
+    "past": "resumed",
+    "participle": "resumed",
+    "progressive": "resuming"
+  },
+  "1074": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "reunions"
+  },
+  "1075": {
+    "kind": "verb",
+    "past": "revolutionized",
+    "participle": "revolutionized",
+    "progressive": "revolutionizing"
+  },
+  "1076": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1077": {
+    "kind": "verb",
+    "past": "signified",
+    "participle": "signified",
+    "progressive": "signifying"
+  },
+  "1078": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "slots"
+  },
+  "1079": {
+    "kind": "verb",
+    "past": "steered",
+    "participle": "steered",
+    "progressive": "steering"
+  },
+  "1080": {
+    "kind": "verb",
+    "past": "sued",
+    "participle": "sued",
+    "progressive": "suing"
+  },
+  "1086": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "violins"
+  },
+  "1087": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "wards"
+  },
+  "1089": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "adapters"
+  },
+  "1091": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "archives"
+  },
+  "1093": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "assurances"
+  },
+  "1095": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1096": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "auditors"
+  },
+  "1097": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "bankruptcies"
+  },
+  "1098": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1099": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "centimeters"
+  },
+  "1100": {
+    "kind": "verb",
+    "past": "circulated",
+    "participle": "circulated",
+    "progressive": "circulating"
+  },
+  "1101": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "combs"
+  },
+  "1103": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1104": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "contractions"
+  },
+  "1105": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "cookbooks"
+  },
+  "1106": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "cushions"
+  },
+  "1107": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "doses"
+  },
+  "1108": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "drums"
+  },
+  "1109": {
+    "kind": "verb",
+    "past": "embedded",
+    "participle": "embedded",
+    "progressive": "embedding"
+  },
+  "1110": {
+    "kind": "verb",
+    "past": "evacuated",
+    "participle": "evacuated",
+    "progressive": "evacuating"
+  },
+  "1111": {
+    "kind": "verb",
+    "past": "expedited",
+    "participle": "expedited",
+    "progressive": "expediting"
+  },
+  "1112": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "extinguishers"
+  },
+  "1113": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1114": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "flaws"
+  },
+  "1115": {
+    "kind": "verb",
+    "past": "fluctuated",
+    "participle": "fluctuated",
+    "progressive": "fluctuating"
+  },
+  "1118": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1119": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "hurricanes"
+  },
+  "1120": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1123": {
+    "kind": "verb",
+    "past": "interfered",
+    "participle": "interfered",
+    "progressive": "interfering"
+  },
+  "1124": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "kilograms"
+  },
+  "1125": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "layoffs"
+  },
+  "1127": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "merits"
+  },
+  "1128": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "necklaces"
+  },
+  "1130": {
+    "kind": "verb",
+    "past": "overpaid",
+    "participle": "overpaid",
+    "progressive": "overpaying"
+  },
+  "1131": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "pamphlets"
+  },
+  "1133": {
+    "kind": "verb",
+    "past": "penalized",
+    "participle": "penalized",
+    "progressive": "penalizing"
+  },
+  "1134": {
+    "kind": "verb",
+    "past": "polluted",
+    "participle": "polluted",
+    "progressive": "polluting"
+  },
+  "1135": {
+    "kind": "verb",
+    "past": "prescribed",
+    "participle": "prescribed",
+    "progressive": "prescribing"
+  },
+  "1138": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "rainfalls"
+  },
+  "1139": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "relocations"
+  },
+  "1140": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "residences"
+  },
+  "1141": {
+    "kind": "verb",
+    "past": "retrieved",
+    "participle": "retrieved",
+    "progressive": "retrieving"
+  },
+  "1142": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "riders"
+  },
+  "1143": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1144": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "rugs"
+  },
+  "1145": {
+    "kind": "noun",
+    "countability": "pluralOnly"
+  },
+  "1147": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "similarities"
+  },
+  "1149": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "spectators"
+  },
+  "1150": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "stereos"
+  },
+  "1151": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "storerooms"
+  },
+  "1152": {
+    "kind": "verb",
+    "past": "subsidized",
+    "participle": "subsidized",
+    "progressive": "subsidizing"
+  },
+  "1158": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1159": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "wheelchairs"
+  },
+  "1161": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1162": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "wrinkles"
+  },
+  "1163": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1165": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "appetizers"
+  },
+  "1166": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "arcs"
+  },
+  "1167": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "auditions"
+  },
+  "1168": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "backpacks"
+  },
+  "1169": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "ballrooms"
+  },
+  "1171": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "biographies"
+  },
+  "1173": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "brooms"
+  },
+  "1174": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "cheeseburgers"
+  },
+  "1176": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "circuses"
+  },
+  "1177": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "compliments"
+  },
+  "1178": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "consignments"
+  },
+  "1180": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "copyrights"
+  },
+  "1181": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1182": {
+    "kind": "verb",
+    "past": "demolished",
+    "participle": "demolished",
+    "progressive": "demolishing"
+  },
+  "1185": {
+    "kind": "verb",
+    "past": "devastated",
+    "participle": "devastated",
+    "progressive": "devastating"
+  },
+  "1187": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "diagrams"
+  },
+  "1188": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "diamonds"
+  },
+  "1189": {
+    "kind": "verb",
+    "past": "disabled",
+    "participle": "disabled",
+    "progressive": "disabling"
+  },
+  "1190": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1191": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "donuts"
+  },
+  "1192": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "doormen"
+  },
+  "1194": {
+    "kind": "verb",
+    "past": "elevated",
+    "participle": "elevated",
+    "progressive": "elevating"
+  },
+  "1195": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "engagements"
+  },
+  "1196": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "enrollments"
+  },
+  "1197": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "euros"
+  },
+  "1198": {
+    "kind": "verb",
+    "past": "forbade",
+    "participle": "forbidden",
+    "progressive": "forbidding"
+  },
+  "1199": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "forks"
+  },
+  "1200": {
+    "kind": "verb",
+    "past": "fostered",
+    "participle": "fostered",
+    "progressive": "fostering"
+  },
+  "1201": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "getaways"
+  },
+  "1202": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "gossips"
+  },
+  "1203": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "hackers"
+  },
+  "1207": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "interpreters"
+  },
+  "1208": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "intersections"
+  },
+  "1210": {
+    "kind": "noun",
+    "countability": "pluralOnly"
+  },
+  "1211": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1212": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "letterheads"
+  },
+  "1213": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "lifeguards"
+  },
+  "1214": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "modems"
+  },
+  "1215": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "monuments"
+  },
+  "1216": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "mosquitoes"
+  },
+  "1217": {
+    "kind": "verb",
+    "past": "obligated",
+    "participle": "obligated",
+    "progressive": "obligating"
+  },
+  "1218": {
+    "kind": "verb",
+    "past": "obliged",
+    "participle": "obliged",
+    "progressive": "obliging"
+  },
+  "1219": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "occurrences"
+  },
+  "1221": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "outages"
+  },
+  "1222": {
+    "kind": "verb",
+    "past": "overcrowded",
+    "participle": "overcrowded",
+    "progressive": "overcrowding"
+  },
+  "1223": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "paralegals"
+  },
+  "1225": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "peppers"
+  },
+  "1227": {
+    "kind": "verb",
+    "past": "plowed",
+    "participle": "plowed",
+    "progressive": "plowing"
+  },
+  "1228": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "queries"
+  },
+  "1229": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "railways"
+  },
+  "1230": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "raincoats"
+  },
+  "1231": {
+    "kind": "verb",
+    "past": "reconsidered",
+    "participle": "reconsidered",
+    "progressive": "reconsidering"
+  },
+  "1232": {
+    "kind": "verb",
+    "past": "redesigned",
+    "participle": "redesigned",
+    "progressive": "redesigning"
+  },
+  "1233": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "rehearsals"
+  },
+  "1234": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1235": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "repetitions"
+  },
+  "1236": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "retreats"
+  },
+  "1237": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "salons"
+  },
+  "1238": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "satellites"
+  },
+  "1239": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1241": {
+    "kind": "verb",
+    "past": "sewed",
+    "participle": "sewn",
+    "progressive": "sewing"
+  },
+  "1242": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "sketches"
+  },
+  "1243": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "smartphones"
+  },
+  "1244": {
+    "kind": "verb",
+    "past": "soared",
+    "participle": "soared",
+    "progressive": "soaring"
+  },
+  "1245": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "stimuli"
+  },
+  "1246": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "stockbrokers"
+  },
+  "1247": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "tablecloths"
+  },
+  "1249": {
+    "kind": "verb",
+    "past": "thrilled",
+    "participle": "thrilled",
+    "progressive": "thrilling"
+  },
+  "1250": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "tiles"
+  },
+  "1251": {
+    "kind": "noun",
+    "countability": "mostlyPlural",
+    "plural": "toiletries"
+  },
+  "1252": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "trademarks"
+  },
+  "1254": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "tunas"
+  },
+  "1256": {
+    "kind": "verb",
+    "past": "validated",
+    "participle": "validated",
+    "progressive": "validating"
+  },
+  "1257": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1258": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1259": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "wristwatches"
+  },
+  "1260": {
+    "kind": "verb",
+    "past": "abided",
+    "participle": "abided",
+    "progressive": "abiding"
+  },
+  "1262": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "allergies"
+  },
+  "1265": {
+    "kind": "noun",
+    "countability": "pluralOnly"
+  },
+  "1266": {
+    "kind": "verb",
+    "past": "broadened",
+    "participle": "broadened",
+    "progressive": "broadening"
+  },
+  "1267": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "bulbs"
+  },
+  "1268": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "by-laws"
+  },
+  "1269": {
+    "kind": "verb",
+    "past": "cheered",
+    "participle": "cheered",
+    "progressive": "cheering"
+  },
+  "1270": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "complications"
+  },
+  "1272": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1273": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "decorations"
+  },
+  "1274": {
+    "kind": "verb",
+    "past": "discarded",
+    "participle": "discarded",
+    "progressive": "discarding"
+  },
+  "1276": {
+    "kind": "verb",
+    "past": "erased",
+    "participle": "erased",
+    "progressive": "erasing"
+  },
+  "1277": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "explorers"
+  },
+  "1279": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "fixtures"
+  },
+  "1280": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1281": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "genres"
+  },
+  "1282": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "gymnasiums"
+  },
+  "1284": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "hesitations"
+  },
+  "1286": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1288": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "inductions"
+  },
+  "1289": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "inspirations"
+  },
+  "1291": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "mowers"
+  },
+  "1292": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1293": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "restatements"
+  },
+  "1294": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "sedans"
+  },
+  "1295": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "sunscreens"
+  },
+  "1296": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1297": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "workbooks"
+  },
+  "1298": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "bookcases"
+  },
+  "1299": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1300": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "contestants"
+  },
+  "1301": {
+    "kind": "noun",
+    "countability": "pluralOnly"
+  },
+  "1304": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "liters"
+  },
+  "1305": {
+    "kind": "noun",
+    "countability": "both",
+    "plural": "recessions"
+  },
+  "1306": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "timelines"
+  },
+  "1308": {
+    "kind": "noun",
+    "countability": "uncountable"
+  },
+  "1310": {
+    "kind": "verb",
+    "past": "deteriorated",
+    "participle": "deteriorated",
+    "progressive": "deteriorating"
+  },
+  "1311": {
+    "kind": "verb",
+    "past": "resembled",
+    "participle": "resembled",
+    "progressive": "resembling"
+  },
+  "1313": {
+    "kind": "verb",
+    "past": "violated",
+    "participle": "violated",
+    "progressive": "violating"
+  },
+  "1314": {
+    "kind": "verb",
+    "past": "unplugged",
+    "participle": "unplugged",
+    "progressive": "unplugging"
+  },
+  "1315": {
+    "kind": "noun",
+    "countability": "countable",
+    "plural": "videoconferences"
   }
 }

@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { BattleSession } from "@/components/battle/BattleSession";
 import { useDay, useStudy } from "@/components/study/StudyProvider";
 import { findPracticeWordIds } from "@/lib/practice";
-import { REVIEW_SIZE } from "@/lib/plan";
+import { NOTE_PRACTICE_SIZE } from "@/lib/plan";
 import { buildLesson, shuffle } from "@/lib/quiz";
 import { canSpeak } from "@/lib/speak";
 import { getWords, type Word } from "@/lib/words";
@@ -60,7 +60,7 @@ export function PracticeScreen() {
       { day, progress, reviews, notes, today },
     );
     return getWords(
-      params.has("note") ? shuffle(ids).slice(0, REVIEW_SIZE) : ids,
+      params.has("note") ? shuffle(ids).slice(0, NOTE_PRACTICE_SIZE) : ids,
     );
   });
 

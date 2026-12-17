@@ -10,12 +10,14 @@ import {
 } from "@/lib/trail";
 import { Bridge } from "./Bridge";
 import { getTheme, type Theme } from "./scenery/themes";
+import { isInRange, type VisibleRange } from "./useVisibleRange";
 
 type Props = {
   nodes: TrailNode[];
   points: Point[];
   mascotIndex: number;
   height: number;
+  range: VisibleRange;
 };
 
 type Chapter = {
@@ -44,11 +46,19 @@ function getChapters(nodes: TrailNode[], isDark: boolean): Chapter[] {
   }));
 }
 
-function Footprints({ points }: { points: Point[] }) {
+type FootprintsProps = {
+  points: Point[];
+  range: VisibleRange;
+};
+
+function Footprints({ points, range }: FootprintsProps) {
   return (
     <g fill="var(--footprint)">
-      {points.slice(1).flatMap((point, index) =>
-        FOOTPRINT_POSITIONS.map((position) => {
+      {points.slice(1).flatMap((point, index) => {
+        if (!isInRange(range, point.y)) {
+          return [];
+        }
+        return FOOTPRINT_POSITIONS.map((position) => {
           const { x, y, angle } = getPointOnPath(points[index], point, position);
           return (
             <g
@@ -59,8 +69,8 @@ function Footprints({ points }: { points: Point[] }) {
               <ellipse cx={3} cy={6} rx={6} ry={3.4} />
             </g>
           );
-        }),
-      )}
+        });
+      })}
     </g>
   );
 }
@@ -121,6 +131,7 @@ export const TrailMap = memo(function TrailMap({
   points,
   mascotIndex,
   height,
+  range,
 }: Props) {
   const isDark = useIsDark();
   const start = { x: points[0].x, y: height + EDGE };
@@ -161,17 +172,24 @@ export const TrailMap = memo(function TrailMap({
           />
         );
       })}
-      {nodes.map((node, index) => (
-        <Scenery
-          key={node.key}
-          node={node}
-          point={points[index]}
-          index={index}
-          hasMascot={index === mascotIndex}
-          isDark={isDark}
-        />
-      ))}
+      {nodes.map((node, index) =>
+        isInRange(range, points[index].y) ? (
+          <Scenery
+            key={node.key}
+            node={node}
+            point={points[index]}
+            index={index}
+            hasMascot={index === mascotIndex}
+            isDark={isDark}
+          />
+        ) : null,
+      )}
       {chapters.map(({ theme, start: first, end }) => {
+        const bottomY = points[first].y;
+        const topY = points[end - 1].y;
+        if (topY > range.bottom || bottomY < range.top) {
+          return null;
+        }
         const path = toPath(route.slice(first === 0 ? 0 : first + 1, end + 2));
         return (
           <g key={first}>
@@ -181,10 +199,12 @@ export const TrailMap = memo(function TrailMap({
         );
       })}
       <path d={toPath(walkedPoints)} stroke="var(--walked)" strokeWidth={52} />
-      {borders.map(({ from, to }) => (
-        <Bridge key={from.y} from={from} to={to} />
-      ))}
-      <Footprints points={walkedPoints} />
+      {borders.map(({ from, to }) =>
+        isInRange(range, to.y) ? (
+          <Bridge key={from.y} from={from} to={to} />
+        ) : null,
+      )}
+      <Footprints points={walkedPoints} range={range} />
     </svg>
   );
 });

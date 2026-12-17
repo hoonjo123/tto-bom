@@ -37,7 +37,7 @@ export function PlanTrail({ plan, day }: Props) {
         {day.isOverloaded && !isExtensionHidden && (
           <section className={styles.notice}>
             <p>
-              밀린 단어가 쌓여서 오늘 {day.target}개예요.
+              남은 단어가 많아서 오늘 {day.target}개예요.
               <br />
               도착일을 {formatDate(getArrivalDate(extended))}로 늘리면 하루{" "}
               {plan.dailyWords}개로 줄어요.

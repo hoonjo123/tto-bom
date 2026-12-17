@@ -7,7 +7,7 @@ import { useStudy } from "@/components/study/StudyProvider";
 import button from "@/components/ui/button.module.css";
 import { EmptyWords } from "@/components/words/EmptyWords";
 import { WordList } from "@/components/words/WordList";
-import { REVIEW_SIZE } from "@/lib/plan";
+import { NOTE_PRACTICE_SIZE } from "@/lib/plan";
 import { getSavedNoteIds } from "@/lib/practice";
 import { getWords } from "@/lib/words";
 import styles from "./NotesScreen.module.css";
@@ -31,14 +31,16 @@ export function NotesScreen() {
         <>
           <p className={styles.description}>
             어려운 단어 {words.length}개가 모여 있어요.
-            {words.length > REVIEW_SIZE && (
+            {words.length > NOTE_PRACTICE_SIZE && (
               <>
-                <br />한 번에 {REVIEW_SIZE}개씩 골라서 풀어요.
+                <br />싸울 때마다 {NOTE_PRACTICE_SIZE}개를 무작위로 뽑아요.
               </>
             )}
           </p>
           <Link className={button.primary} href="/practice?note=all">
-            오답 복습하기
+            {words.length > NOTE_PRACTICE_SIZE
+              ? `무작위 ${NOTE_PRACTICE_SIZE}개와 맞서 싸우기`
+              : "맞서 싸우기"}
           </Link>
           <WordList words={words} />
         </>
