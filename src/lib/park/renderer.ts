@@ -2,6 +2,7 @@ import { createFoliage, type GroundProbe } from "./foliage";
 import {
   createColorTarget,
   createShadowTarget,
+  createSpriteBatch,
   deleteTarget,
   loadImage,
   Program,
@@ -11,6 +12,7 @@ import {
   uploadImage,
   uploadMesh,
   uploadParticles,
+  uploadSkin,
   type Drawable,
   type Gl,
   type Target,
@@ -21,6 +23,7 @@ import {
   MAP_WIDTH,
   METERS_PER_PIXEL,
   toGround,
+  WATER_LEVEL,
 } from "./layout";
 import {
   createRandom,
@@ -34,8 +37,16 @@ import {
   type Vec3,
 } from "./math";
 import type { Palette } from "./palettes";
-import { createRabbit, type RabbitPart } from "./rabbit";
-import { createDuck, createScenery, createSwanBoat } from "./scenery";
+import type { Sprite } from "./family";
+import { LOOKS, type LookName } from "./looks";
+import { createRabbitSkin } from "./rabbitSkin";
+import {
+  createDuck,
+  createProps,
+  createScenery,
+  createSwanBoat,
+  type PropName,
+} from "./scenery";
 import {
   CITY,
   FOLIAGE,
@@ -43,6 +54,7 @@ import {
   PETAL,
   SHADOW_FOLIAGE,
   SHADOW_SOLID,
+  SKIN,
   SKY,
   SOLID,
   WATER,
@@ -50,7 +62,6 @@ import {
 
 const WIDTH = MAP_WIDTH * METERS_PER_PIXEL;
 const DEPTH = MAP_HEIGHT * METERS_PER_PIXEL;
-export const WATER_LEVEL = -0.45;
 const SHADOW_SIZE = 2048;
 const SHADOW_REACH = 34;
 const SHADOW_STEP = 5;
@@ -58,6 +69,19 @@ const MIRROR_SCALE = 0.45;
 const PETAL_COUNT = 420;
 const DROP_COUNT = 260;
 const NO_CLIP = -1000;
+const RESIDENT_DETAIL = 0.6;
+const RESIDENT_SIGHT = 78;
+const MIRROR_SIGHT = 42;
+const SOLID_FADE = 3.6;
+const RESIDENT_FADE = 4.7;
+const SPRITE_LIMIT = 96;
+const SPRITE_MODES = {
+  shadows: 3,
+  hearts: 4,
+  bubbles: 5,
+  steam: 6,
+  sparkles: 7,
+} as const;
 const IMAGES = [
   "ground.png",
   "light.png",
@@ -74,10 +98,14 @@ export type Scene = {
   target: Vec3;
   time: number;
   palette: Palette;
-  rabbit: Record<RabbitPart, Mat4>;
-  rabbitAt: Vec3;
+  rush: number;
+  rabbits: { look: LookName; at: Vec3; bones: Float32Array }[];
+  hero: { at: Vec3; radius: number };
   boats: Mat4[];
+  wakes: number[];
   ducks: Mat4[];
+  props: { name: PropName; model: Mat4 }[];
+  sprites: Record<keyof typeof SPRITE_MODES, Sprite[]>;
 };
 
 type Camera = {
@@ -117,6 +145,16 @@ function flipCamera(camera: Camera): Camera {
     up: [camera.up[0], -camera.up[1], camera.up[2]],
     forward: [camera.forward[0], -camera.forward[1], camera.forward[2]],
   };
+}
+
+function isInSight(camera: Camera, [x, y, z]: Vec3, sight: number): boolean {
+  const { view, eye } = camera;
+  if (Math.hypot(x - eye[0], z - eye[2]) > sight) {
+    return false;
+  }
+  const depth = view[3] * x + view[7] * (y + 1) + view[11] * z + view[15];
+  const across = view[0] * x + view[4] * (y + 1) + view[8] * z + view[12];
+  return depth > -1.5 && Math.abs(across) < depth + 3.5;
 }
 
 function createSeeds(count: number, seed: number): Float32Array {
@@ -165,6 +203,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
 
   const programs = {
     solid: new Program(gl, SOLID),
+    skin: new Program(gl, SKIN),
     foliage: new Program(gl, FOLIAGE),
     shadowSolid: new Program(gl, SHADOW_SOLID),
     shadowFoliage: new Program(gl, SHADOW_FOLIAGE),
@@ -187,8 +226,6 @@ export async function createRenderer(gl: Gl, assetPath: string) {
   images.forEach((image) => image.close());
 
   const { foliage, trunks, reflectedCount } = createFoliage(probe);
-  const rabbitData = createRabbit();
-  const parts = Object.keys(rabbitData) as RabbitPart[];
   const drawables = {
     scenery: uploadMesh(gl, createScenery()),
     trunks: uploadMesh(gl, trunks),
@@ -209,9 +246,22 @@ export async function createRenderer(gl: Gl, assetPath: string) {
       ),
     ),
   };
-  const rabbit = Object.fromEntries(
-    parts.map((part) => [part, uploadMesh(gl, rabbitData[part])]),
-  ) as Record<RabbitPart, Drawable>;
+  const skins = Object.fromEntries(
+    Object.entries(LOOKS).map(([name, look]) => [
+      name,
+      uploadSkin(
+        gl,
+        createRabbitSkin(look, name === "tomi" ? 1 : RESIDENT_DETAIL),
+      ),
+    ]),
+  ) as Record<LookName, Drawable>;
+  const props = Object.fromEntries(
+    Object.entries(createProps()).map(([name, mesh]) => [
+      name,
+      uploadMesh(gl, mesh),
+    ]),
+  ) as Record<PropName, Drawable>;
+  const drawSprites = createSpriteBatch(gl, SPRITE_LIMIT);
   const emptyArray = gl.createVertexArray();
 
   const shadow = createShadowTarget(gl, SHADOW_SIZE);
@@ -224,9 +274,9 @@ export async function createRenderer(gl: Gl, assetPath: string) {
     gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0);
   };
 
-  const renderShadow = ({ palette, rabbitAt }: Scene) => {
-    const centerX = Math.round(rabbitAt[0] / SHADOW_STEP) * SHADOW_STEP;
-    const centerZ = Math.round(rabbitAt[2] / SHADOW_STEP) * SHADOW_STEP;
+  const renderShadow = ({ palette, hero }: Scene) => {
+    const centerX = Math.round(hero.at[0] / SHADOW_STEP) * SHADOW_STEP;
+    const centerZ = Math.round(hero.at[2] / SHADOW_STEP) * SHADOW_STEP;
     const key = `${centerX}/${centerZ}/${palette.sun.join()}`;
     if (key === shadowKey) {
       return;
@@ -260,7 +310,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
   };
 
   const renderWorld = (camera: Camera, scene: Scene, isMirror: boolean) => {
-    const { palette, time, rabbitAt } = scene;
+    const { palette, time, hero } = scene;
     const shared = {
       uView: camera.view,
       uEye: camera.eye,
@@ -273,7 +323,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
       uHorizon: palette.horizon,
       uNight: palette.night,
       uClipY: isMirror ? WATER_LEVEL : NO_CLIP,
-      uHero: [...rabbitAt, 0.62],
+      uHero: [...hero.at, hero.radius],
       uShadowView: shadowView,
       uRight: camera.right,
       uUp: camera.up,
@@ -289,7 +339,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
 
     gl.disable(gl.BLEND);
     begin(programs.solid);
-    programs.solid.set({ uModel: identity(), uFur: 0 });
+    programs.solid.set({ uModel: identity(), uFur: 0, uFade: SOLID_FADE });
     draw(drawables.scenery);
     draw(drawables.trunks);
     [
@@ -301,10 +351,22 @@ export async function createRenderer(gl: Gl, assetPath: string) {
         draw(drawable);
       }),
     );
-    programs.solid.set({ uFur: 1, uHero: [0, -50, 0, 0.1] });
-    parts.forEach((part) => {
-      programs.solid.set({ uModel: scene.rabbit[part] });
-      draw(rabbit[part]);
+    scene.props.forEach(({ name, model }) => {
+      programs.solid.set({ uModel: model });
+      draw(props[name]);
+    });
+
+    begin(programs.skin);
+    programs.skin.set({ uFur: 1, uHero: [0, -50, 0, 0.1] });
+    const sight = isMirror ? MIRROR_SIGHT : RESIDENT_SIGHT;
+    scene.rabbits.forEach(({ look, at, bones }) => {
+      if (isInSight(camera, at, sight)) {
+        programs.skin.set({
+          uBones: bones,
+          uFade: look === "tomi" ? 0 : RESIDENT_FADE,
+        });
+        draw(skins[look]);
+      }
     });
 
     begin(programs.foliage);
@@ -349,6 +411,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
       uSize: [gl.drawingBufferWidth, gl.drawingBufferHeight],
       uWater: palette.water,
       uDeep: palette.deepWater,
+      uBoats: scene.wakes,
     });
     programs.water.bind("uShape", 3, textures.shape);
     programs.water.bind("uMirror", 4, mirror.texture);
@@ -364,6 +427,11 @@ export async function createRenderer(gl: Gl, assetPath: string) {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.depthMask(false);
+    (["shadows", "hearts", "bubbles", "steam"] as const).forEach((name) => {
+      programs.petal.set({ uMode: SPRITE_MODES[name] });
+      drawSprites(scene.sprites[name]);
+    });
+    programs.petal.set({ uMode: 1 });
     gl.bindVertexArray(drawables.drops.array);
     gl.drawElementsInstanced(gl.TRIANGLES, 6, gl.UNSIGNED_INT, 0, DROP_COUNT);
     if (palette.night > 0) {
@@ -378,6 +446,9 @@ export async function createRenderer(gl: Gl, assetPath: string) {
         LAMPS.length,
       );
     }
+    programs.petal.set({ uMode: SPRITE_MODES.sparkles });
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    drawSprites(scene.sprites.sparkles);
     gl.depthMask(true);
     gl.disable(gl.BLEND);
   };
@@ -401,7 +472,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
       const width = gl.drawingBufferWidth;
       const height = gl.drawingBufferHeight;
       const aspect = width / height;
-      const fov = aspect < 0.8 ? 1.12 : 0.92;
+      const fov = (aspect < 0.8 ? 1.12 : 0.92) + scene.rush * 0.13;
       const camera = createCamera(scene.eye, scene.target, fov, aspect);
 
       gl.enable(gl.DEPTH_TEST);

@@ -29,3 +29,8 @@
   border-radius: 50%;
   background: rgb(255 255 255 / 90%);
 }
+
+.stick[data-running="true"] {
+  border-color: #ffffff;
+  background: rgb(108 203 242 / 55%);
+}

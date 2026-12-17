@@ -89,3 +89,52 @@ export function playFinishSound() {
     BELL_PARTIALS,
   );
 }
+
+export function playJumpSound() {
+  playNotes(
+    [
+      { frequency: 392, at: 0, seconds: 0.12, volume: 0.07 },
+      { frequency: 587.33, at: 0.06, seconds: 0.2, volume: 0.07 },
+    ],
+    SOFT_PARTIALS,
+  );
+}
+
+export function playCoinSound() {
+  playNotes(
+    [
+      { frequency: 1975.53, at: 0, seconds: 0.12, volume: 0.08 },
+      { frequency: 2637.02, at: 0.08, seconds: 0.5, volume: 0.09 },
+    ],
+    BELL_PARTIALS,
+  );
+}
+
+export function playSplashSound() {
+  playNotes(
+    [
+      { frequency: 440, at: 0, seconds: 0.1, volume: 0.16 },
+      { frequency: 659.26, at: 0.07, seconds: 0.14, volume: 0.12 },
+    ],
+    SOFT_PARTIALS,
+  );
+  playNotes(
+    [1046.5, 1318.51, 1567.98, 2093].map((frequency, index) => ({
+      frequency,
+      at: 0.4 + index * 0.13,
+      seconds: 0.9,
+      volume: 0.07,
+    })),
+    BELL_PARTIALS,
+  );
+}
+
+export function playCupSound() {
+  playNotes(
+    [
+      { frequency: 2349.32, at: 0, seconds: 0.25, volume: 0.05 },
+      { frequency: 2793.83, at: 0.09, seconds: 0.35, volume: 0.04 },
+    ],
+    BELL_PARTIALS,
+  );
+}

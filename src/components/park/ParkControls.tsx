@@ -28,11 +28,20 @@ type Drag = {
   y: number;
 };
 
-export function ParkControls({ park }: { park: Park }) {
+type Props = {
+  park: Park;
+  isRunning: boolean;
+  isPaused: boolean;
+};
+
+export function ParkControls({ park, isRunning, isPaused }: Props) {
   const drags = useRef(new Map<number, Drag>());
   const [stick, setStick] = useState<Stick | null>(null);
 
   useEffect(() => {
+    if (isPaused) {
+      return;
+    }
     const pressed = new Set<string>();
 
     const move = () => {
@@ -44,6 +53,11 @@ export function ParkControls({ park }: { park: Park }) {
       park.setStick(sum[0] / length, sum[1] / length);
     };
     const press = (event: KeyboardEvent) => {
+      if (event.code === "Space") {
+        event.preventDefault();
+        park.setJumping(true);
+        return;
+      }
       if (event.code in KEYS && !event.metaKey && !event.ctrlKey) {
         event.preventDefault();
         pressed.add(event.code);
@@ -51,6 +65,10 @@ export function ParkControls({ park }: { park: Park }) {
       }
     };
     const release = (event: KeyboardEvent) => {
+      if (event.code === "Space") {
+        park.setJumping(false);
+        return;
+      }
       if (pressed.delete(event.code)) {
         move();
       }
@@ -58,17 +76,19 @@ export function ParkControls({ park }: { park: Park }) {
     const releaseAll = () => {
       pressed.clear();
       move();
+      park.setJumping(false);
     };
 
     window.addEventListener("keydown", press);
     window.addEventListener("keyup", release);
     window.addEventListener("blur", releaseAll);
     return () => {
+      releaseAll();
       window.removeEventListener("keydown", press);
       window.removeEventListener("keyup", release);
       window.removeEventListener("blur", releaseAll);
     };
-  }, [park]);
+  }, [park, isPaused]);
 
   const handleDown = (event: PointerEvent<HTMLDivElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -127,7 +147,11 @@ export function ParkControls({ park }: { park: Park }) {
       onPointerCancel={handleEnd}
     >
       {stick && (
-        <div className={styles.stick} style={{ left: stick.x, top: stick.y }}>
+        <div
+          className={styles.stick}
+          data-running={isRunning}
+          style={{ left: stick.x, top: stick.y }}
+        >
           <div
             className={styles.knob}
             style={{ transform: `translate(${stick.dx}px, ${stick.dy}px)` }}

@@ -6,6 +6,7 @@ import {
   MAP_HEIGHT,
   MAP_WIDTH,
   METERS_PER_PIXEL,
+  PICNIC,
   PINE_TREES,
   PLAZA,
   PLAZA_BEDS,
@@ -367,6 +368,7 @@ function addMeadow(
   probe: GroundProbe,
   random: () => number,
 ) {
+  const picnic = toGround(PICNIC);
   const pick = () => ({
     x: (random() - 0.5) * MAP_WIDTH * METERS_PER_PIXEL * 0.94,
     z: (random() - 0.5) * MAP_HEIGHT * METERS_PER_PIXEL * 0.9,
@@ -374,6 +376,9 @@ function addMeadow(
   for (let index = 0; index < 5200; index += 1) {
     const { x, z } = pick();
     const { path, lake, deck } = probe(x, z);
+    if (Math.hypot(x - picnic.x, z - picnic.z) < 2.4) {
+      continue;
+    }
     if (path < 0.75 || lake < 0.9 || deck < 0.3) {
       continue;
     }

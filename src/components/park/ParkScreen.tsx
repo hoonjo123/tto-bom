@@ -1,22 +1,48 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MusicButton } from "@/components/battle/MusicButton";
 import { Rabbit } from "@/components/mascot/Rabbit";
 import { useIsDark } from "@/components/theme/useIsDark";
 import button from "@/components/ui/button.module.css";
-import { startMusic, wakeMusic } from "@/lib/music";
-import type { Park, ParkStatus } from "@/lib/park/createPark";
+import {
+  playCoinSound,
+  playCupSound,
+  playJumpSound,
+  playSplashSound,
+} from "@/lib/effects";
+import { startParkMusic, wakeMusic } from "@/lib/music";
+import type { Drink } from "@/lib/park/coffee";
+import type {
+  Park,
+  ParkSound,
+  ParkSpot,
+  ParkStatus,
+} from "@/lib/park/createPark";
 import type { TimeOfDay } from "@/lib/park/palettes";
+import { DrinkPanel } from "./DrinkPanel";
+import { MusicMenu } from "./MusicMenu";
+import { ParkActions } from "./ParkActions";
 import { ParkControls } from "./ParkControls";
 import { ParkHint } from "./ParkHint";
 import { TimeSetting } from "./TimeSetting";
+import { WishPanel } from "./WishPanel";
 import styles from "./ParkScreen.module.css";
 
+type Panel = "music" | "wish" | "drink";
+
 const START_STATUS: ParkStatus = {
-  isNearBench: false,
-  isSitting: false,
+  mode: "walking",
+  near: null,
   isAuto: false,
+  isRunning: false,
+  isReturning: false,
+};
+
+const SOUNDS: Record<ParkSound, () => void> = {
+  jump: playJumpSound,
+  coin: playCoinSound,
+  splash: playSplashSound,
+  cup: playCupSound,
 };
 
 export function ParkScreen() {
@@ -26,10 +52,12 @@ export function ParkScreen() {
   const [hasFailed, setHasFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [chosenTime, setChosenTime] = useState<TimeOfDay | null>(null);
+  const [panel, setPanel] = useState<Panel | null>(null);
+  const [wish, setWish] = useState("");
   const isDark = useIsDark();
   const time = chosenTime ?? (isDark ? "night" : "day");
 
-  useEffect(() => startMusic("park"), []);
+  useEffect(() => startParkMusic(), []);
 
   useEffect(() => {
     const view = viewRef.current;
@@ -44,6 +72,7 @@ export function ParkScreen() {
     const fail = () => {
       if (!isClosed) {
         setPark(null);
+        setPanel(null);
         setHasFailed(true);
       }
     };
@@ -53,6 +82,7 @@ export function ParkScreen() {
         createPark(canvas, {
           assetPath: "/park",
           onStatus: setStatus,
+          onSound: (sound) => SOUNDS[sound](),
           onLost: fail,
         }),
       )
@@ -84,31 +114,64 @@ export function ParkScreen() {
     setAttempt((count) => count + 1);
   };
 
+  const visit = (spot: ParkSpot) => {
+    if (spot === "boat") {
+      park?.boardBoat();
+    } else if (spot === "bench") {
+      park?.sit();
+    } else {
+      park?.setAuto(false);
+      setPanel(spot === "fountain" ? "wish" : "drink");
+    }
+  };
+
+  const makeWish = (next: string) => {
+    setWish(next);
+    setPanel(null);
+    park?.makeWish();
+  };
+
+  const orderCoffee = (drink: Drink) => {
+    setPanel(null);
+    park?.orderCoffee(drink);
+  };
+
   return (
     <main className={styles.page} onPointerUpCapture={wakeMusic}>
       <h1 className={styles.title}>산책</h1>
       <div ref={viewRef} className={styles.view} data-ready={park !== null} />
       {park && (
         <>
-          <ParkControls park={park} />
+          <ParkControls
+            park={park}
+            isRunning={status.isRunning}
+            isPaused={panel !== null}
+          />
+          {panel !== "wish" && panel !== "drink" && (
+            <ParkActions park={park} status={status} onVisit={visit} />
+          )}
+          {status.mode === "wishing" && (
+            <p className={styles.wish} role="status">
+              {wish && <strong>{wish}</strong>}
+              소원이 분수에 닿았어요. 꼭 이루어질 거예요!
+            </p>
+          )}
+          {panel && (
+            <button
+              className={styles.backdrop}
+              aria-label="닫기"
+              onClick={() => setPanel(null)}
+            />
+          )}
           <div className={styles.top}>
             <TimeSetting time={time} onChange={setChosenTime} />
-            <MusicButton className={styles.music} />
+            <MusicMenu
+              isOpen={panel === "music"}
+              onToggle={() => setPanel(panel === "music" ? null : "music")}
+            />
           </div>
-          <div className={styles.actions}>
-            {(status.isNearBench || status.isSitting) && (
-              <button className={styles.action} onClick={park.toggleSit}>
-                {status.isSitting ? "일어나기" : "앉아서 쉬기"}
-              </button>
-            )}
-            <button
-              className={styles.action}
-              aria-pressed={status.isAuto}
-              onClick={() => park.setAuto(!status.isAuto)}
-            >
-              {status.isAuto ? "산책 멈추기" : "자동 산책"}
-            </button>
-          </div>
+          {panel === "wish" && <WishPanel onWish={makeWish} />}
+          {panel === "drink" && <DrinkPanel onOrder={orderCoffee} />}
           <ParkHint />
         </>
       )}

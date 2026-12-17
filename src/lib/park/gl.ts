@@ -1,6 +1,7 @@
 import type { Mat4 } from "./math";
 import type { FoliageData } from "./foliage";
 import type { MeshData } from "./mesh";
+import type { SkinData } from "./rabbitSkin";
 
 export type Gl = WebGL2RenderingContext;
 
@@ -64,9 +65,9 @@ export class Program {
       }
       if (typeof value === "number") {
         gl.uniform1f(location, value);
-      } else if (value.length === 16) {
+      } else if (value.length % 16 === 0) {
         gl.uniformMatrix4fv(location, false, value as Mat4);
-      } else if (value.length === 4) {
+      } else if (value.length % 4 === 0) {
         gl.uniform4fv(location, value);
       } else if (value.length === 3) {
         gl.uniform3fv(location, value);
@@ -129,6 +130,15 @@ export function uploadMesh(gl: Gl, data: MeshData): Drawable {
   });
 }
 
+export function uploadSkin(gl: Gl, data: SkinData): Drawable {
+  return createArray(gl, data.indices, () => {
+    addAttribute(gl, 0, new Float32Array(data.positions), 3);
+    addAttribute(gl, 1, new Float32Array(data.normals), 3);
+    addAttribute(gl, 2, new Uint8Array(data.colors), 4);
+    addAttribute(gl, 3, new Float32Array(data.bones), 1);
+  });
+}
+
 export function uploadFoliage(gl: Gl, data: FoliageData): Drawable {
   return createArray(gl, data.indices, () => {
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -188,6 +198,32 @@ export function uploadParticles(gl: Gl, seeds: Float32Array): Drawable {
     addAttribute(gl, 1, seeds, 4);
     gl.vertexAttribDivisor(1, 1);
   });
+}
+
+export function createSpriteBatch(gl: Gl, limit: number) {
+  const buffer = gl.createBuffer();
+  const { array } = createArray(gl, [0, 1, 2, 0, 2, 3], () => {
+    addAttribute(gl, 0, new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]), 2);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, limit * 16, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0);
+    gl.vertexAttribDivisor(1, 1);
+  });
+  return (sprites: readonly (readonly number[])[]) => {
+    const count = Math.min(sprites.length, limit);
+    if (count === 0) {
+      return;
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array(sprites.slice(0, count).flat()),
+      gl.DYNAMIC_DRAW,
+    );
+    gl.bindVertexArray(array);
+    gl.drawElementsInstanced(gl.TRIANGLES, 6, gl.UNSIGNED_INT, 0, count);
+  };
 }
 
 export async function loadImage(url: string): Promise<ImageBitmap> {

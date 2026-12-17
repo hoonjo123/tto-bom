@@ -4,6 +4,7 @@ export type Ground = { x: number; z: number };
 export const MAP_WIDTH = 1344;
 export const MAP_HEIGHT = 756;
 export const METERS_PER_PIXEL = 0.12;
+export const WATER_LEVEL = -0.45;
 
 export const LAKE: MapPoint[] = [
   [650, 300],
@@ -221,16 +222,22 @@ export const PINE_TREES: MapPoint[] = [
   [778, 66],
 ];
 
-export const BENCHES: { at: MapPoint; facing: MapPoint }[] = [
+export type BenchSpot = {
+  at: MapPoint;
+  facing: MapPoint;
+  isTaken?: boolean;
+};
+
+export const BENCHES: BenchSpot[] = [
   { at: [200, 140], facing: [290, 260] },
   { at: [236, 122], facing: [330, 260] },
   { at: [130, 214], facing: [300, 330] },
-  { at: [456, 102], facing: [456, 300] },
+  { at: [456, 102], facing: [456, 300], isTaken: true },
   { at: [885, 98], facing: [885, 300] },
   { at: [1215, 212], facing: [1060, 320] },
   { at: [1190, 588], facing: [1040, 470] },
   { at: [1012, 668], facing: [1000, 400] },
-  { at: [932, 668], facing: [920, 400] },
+  { at: [932, 668], facing: [920, 400], isTaken: true },
   { at: [410, 668], facing: [410, 400] },
   { at: [330, 662], facing: [350, 400] },
   { at: [156, 596], facing: [320, 480] },
@@ -239,6 +246,8 @@ export const BENCHES: { at: MapPoint; facing: MapPoint }[] = [
   { at: [592, 682], facing: [672, 612] },
   { at: [752, 682], facing: [672, 612] },
 ];
+
+export const FREE_TABLES = [0, 3, 4];
 
 export const TABLES: MapPoint[] = [
   [1126, 268],
@@ -255,6 +264,11 @@ export const PLAZA_BEDS = {
   from: 12.2,
   to: 14.9,
 };
+export const PICNIC: MapPoint = [838, 206];
+export const BALL_GAME: MapPoint = [842, 580];
+export const BUBBLE_PLAY: MapPoint = [500, 582];
+export const PLAZA_PLAY: MapPoint = [672, 666];
+export const DUCK_FEEDING: MapPoint = [1004, 577];
 export const CAFE: MapPoint = [1166, 390];
 export const GAZEBO: MapPoint = [272, 408];
 export const TOWER: MapPoint = [1330, -30];
@@ -265,6 +279,14 @@ export const BRIDGE = {
   from: (300 - MAP_HEIGHT / 2) * METERS_PER_PIXEL,
   to: (484 - MAP_HEIGHT / 2) * METERS_PER_PIXEL,
   rise: 1.1,
+};
+
+export const DOCK = {
+  x: (958 - MAP_WIDTH / 2) * METERS_PER_PIXEL,
+  width: 2.8,
+  from: (207 - MAP_HEIGHT / 2) * METERS_PER_PIXEL,
+  to: (268 - MAP_HEIGHT / 2) * METERS_PER_PIXEL,
+  height: 0.1,
 };
 
 export const BOUNDS = {
@@ -279,6 +301,17 @@ export function toGround([x, y]: MapPoint): Ground {
     x: (x - MAP_WIDTH / 2) * METERS_PER_PIXEL,
     z: (y - MAP_HEIGHT / 2) * METERS_PER_PIXEL,
   };
+}
+
+export function getBenchTurn({ at, facing }: BenchSpot): number {
+  const from = toGround(at);
+  const to = toGround(facing);
+  return Math.atan2(to.x - from.x, to.z - from.z);
+}
+
+export function getBridgeHeight(z: number): number {
+  const t = (z - BRIDGE.from) / (BRIDGE.to - BRIDGE.from);
+  return t <= 0 || t >= 1 ? 0 : Math.sin(t * Math.PI) * BRIDGE.rise + 0.06;
 }
 
 export function smoothLoop(points: MapPoint[], steps: number): Ground[] {

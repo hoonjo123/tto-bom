@@ -1,0 +1,78 @@
+.actions {
+  position: absolute;
+  right: 14px;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.actions > * {
+  pointer-events: auto;
+}
+
+.action,
+.visit {
+  min-height: 48px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 17px;
+}
+
+.action[aria-pressed="true"] {
+  background: var(--blue);
+}
+
+.action:disabled {
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.visit {
+  background: var(--button);
+  color: var(--button-ink);
+  animation: appear 260ms ease-out;
+}
+
+.jump {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  touch-action: none;
+}
+
+.jump:active {
+  background: var(--blue);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-height: 480px) {
+  .actions {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visit {
+    animation: none;
+  }
+}

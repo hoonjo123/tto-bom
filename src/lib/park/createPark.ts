@@ -1,107 +1,70 @@
-import { toGround, type MapPoint } from "./layout";
+import { createBoat, MOORING } from "./boat";
+import { createCameraman, type Shot } from "./camera";
+import { getCup, getSipPose, getSteam, type Drink } from "./coffee";
+import { createFamily, getSeat, type FamilyScene, type Sprite } from "./family";
 import {
-  clamp,
-  compose,
-  mix,
-  mixAngle,
-  rotationX,
-  rotationY,
-  rotationZ,
-  translation,
-  type Mat4,
-  type Vec3,
-} from "./math";
+  getBoatHeight,
+  getResidentBoats,
+  placeBoat,
+  placeDucks,
+} from "./floaters";
+import { DOCK, PLAZA, toGround } from "./layout";
+import { clamp, mix, translation, type Vec3 } from "./math";
 import {
   blendPalettes,
   PALETTES,
   type Palette,
   type TimeOfDay,
 } from "./palettes";
-import { poseRabbit } from "./rabbit";
-import { createRenderer, WATER_LEVEL } from "./renderer";
-import { createWalker, isInCafe } from "./walker";
+import { poseRabbit, type RabbitMotion } from "./rabbit";
+import { createRenderer, type Scene } from "./renderer";
+import { createRoute, createWalker, isInCafe } from "./walker";
+import { createWish } from "./wish";
 
 const MAX_PIXEL_RATIO = 2;
 const MIN_SCALE = 0.5;
 const SLOW_FRAME = 1 / 38;
 const CHECK_FRAMES = 45;
 const TIME_BLEND_SECONDS = 1.8;
-const FOLLOW_DELAY = 1.6;
-const PITCH = { start: 0.2, min: 0.03, max: 0.85 };
-const DISTANCE = 5.6;
-const SITTING_DISTANCE = 6.6;
-const CLOSEST = 1.6;
+const RUN_DELAY = 0.8;
+const PLAYER_BOAT = 2;
 
-const BOATS: {
-  at: MapPoint;
-  radius: MapPoint;
-  speed: number;
-  start: number;
-}[] = [
-  { at: [440, 395], radius: [62, 92], speed: 0.034, start: 0.5 },
-  { at: [925, 390], radius: [62, 96], speed: -0.03, start: 2.6 },
-  { at: [800, 400], radius: [44, 62], speed: 0.042, start: 4.4 },
-];
+export type ParkMode = "walking" | "sitting" | "coffee" | "boating" | "wishing";
 
-const DUCKS: { at: MapPoint; radius: number; speed: number; start: number }[] =
-  [
-    { at: [980, 262], radius: 1.8, speed: 0.22, start: 0 },
-    { at: [992, 270], radius: 1.6, speed: 0.22, start: 0.7 },
-    { at: [550, 320], radius: 2.4, speed: -0.18, start: 2 },
-    { at: [380, 270], radius: 2, speed: 0.2, start: 4 },
-    { at: [1000, 530], radius: 2.2, speed: -0.2, start: 1 },
-  ];
+export type ParkSpot = "boat" | "fountain" | "cafe" | "bench";
 
 export type ParkStatus = {
-  isNearBench: boolean;
-  isSitting: boolean;
+  mode: ParkMode;
+  near: ParkSpot | null;
   isAuto: boolean;
+  isRunning: boolean;
+  isReturning: boolean;
+};
+
+export type ParkSound = "jump" | "coin" | "splash" | "cup";
+
+const START_STATUS: ParkStatus = {
+  mode: "walking",
+  near: null,
+  isAuto: false,
+  isRunning: false,
+  isReturning: false,
 };
 
 type ParkOptions = {
   assetPath: string;
   onStatus: (status: ParkStatus) => void;
+  onSound: (sound: ParkSound) => void;
   onLost: () => void;
 };
 
-function getFloaters(time: number): { boats: Mat4[]; ducks: Mat4[] } {
-  const boats = BOATS.map(({ at, radius, speed, start }, index) => {
-    const angle = start + time * speed;
-    const center = toGround(at);
-    const size = [radius[0] * 0.12, radius[1] * 0.12];
-    const turn = Math.atan2(
-      Math.cos(angle) * size[0] * Math.sign(speed),
-      -Math.sin(angle) * size[1] * Math.sign(speed),
-    );
-    return compose(
-      translation(
-        center.x + Math.sin(angle) * size[0],
-        WATER_LEVEL - 0.08 + Math.sin(time * 0.9 + index) * 0.03,
-        center.z + Math.cos(angle) * size[1],
-      ),
-      rotationY(turn),
-      rotationZ(Math.sin(time * 0.8 + index * 2) * 0.025),
-    );
-  });
-  const ducks = DUCKS.map(({ at, radius, speed, start }) => {
-    const angle = start + time * speed;
-    const center = toGround(at);
-    return compose(
-      translation(
-        center.x + Math.sin(angle) * radius,
-        WATER_LEVEL - 0.05 + Math.sin(time * 2 + start) * 0.015,
-        center.z + Math.cos(angle) * radius,
-      ),
-      rotationY(angle + (Math.PI / 2) * Math.sign(speed)),
-      rotationX(Math.sin(time * 1.6 + start) * 0.04),
-    );
-  });
-  return { boats, ducks };
+function getShadow([x, y, z]: Vec3, scale: number): Sprite {
+  return [x, 0.03, z, 0.62 * scale * clamp(1 - y * 0.5, 0.4, 1)];
 }
 
 export async function createPark(
   canvas: HTMLCanvasElement,
-  { assetPath, onStatus, onLost }: ParkOptions,
+  { assetPath, onStatus, onSound, onLost }: ParkOptions,
 ) {
   const gl = canvas.getContext("webgl2", {
     alpha: false,
@@ -112,23 +75,19 @@ export async function createPark(
     throw new Error("이 브라우저에서는 공원을 열 수 없어요.");
   }
   const renderer = await createRenderer(gl, assetPath);
-  const walker = createWalker(renderer.probe);
+  const route = createRoute();
+  const walker = createWalker(renderer.probe, route);
+  const boat = createBoat(renderer.probe);
+  const wish = createWish();
+  const getFamily = createFamily(route);
+  const camera = createCameraman(walker.state, isInCafe);
 
-  const stick = { x: 0, y: 0 };
-  const view = {
-    yaw: walker.state.turn,
-    pitch: PITCH.start,
-    distance: DISTANCE,
-    idle: 9,
-  };
-  const focus = { x: walker.state.x, y: 0, z: walker.state.z };
-  const status: ParkStatus = {
-    isNearBench: false,
-    isSitting: false,
-    isAuto: false,
-  };
+  const stick = { x: 0, y: 0, push: 0 };
+  const coffee = { drink: "latte" as Drink, seconds: 0 };
+  const status: ParkStatus = { ...START_STATUS };
   const paint = { from: PALETTES.day, to: PALETTES.day, t: 1 };
   const frames = { count: 0, total: 0, scale: 1 };
+  let family: FamilyScene = getFamily(0, walker.state, getResidentBoats(0));
   let time = 0;
   let previous = 0;
   let request = 0;
@@ -177,105 +136,287 @@ export async function createPark(
     frames.total = 0;
   };
 
-  const getRoom = (wanted: number) => {
-    let room = wanted;
-    while (
-      room > CLOSEST &&
-      isInCafe(
-        focus.x - Math.sin(view.yaw) * room,
-        focus.z - Math.cos(view.yaw) * room,
-      )
-    ) {
-      room -= 0.3;
+  const standUp = () => {
+    walker.stand();
+    changeStatus({ mode: "walking" });
+  };
+
+  const findSpot = (): ParkSpot | null => {
+    if (status.mode !== "walking" || walker.hasErrand()) {
+      return null;
     }
-    return room;
+    if (boat.isNear(walker.state)) {
+      return "boat";
+    }
+    if (walker.isNearFountain()) {
+      return "fountain";
+    }
+    if (walker.isNearCafe()) {
+      return "cafe";
+    }
+    return walker.getNearBench() ? "bench" : null;
+  };
+
+  const checkRunning = (delta: number) => {
+    const strength = Math.hypot(stick.x, stick.y);
+    const isPushing =
+      strength > 0.82 && stick.y > (status.isRunning ? 0.2 : 0.6);
+    stick.push = isPushing ? stick.push + delta : 0;
+    changeStatus({
+      isRunning: status.mode === "walking" && stick.push > RUN_DELAY,
+    });
+  };
+
+  const getDirection = () => {
+    const s = Math.sin(camera.view.yaw);
+    const c = Math.cos(camera.view.yaw);
+    return {
+      x: s * stick.y - c * stick.x,
+      z: c * stick.y + s * stick.x,
+      isAuto: status.isAuto,
+      isRunning: status.isRunning,
+    };
+  };
+
+  const leaveBoat = () => {
+    boat.state.isAboard = false;
+    boat.state.isReturning = false;
+    walker.place({ x: DOCK.x, z: DOCK.to - 2.6 }, Math.PI);
+    camera.view.pitch = 0.5;
+    changeStatus({ mode: "walking", isReturning: false, isAuto: false });
+  };
+
+  const getHero = (): Vec3 => {
+    const { state } = walker;
+    const ground: Vec3 = [state.x, walker.getHeight(), state.z];
+    const { boarding } = boat.state;
+    if (boarding === 0) {
+      return [ground[0], ground[1] + state.rise, ground[2]];
+    }
+    const { position } = getSeat(
+      boat.getPose(),
+      getBoatHeight(time, PLAYER_BOAT),
+      0,
+    );
+    return [
+      mix(ground[0], position[0], boarding),
+      mix(ground[1], position[1], boarding) +
+        Math.sin(boarding * Math.PI) * 0.8,
+      mix(ground[2], position[2], boarding),
+    ];
+  };
+
+  const getShot = (): Shot => {
+    const { state } = walker;
+    switch (status.mode) {
+      case "sitting":
+        return {
+          turn: state.turn + 0.42 + Math.sin(time * 0.11) * 0.22,
+          distance: 6.6,
+          pitch: 0.16,
+          haste: 0.9,
+        };
+      case "coffee":
+        return {
+          turn: state.turn + 0.7 + Math.sin(coffee.seconds * 0.12) * 1.7,
+          distance: 4.4,
+          pitch: 0.08,
+          haste: 0.7,
+        };
+      case "boating":
+        return {
+          turn:
+            boat.state.speed > 0.3 && stick.y > -0.35 ? boat.state.turn : null,
+          distance: 8,
+          pitch: 0.27,
+          haste: 0.8,
+        };
+      case "wishing":
+        return {
+          turn: state.turn + 0.26,
+          distance: 5.4,
+          pitch: 0.2,
+          haste: 1.6,
+        };
+      default:
+        return {
+          turn: walker.getPace() > 0.1 && stick.y >= -0.35 ? state.turn : null,
+          distance: status.isRunning ? 6.5 : 5.6,
+          pitch: 0.2,
+          haste: status.isRunning ? 1.7 : 1.1,
+        };
+    }
+  };
+
+  const stepWalker = (delta: number) => {
+    if (status.mode === "boating") {
+      return;
+    }
+    const isStill = status.mode === "wishing";
+    const wasGrounded = walker.state.rise === 0;
+    const hadErrand = walker.hasErrand();
+    const direction = getDirection();
+    walker.update(
+      isStill ? { x: 0, z: 0, isAuto: false, isRunning: false } : direction,
+      delta,
+    );
+    if (wasGrounded && walker.state.rise > 0) {
+      onSound("jump");
+    }
+    if (hadErrand && walker.state.seat) {
+      coffee.seconds = 0;
+      onSound("cup");
+      changeStatus({ mode: "coffee" });
+    }
+    if (!walker.state.seat) {
+      walker.makeRoom(
+        family.residents
+          .filter(({ isWalking }) => isWalking)
+          .map(({ motion }) => ({
+            x: motion.position[0],
+            z: motion.position[2],
+          })),
+      );
+    }
   };
 
   const step = (delta: number) => {
     time += delta;
-    view.idle += delta;
+    coffee.seconds += delta;
     paint.t = Math.min(paint.t + delta / TIME_BLEND_SECONDS, 1);
 
-    const hasStick = Math.hypot(stick.x, stick.y) > 0.12;
-    if (hasStick && walker.state.bench) {
-      walker.stand();
-      changeStatus({ isSitting: false });
-    }
-    if (hasStick) {
+    if (Math.hypot(stick.x, stick.y) > 0.12) {
       changeStatus({ isAuto: false });
+      if (walker.state.seat) {
+        standUp();
+      }
     }
-    const s = Math.sin(view.yaw);
-    const c = Math.cos(view.yaw);
-    walker.update(
-      {
-        x: s * stick.y - c * stick.x,
-        z: c * stick.y + s * stick.x,
-        isAuto: status.isAuto,
-      },
+    checkRunning(delta);
+    stepWalker(delta);
+
+    const isBoating = status.mode === "boating";
+    if (isBoating && Math.hypot(stick.x, stick.y) > 0.12) {
+      boat.state.isReturning = false;
+      changeStatus({ isReturning: false });
+    }
+    boat.update(getDirection(), time, delta);
+    if (isBoating && boat.state.isReturning && boat.isMoored()) {
+      leaveBoat();
+    }
+
+    const event = wish.update(delta);
+    if (event === "thrown") {
+      onSound("coin");
+    } else if (event === "landed") {
+      onSound("splash");
+    } else if (event === "ended" && status.mode === "wishing") {
+      changeStatus({ mode: "walking" });
+    }
+
+    changeStatus({ near: findSpot() });
+    family = getFamily(
+      time,
+      isBoating ? boat.state : walker.state,
+      getResidentBoats(time),
+    );
+    const { state } = walker;
+    camera.update(
+      isBoating
+        ? [boat.state.x, 0.3, boat.state.z]
+        : [state.x, walker.getHeight() + state.rise * 0.35, state.z],
+      getShot(),
       delta,
     );
-    changeStatus({ isNearBench: walker.getNearBench() !== null });
-
-    const { state } = walker;
-    const isSitting = state.bench !== null;
-    const isBackward = stick.y < -0.35;
-    if (
-      view.idle > FOLLOW_DELAY &&
-      (isSitting || (walker.getPace() > 0.1 && !isBackward))
-    ) {
-      const goal = isSitting
-        ? state.turn + 0.42 + Math.sin(time * 0.11) * 0.22
-        : state.turn;
-      view.yaw = mixAngle(
-        view.yaw,
-        goal,
-        1 - Math.exp(-delta * (isSitting ? 0.9 : 1.1)),
-      );
-      view.pitch = mix(
-        view.pitch,
-        isSitting ? 0.16 : PITCH.start,
-        1 - Math.exp(-delta * 0.6),
-      );
-    }
-    const room = getRoom(isSitting ? SITTING_DISTANCE : DISTANCE);
-    view.distance = mix(
-      view.distance,
-      room,
-      1 - Math.exp(-delta * (room < view.distance ? 8 : 1.5)),
-    );
-    const follow = 1 - Math.exp(-delta * 7);
-    focus.x = mix(focus.x, state.x, follow);
-    focus.y = mix(focus.y, walker.getHeight(), follow);
-    focus.z = mix(focus.z, state.z, follow);
   };
 
-  const draw = () => {
+  const getHeroMotion = (): RabbitMotion => {
     const { state } = walker;
-    const height = walker.getHeight();
-    const flat = Math.cos(view.pitch) * view.distance;
-    const target: Vec3 = [focus.x, focus.y + 1.62, focus.z];
-    const eye: Vec3 = [
-      target[0] - Math.sin(view.yaw) * flat,
-      Math.max(target[1] + Math.sin(view.pitch) * view.distance, 0.5),
-      target[2] - Math.cos(view.yaw) * flat,
-    ];
-    renderer.render({
-      eye,
-      target,
+    const { boarding } = boat.state;
+    const isAboard = boarding > 0;
+    const air = clamp(state.rise * 2.2, 0, 1);
+    const pose: Partial<RabbitMotion> = wish.isActive()
+      ? wish.getPose()
+      : status.mode === "coffee"
+        ? getSipPose(coffee.seconds)
+        : {
+            left: { up: air * 0.6, front: boarding * 0.5 },
+            right: { up: air * 0.6, front: boarding * 0.5 },
+          };
+    return {
+      time,
+      position: getHero(),
+      turn: isAboard
+        ? boarding > 0.5
+          ? boat.state.turn
+          : state.turn
+        : state.turn,
+      stride: state.stride,
+      speed: isAboard ? 0 : walker.getPace() * (1 - air),
+      rush: walker.getRush(),
+      air,
+      sitting: isAboard ? boarding : state.sitting,
+      lift: isAboard ? 0 : state.lift,
+      ...pose,
+    };
+  };
+
+  const getScene = (): Scene => {
+    const motion = getHeroMotion();
+    const residentBoats = getResidentBoats(time);
+    const boats = [...residentBoats, boat.getPose()];
+    const coin = wish.getCoin();
+    const { seat } = walker.state;
+    const cup =
+      status.mode === "coffee" && seat ? getCup(seat, coffee.seconds) : null;
+    const rise = motion.position[1] - walker.getHeight();
+    const isOnLand = boat.state.boarding === 0 && walker.state.sitting < 0.5;
+    return {
+      ...camera.getShot(),
       time,
       palette: getPalette(),
-      rabbit: poseRabbit({
-        position: [state.x, height, state.z],
-        turn: state.turn,
-        stride: state.stride,
-        speed: walker.getPace(),
-        sitting: state.sitting,
-        time,
-      }),
-      rabbitAt: [state.x, height, state.z],
-      ...getFloaters(time),
-    });
+      rush: walker.getRush(),
+      hero: {
+        at: isOnLand
+          ? [motion.position[0], walker.getHeight(), motion.position[2]]
+          : [motion.position[0], -50, motion.position[2]],
+        radius: 0.62 * clamp(1 - rise * 0.4, 0.5, 1),
+      },
+      rabbits: [
+        {
+          look: "tomi",
+          at: motion.position,
+          bones: poseRabbit(motion),
+        },
+        ...family.residents.map(({ look, motion: resident }) => ({
+          look,
+          at: resident.position,
+          bones: poseRabbit(resident),
+        })),
+      ],
+      boats: boats.map((pose, index) => placeBoat(pose, time, index)),
+      wakes: boats.flatMap(({ x, z, turn, speed }) => [x, z, turn, speed]),
+      ducks: placeDucks(time, boat.state),
+      props: [
+        { name: "ball", model: translation(...family.ball) },
+        { name: "balloon", model: translation(...family.balloon) },
+        ...(coin ? [{ name: "coin" as const, model: coin }] : []),
+        ...(cup ? [{ name: coffee.drink, model: cup }] : []),
+      ],
+      sprites: {
+        shadows: family.residents
+          .filter(({ isWalking }) => isWalking)
+          .map(({ motion: { position, scale = 1 } }) =>
+            getShadow(position, scale),
+          ),
+        hearts: family.hearts,
+        bubbles: [...family.bubbles, ...wish.getSplash()],
+        steam: cup ? getSteam(cup, coffee.seconds) : [],
+        sparkles: wish.getSparkles(),
+      },
+    };
   };
+
+  const draw = () => renderer.render(getScene());
 
   const tick = (now: number) => {
     request = requestAnimationFrame(tick);
@@ -320,36 +461,61 @@ export async function createPark(
       stick.x = x;
       stick.y = y;
     },
-    rotate(dx: number, dy: number) {
-      view.yaw -= dx * 0.0062;
-      view.pitch = clamp(view.pitch + dy * 0.0042, PITCH.min, PITCH.max);
-      view.idle = 0;
-    },
+    rotate: camera.rotate,
     setTime(next: TimeOfDay) {
-      const isRunning = request !== 0;
-      paint.from = isRunning ? getPalette() : PALETTES[next];
+      const isShown = request !== 0;
+      paint.from = isShown ? getPalette() : PALETTES[next];
       paint.to = PALETTES[next];
-      paint.t = isRunning ? 0 : 1;
+      paint.t = isShown ? 0 : 1;
     },
     setAuto(isAuto: boolean) {
-      if (isAuto && walker.state.bench) {
-        walker.stand();
+      if (isAuto && walker.state.seat) {
+        standUp();
       }
-      view.idle = FOLLOW_DELAY;
-      changeStatus(isAuto ? { isAuto, isSitting: false } : { isAuto });
+      boat.state.isReturning = false;
+      camera.settle();
+      changeStatus({ isAuto, isReturning: false });
     },
-    toggleSit() {
-      if (walker.state.bench) {
-        walker.stand();
-        changeStatus({ isSitting: false });
-        return;
+    setJumping(isJumping: boolean) {
+      if (isJumping && walker.state.seat) {
+        standUp();
       }
+      walker.state.isJumping = isJumping && status.mode === "walking";
+    },
+    sit() {
       const bench = walker.getNearBench();
       if (bench) {
         walker.sit(bench);
-        view.idle = FOLLOW_DELAY;
-        changeStatus({ isSitting: true, isAuto: false });
+        camera.settle();
+        changeStatus({ mode: "sitting", isAuto: false });
       }
+    },
+    standUp,
+    orderCoffee(drink: Drink) {
+      coffee.drink = drink;
+      walker.goToCafe();
+      camera.settle();
+      changeStatus({ isAuto: false });
+    },
+    makeWish() {
+      const center = toGround(PLAZA.at);
+      const { state } = walker;
+      walker.place(state, Math.atan2(center.x - state.x, center.z - state.z));
+      wish.start(state);
+      camera.settle();
+      changeStatus({ mode: "wishing", isAuto: false });
+    },
+    boardBoat() {
+      walker.place({ x: DOCK.x, z: DOCK.to - 0.6 }, 0);
+      Object.assign(boat.state, MOORING);
+      boat.board();
+      camera.settle();
+      changeStatus({ mode: "boating", isAuto: false });
+    },
+    returnBoat() {
+      boat.returnToDock();
+      camera.settle();
+      changeStatus({ isReturning: true, isAuto: false });
     },
     dispose() {
       isDisposed = true;

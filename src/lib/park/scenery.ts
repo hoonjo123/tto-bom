@@ -2,18 +2,24 @@ import {
   BENCHES,
   BRIDGE,
   CAFE,
+  DOCK,
+  FREE_TABLES,
   GAZEBO,
+  getBenchTurn,
+  getBridgeHeight,
   LAKE,
   LAMPS,
   MAP_HEIGHT,
   MAP_WIDTH,
   METERS_PER_PIXEL,
+  PICNIC,
   PLAZA,
   resample,
   smoothLoop,
   TABLES,
   toGround,
   TOWER,
+  WATER_LEVEL,
   type Ground,
 } from "./layout";
 import { createRandom, type Vec3 } from "./math";
@@ -23,21 +29,13 @@ const WOOD = hex("#b98150");
 const DARK_WOOD = hex("#8f5f3c");
 const IRON = hex("#4c4752");
 const STONE = hex("#d9cfc2");
-const WATER_LEVEL = -0.45;
-
-export function getBenchTurn({ at, facing }: (typeof BENCHES)[number]): number {
-  const from = toGround(at);
-  const to = toGround(facing);
-  return Math.atan2(to.x - from.x, to.z - from.z);
-}
-
-export function getBridgeHeight(z: number): number {
-  const t = (z - BRIDGE.from) / (BRIDGE.to - BRIDGE.from);
-  return t <= 0 || t >= 1 ? 0 : Math.sin(t * Math.PI) * BRIDGE.rise + 0.06;
-}
-
-function isBridgeOpening({ x }: Ground): boolean {
-  return Math.abs(x - BRIDGE.x) < BRIDGE.width / 2 + 0.5;
+function isFenceOpening({ x, z }: Ground): boolean {
+  const isAtBridge = Math.abs(x - BRIDGE.x) < BRIDGE.width / 2 + 0.5;
+  const isAtDock =
+    Math.abs(x - DOCK.x) < DOCK.width / 2 + 0.35 &&
+    z > DOCK.from &&
+    z < DOCK.to;
+  return isAtBridge || isAtDock;
 }
 
 function getLakeEdge(offset: number, gap: number): Ground[] {
@@ -75,7 +73,7 @@ function addFence(mesh: MeshBuilder) {
   const posts = getLakeEdge(0.42, 2.4);
   posts.forEach((from, index) => {
     const to = posts[(index + 1) % posts.length];
-    if (isBridgeOpening(from)) {
+    if (isFenceOpening(from)) {
       return;
     }
     mesh.at([from.x, 0, from.z], () => {
@@ -85,7 +83,7 @@ function addFence(mesh: MeshBuilder) {
         mesh.blob([0.125, 0.05, 0.125], { segments: 9, rings: 4 }),
       );
     });
-    if (isBridgeOpening(to) || Math.hypot(to.x - from.x, to.z - from.z) > 4) {
+    if (isFenceOpening(to) || Math.hypot(to.x - from.x, to.z - from.z) > 4) {
       return;
     }
     [0.42, 0.8].forEach((height, row) => {
@@ -170,6 +168,126 @@ function addBridge(mesh: MeshBuilder) {
     const z = BRIDGE.from + length * t;
     [-1.7, 1.7].forEach((x) =>
       mesh.at([x, -1.4, z], () => mesh.cylinder(0.2, 0.2, 2.2, 8)),
+    );
+  });
+}
+
+function addDock(mesh: MeshBuilder) {
+  const half = DOCK.width / 2;
+  const length = DOCK.to - DOCK.from;
+  const planks = 24;
+  const gap = length / planks;
+  for (let index = 0; index < planks; index += 1) {
+    mesh.paint(shade(hex("#c9945f"), 0.94 + ((index * 5) % 4) * 0.035));
+    mesh.at([DOCK.x, DOCK.height - 0.09, DOCK.from + gap * (index + 0.5)], () =>
+      mesh.box(DOCK.width, 0.09, gap * 0.94),
+    );
+  }
+  [-1, 1].forEach((side) => {
+    const x = DOCK.x + side * (half - 0.14);
+    mesh
+      .paint(DARK_WOOD)
+      .at([x, DOCK.height - 0.3, DOCK.from + length / 2], () =>
+        mesh.box(0.16, 0.22, length),
+      );
+    [0.36, 0.68, 1].forEach((t) => {
+      const z = DOCK.from + length * t - 0.16;
+      const isEnd = t === 1;
+      mesh.at([DOCK.x + side * (half + 0.02), -1.6, z], () => {
+        mesh.paint(DARK_WOOD).cylinder(0.12, 0.11, isEnd ? 3.1 : 2.3, 9);
+        if (isEnd) {
+          mesh
+            .paint("#fff0c2", 1)
+            .at([0, 3.1, 0], () => mesh.cylinder(0.1, 0.12, 0.26, 8));
+          mesh
+            .paint(IRON)
+            .at([0, 3.36, 0], () => mesh.cylinder(0.17, 0.02, 0.16, 8));
+        }
+      });
+    });
+  });
+  mesh.at(
+    [DOCK.x + half + 0.75, 0, DOCK.from - 0.3],
+    () => {
+      mesh.paint(DARK_WOOD).cylinder(0.07, 0.06, 1.5, 8);
+      mesh
+        .paint(shade(WOOD, 1.12))
+        .at([0, 1.05, 0], () => mesh.box(1.15, 0.78, 0.08));
+      mesh.paint("#fffdf8");
+      [-1, 1].forEach((side) => {
+        const z = side * 0.05;
+        mesh.at([-0.08, 1.33, z], () => mesh.blob([0.27, 0.14, 0.02]));
+        mesh.tube(
+          [
+            [0.12, 1.36, z],
+            [0.23, 1.5, z],
+            [0.18, 1.64, z],
+            [0.27, 1.68, z],
+          ],
+          [0.06, 0.045, 0.04, 0.05],
+          7,
+        );
+      });
+    },
+    { y: Math.PI },
+  );
+}
+
+function addPicnic(mesh: MeshBuilder) {
+  const checks = ["#f7b3ab", "#fff7ec"];
+  for (let row = 0; row < 8; row += 1) {
+    for (let column = 0; column < 9; column += 1) {
+      mesh.paint(checks[(row + column) % 2]);
+      mesh.at([(column - 4) * 0.4, 0, (row - 3.5) * 0.4], () =>
+        mesh.box(0.4, 0.035, 0.4),
+      );
+    }
+  }
+  mesh.at([0.15, 0.035, 0.55], () => {
+    mesh.paint("#c99355").box(0.62, 0.3, 0.42);
+    mesh.paint("#dca968").at([0, 0.3, 0], () => mesh.box(0.68, 0.05, 0.47));
+    mesh.paint("#a9743c").tube(
+      [
+        [-0.28, 0.3, 0],
+        [-0.2, 0.58, 0],
+        [0.2, 0.58, 0],
+        [0.28, 0.3, 0],
+      ],
+      0.025,
+      6,
+    );
+  });
+  [
+    [-0.3, 0.05],
+    [0.3, -0.15],
+  ].forEach(([x, z], index) =>
+    mesh.at([x, 0.035, z], () => {
+      mesh.paint("#ffffff").cylinder(0.21, 0.23, 0.025, 16);
+      mesh.paint(index === 0 ? "#f3d08c" : "#f58d86");
+      [-0.07, 0.07].forEach((offset) =>
+        mesh.at([offset, 0.07, offset * 0.6], () =>
+          mesh.blob([0.08, 0.06, 0.08]),
+        ),
+      );
+      mesh
+        .paint("#8fca7c")
+        .at([0.02, 0.07, -0.08], () => mesh.blob([0.06, 0.05, 0.05]));
+    }),
+  );
+  mesh
+    .paint("#79bde0")
+    .at([-0.62, 0.035, -0.55], () => mesh.cylinder(0.08, 0.08, 0.34, 12));
+  mesh
+    .paint("#fff8ec")
+    .at([-0.62, 0.37, -0.55], () => mesh.cylinder(0.07, 0.06, 0.07, 12));
+}
+
+function addCups(mesh: MeshBuilder, table: number) {
+  [0, 1, 2].forEach((seat) => {
+    const angle = table + (seat / 3) * Math.PI * 2 + 0.35;
+    const color = ["#7b4f35", "#d9b083", "#f5b7c0"][seat];
+    mesh.at([Math.sin(angle) * 0.36, 0.8, Math.cos(angle) * 0.36], () =>
+      addCup(mesh, hex(color)),
     );
   });
 }
@@ -531,6 +649,18 @@ function addFountain(mesh: MeshBuilder) {
   );
 }
 
+function addWishes(mesh: MeshBuilder) {
+  const random = createRandom(4);
+  for (let index = 0; index < 46; index += 1) {
+    const angle = random() * Math.PI * 2;
+    const reach = 1.1 + random() * 2.1;
+    mesh.paint(random() < 0.7 ? "#ffd968" : "#f1f3f5", 0.35);
+    mesh.at([Math.sin(angle) * reach, 0.555, Math.cos(angle) * reach], () =>
+      mesh.disc(0.065, 0.012, 10),
+    );
+  }
+}
+
 function addHouse(
   mesh: MeshBuilder,
   width: number,
@@ -671,17 +801,123 @@ export function createScenery(): MeshData {
   TABLES.forEach((table, index) =>
     place(toGround(table), () => addTable(mesh, index), 0, 0.03),
   );
+  TABLES.forEach((table, index) => {
+    if (!FREE_TABLES.includes(index)) {
+      place(toGround(table), () => addCups(mesh, index), 0, 0.03);
+    }
+  });
+  addDock(mesh);
+  place(toGround(PICNIC), () => addPicnic(mesh));
   place(toGround(CAFE), () => addCafe(mesh));
   place(toGround(GAZEBO), () => addGazebo(mesh));
-  place(toGround(PLAZA.at), () => addFountain(mesh));
+  place(toGround(PLAZA.at), () => {
+    addFountain(mesh);
+    addWishes(mesh);
+  });
   addStreet(mesh);
   addTown(mesh);
   place(toGround(TOWER), () => addTower(mesh), 0.5);
   return mesh.data;
 }
 
+function addCup(mesh: MeshBuilder, drink: Color) {
+  mesh.paint("#ffffff").cylinder(0.15, 0.16, 0.018, 16);
+  mesh.paint("#fffdf8").lathe(
+    [
+      [0.05, 0.018],
+      [0.085, 0.05],
+      [0.1, 0.15],
+      [0.088, 0.15],
+    ],
+    16,
+  );
+  mesh.paint(drink).disc(0.09, 0.135, 16);
+  mesh.paint("#fffdf8").tube(
+    [
+      [0.09, 0.125, 0],
+      [0.145, 0.115, 0],
+      [0.14, 0.065, 0],
+      [0.08, 0.055, 0],
+    ],
+    0.013,
+    6,
+  );
+}
+
+export type PropName =
+  | "ball"
+  | "balloon"
+  | "coin"
+  | "americano"
+  | "latte"
+  | "strawberry";
+
+const DRINK_COLORS = {
+  americano: "#5d3823",
+  latte: "#cfa075",
+  strawberry: "#f4a9b8",
+};
+
+function createProp(draw: (mesh: MeshBuilder) => void): MeshData {
+  const mesh = new MeshBuilder();
+  draw(mesh);
+  return mesh.data;
+}
+
+export function createProps(): Record<PropName, MeshData> {
+  const cup = (color: string) => createProp((mesh) => addCup(mesh, hex(color)));
+  return {
+    ball: createProp((mesh) => {
+      const stripes = ["#f58f86", "#fff8ec", "#f7cf6a", "#7cc7e8"].map(hex);
+      mesh.blob([0.2, 0.2, 0.2], {
+        segments: 24,
+        rings: 14,
+        colorAt: (x, _y, z) =>
+          stripes[
+            Math.floor(((Math.atan2(x, z) / Math.PI + 1) / 2) * 7.99) % 4
+          ],
+      });
+    }),
+    balloon: createProp((mesh) => {
+      mesh
+        .paint("#f7818f")
+        .at([0, 0.42, 0], () =>
+          mesh.blob([0.34, 0.41, 0.34], { segments: 22, rings: 16 }),
+        );
+      mesh.at([0, 0, 0], () => mesh.cylinder(0.055, 0.01, 0.05, 8));
+      mesh
+        .paint("#ffd7db")
+        .at([-0.13, 0.58, 0.24], () => mesh.blob([0.05, 0.08, 0.03]));
+      mesh.paint("#fffaf4").tube(
+        [
+          [0, 0, 0],
+          [0.03, -0.3, 0.02],
+          [-0.02, -0.62, 0],
+          [0, -0.95, 0],
+        ],
+        0.008,
+        4,
+      );
+    }),
+    coin: createProp((mesh) => {
+      mesh.paint("#ffd45c", 0.6);
+      mesh.at([0, -0.016, 0], () => mesh.cylinder(0.1, 0.1, 0.032, 18));
+      mesh.disc(0.1, -0.016, 18);
+      mesh.paint("#e9ae2e", 0.5).disc(0.06, 0.018, 18);
+    }),
+    americano: cup(DRINK_COLORS.americano),
+    latte: cup(DRINK_COLORS.latte),
+    strawberry: cup(DRINK_COLORS.strawberry),
+  };
+}
+
 export function createSwanBoat(): MeshData {
   const mesh = new MeshBuilder();
+  mesh.at([0, 0, 0], () => drawSwanBoat(mesh), { scale: 1.35 });
+  return mesh.data;
+}
+
+function drawSwanBoat(mesh: MeshBuilder) {
   const white = hex("#fffdf8");
   mesh
     .paint("#e9b98e")
@@ -722,15 +958,15 @@ export function createSwanBoat(): MeshData {
   [-1, 1].forEach((side) =>
     mesh.at([side * 0.22, 2.44, 1.78], () => mesh.blob([0.05, 0.065, 0.05])),
   );
-  mesh.paint("#f0b878").at([0, 0.78, -0.1], () => mesh.box(1.2, 0.14, 0.5));
-  mesh.at([0, 0.85, -0.4], () => mesh.box(1.2, 0.6, 0.12), { x: -0.15 });
+  mesh.paint("#f0b878").at([0, 0.72, -0.1], () => mesh.box(1.2, 0.14, 0.5));
+  mesh.at([0, 0.78, -0.42], () => mesh.box(1.2, 0.3, 0.1), { x: -0.15 });
   mesh.paint("#e8e2d8");
   [-0.62, 0.62].forEach((x) =>
     [-0.75, 0.6].forEach((z) =>
       mesh.tube(
         [
           [x, 0.7, z],
-          [x, 2, z],
+          [x, 2.12, z],
         ],
         0.03,
         5,
@@ -739,8 +975,7 @@ export function createSwanBoat(): MeshData {
   );
   mesh
     .paint("#fff0d4")
-    .at([0, 2, -0.07], () => mesh.blob([0.92, 0.2, 1], { square: 0.5 }));
-  return mesh.data;
+    .at([0, 2.12, -0.07], () => mesh.blob([0.92, 0.2, 1], { square: 0.5 }));
 }
 
 export function createDuck(): MeshData {

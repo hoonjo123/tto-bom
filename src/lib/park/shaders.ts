@@ -122,10 +122,11 @@ in vec3 vPosition;
 in vec3 vNormal;
 in vec4 vColor;
 uniform float uFur;
+uniform float uFade;
 out vec4 outColor;
 void main() {
   if (vPosition.y < uClipY) discard;
-  if (uFur < .5) fadeNear(vPosition, 1.8, 3.6);
+  fadeNear(vPosition, uFade * .5, uFade);
   vec3 n = normalize(vNormal);
   vec3 eye = normalize(uEye - vPosition);
   float shadow = uFur > 0. ? mix(1., sunlit(vPosition, n), .55) : sunlit(vPosition, n);
@@ -136,6 +137,28 @@ void main() {
   color = mix(color, glow, vColor.a * uNight * .95);
   outColor = vec4(mist(color, vPosition), 1.);
 }`,
+};
+
+export const SKIN = {
+  vertex: `${HEADER}
+layout(location = 0) in vec3 aPosition;
+layout(location = 1) in vec3 aNormal;
+layout(location = 2) in vec4 aColor;
+layout(location = 3) in float aBone;
+uniform mat4 uView;
+uniform mat4 uBones[8];
+out vec3 vPosition;
+out vec3 vNormal;
+out vec4 vColor;
+void main() {
+  mat4 model = uBones[int(aBone + .5)];
+  vec4 p = model * vec4(aPosition, 1.);
+  vPosition = p.xyz;
+  vNormal = mat3(model) * aNormal;
+  vColor = aColor;
+  gl_Position = uView * p;
+}`,
+  fragment: SOLID.fragment,
 };
 
 export const FOLIAGE = {
@@ -293,6 +316,7 @@ uniform float uTime;
 uniform vec2 uSize;
 uniform vec3 uWater;
 uniform vec3 uDeep;
+uniform vec4 uBoats[3];
 uniform sampler2D uShape;
 uniform sampler2D uMirror;
 out vec4 outColor;
@@ -323,6 +347,21 @@ void main() {
   color += spark * uLight * 1.6;
   float foam = smoothstep(.07, .0, abs(lake + .12 + (a - .5) * .12));
   color = mix(color, vec3(1.) * (uAmbientSky + uLight * .5), foam * .35);
+  for (int index = 0; index < 3; index += 1) {
+    vec4 boat = uBoats[index];
+    vec2 gap = p - boat.xy;
+    float s = sin(boat.z);
+    float k = cos(boat.z);
+    float front = gap.x * s + gap.y * k;
+    float side = abs(gap.x * k - gap.y * s);
+    float hull = length(vec2(side / 1.42, front / 2.5));
+    float around = smoothstep(.16, .0, abs(hull - 1.05 - (a - .5) * .16));
+    float behind = -front - .6;
+    float arm = smoothstep(.34, .0, abs(side - .75 - behind * .3)) * step(0., behind) * smoothstep(11., 1., behind);
+    float stir = smoothstep(.9, .0, side) * step(1.6, behind) * smoothstep(8., 2., behind) * smoothstep(.4, .7, b);
+    float wake = around * .4 + (arm * .55 + stir * .4) * min(boat.w * .7, 1.) * (.5 + b * .7);
+    color = mix(color, uAmbientSky + uLight * .55, clamp(wake, 0., .8));
+  }
   float gather = smoothstep(.45, .8, noise(p * .22 + 4.)) * .34 + smoothstep(-2.2, -.2, lake) * .16;
   vec2 drift = p + vec2(uTime * .05, sin(uTime * .2) * .1);
   float floating = petals(drift * 3.6, gather) * smoothstep(50., 8., far);
@@ -417,7 +456,14 @@ void main() {
   vec3 up = uUp;
   float size = .075;
   vFade = 1.;
-  if (uMode > 1.5) {
+  if (uMode > 2.5) {
+    p = aSeed.xyz;
+    size = aSeed.w;
+    if (uMode < 3.5) {
+      side = vec3(1., 0., 0.);
+      up = vec3(0., 0., 1.);
+    }
+  } else if (uMode > 1.5) {
     p = aSeed.xyz + normalize(uEye - aSeed.xyz) * .4;
     size = 1.5;
   } else if (uMode < .5) {
@@ -464,6 +510,37 @@ void main() {
     return;
   }
   float d = length(vUv - .5);
+  vec2 q = (vUv - .5) * 2.;
+  float dim = mix(1., .72, uNight);
+  if (uMode > 6.5) {
+    float star = max(0., 1. - length(q)) * .55 + .05 / (abs(q.x) * 6. + abs(q.y) * .7 + .06) + .05 / (abs(q.y) * 6. + abs(q.x) * .7 + .06);
+    outColor = vec4(1., .86, .45, clamp((star - .12) * smoothstep(1., .6, length(q)), 0., 1.));
+    return;
+  }
+  if (uMode > 5.5) {
+    outColor = vec4(vec3(1.) * dim, .3 * smoothstep(.5, .05, d));
+    return;
+  }
+  if (uMode > 4.5) {
+    if (d > .5) discard;
+    float edge = smoothstep(.3, .49, d);
+    float shine = smoothstep(.16, .06, length(q - vec2(-.38, .4)));
+    vec3 hue = .5 + .5 * cos(vec3(0., 2.1, 4.2) + q.x * 2.4 + q.y * 3.1);
+    outColor = vec4(mix(vec3(1.), hue, .45) * dim, .1 + edge * .6 + shine * .8);
+    return;
+  }
+  if (uMode > 3.5) {
+    vec2 h = vec2(q.x, q.y + .18) * 1.28;
+    float c = h.x * h.x + h.y * h.y - .62;
+    float heart = c * c * c - h.x * h.x * h.y * h.y * h.y * .95;
+    if (heart > 0.) discard;
+    outColor = vec4(vec3(.98, .5, .6) * dim + .06 * q.y, .95);
+    return;
+  }
+  if (uMode > 2.5) {
+    outColor = vec4(.05, .04, .1, .36 * smoothstep(.5, .12, d));
+    return;
+  }
   if (uMode > 1.5) {
     float halo = smoothstep(.5, 0., d);
     outColor = vec4(1., .78, .45, halo * halo * .5 * uNight);

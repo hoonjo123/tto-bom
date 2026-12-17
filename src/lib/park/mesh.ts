@@ -42,6 +42,8 @@ export class MeshBuilder {
     indices: [],
   };
 
+  constructor(private readonly detail = 1) {}
+
   private matrix: Mat4 = identity();
   private color: Color = [255, 255, 255];
   private glow = 0;
@@ -71,6 +73,10 @@ export class MeshBuilder {
     draw();
     this.matrix = previous;
     return this;
+  }
+
+  private refine(count: number, least: number): number {
+    return Math.max(Math.round(count * this.detail), Math.min(count, least));
   }
 
   private vertex([x, y, z]: Vec3, normal: Vec3, color = this.color): number {
@@ -178,8 +184,8 @@ export class MeshBuilder {
   blob(
     [rx, ry, rz]: Vec3,
     {
-      segments = 16,
-      rings = 10,
+      segments: segmentCount = 16,
+      rings: ringCount = 10,
       square = 1,
       colorAt,
     }: {
@@ -189,6 +195,8 @@ export class MeshBuilder {
       colorAt?: (x: number, y: number, z: number) => Color;
     } = {},
   ): this {
+    const segments = this.refine(segmentCount, 8);
+    const rings = this.refine(ringCount, 5);
     const rows = Array.from({ length: rings + 1 }, (_, ring) => {
       const latitude = (ring / rings - 0.5) * Math.PI;
       return Array.from({ length: segments + 1 }, (_unused, step) => {
@@ -224,7 +232,8 @@ export class MeshBuilder {
     return this;
   }
 
-  tube(points: Vec3[], radii: number | number[], segments = 7): this {
+  tube(points: Vec3[], radii: number | number[], segmentCount = 7): this {
+    const segments = this.refine(segmentCount, 4);
     const radiusAt = (index: number) =>
       typeof radii === "number" ? radii : radii[index];
     let side: Vec3 = [1, 0, 0];

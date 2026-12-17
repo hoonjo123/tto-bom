@@ -5,9 +5,14 @@ import {
   BRIDGE,
   CAFE,
   CHERRY_TREES,
+  DOCK,
+  FREE_TABLES,
   GAZEBO,
+  getBenchTurn,
+  getBridgeHeight,
   GREEN_TREES,
   LAMPS,
+  PICNIC,
   PINE_TREES,
   PLAZA,
   PLAZA_BEDS,
@@ -19,18 +24,27 @@ import {
   type Ground,
   type MapPoint,
 } from "./layout";
-import { clamp, mix, mixAngle } from "./math";
-import { getBenchTurn, getBridgeHeight } from "./scenery";
+import { mix, mixAngle } from "./math";
 
 const WALK_SPEED = 2.7;
+const RUN_SPEED = 5.6;
 const STROLL_SPEED = 1.45;
-const STRIDE_LENGTH = 0.27;
+const ERRAND_SPEED = 2.4;
+const ERRAND_SECONDS = 9;
+const WALK_STRIDE = 0.27;
+const RUN_STRIDE = 0.44;
+const JUMP_SPEED = 4.5;
+const GRAVITY = 11.5;
 const BENCH_REACH = 4.8;
+const CAFE_REACH = 4.4;
+const FOUNTAIN_REACH = 8.2;
 const ROUTE_GAP = 1;
 const ROUTE_AHEAD = 4;
 const FOUNTAIN_DETOUR = 6.8;
 const LAKE_MARGIN = 0.95;
+const PERSONAL_SPACE = 0.85;
 const DODGES = [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2];
+const STAND_REACHES = [1.5, 1.9, 2.3, -1.1, -1.5];
 
 const BLOCKS = [
   [CHERRY_TREES, 0.85],
@@ -41,6 +55,7 @@ const BLOCKS = [
   [BENCHES.map(({ at }) => at), 1.05],
   [[PLAZA.at], 4.6],
   [[GAZEBO], 3.4],
+  [[PICNIC], 1.9],
 ].flatMap(([points, radius]) =>
   (points as MapPoint[]).map((point) => ({
     ...toGround(point),
@@ -48,25 +63,92 @@ const BLOCKS = [
   })),
 );
 
-export type Bench = Ground & { turn: number };
+export type Seat = Ground & {
+  turn: number;
+  forward: number;
+  lift: number;
+};
 
-export const BENCH_SEATS: Bench[] = BENCHES.map((bench) => ({
-  ...toGround(bench.at),
-  turn: getBenchTurn(bench),
-}));
+const BENCH_SEATS: Seat[] = BENCHES.filter(({ isTaken }) => !isTaken).map(
+  (bench) => ({
+    ...toGround(bench.at),
+    turn: getBenchTurn(bench),
+    forward: 0.2,
+    lift: 0.34,
+  }),
+);
+
+const CAFE_SEATS: Seat[] = FREE_TABLES.map((index) => {
+  const table = toGround(TABLES[index]);
+  const angle = [0, 1, 2]
+    .map((seat) => index + (seat / 3) * Math.PI * 2)
+    .sort((a, b) => Math.sin(b) - Math.sin(a))[0];
+  return {
+    x: table.x + Math.sin(angle) * 0.95,
+    z: table.z + Math.cos(angle) * 0.95,
+    turn: angle + Math.PI,
+    forward: 0,
+    lift: 0.4,
+  };
+});
+
+const COUNTER: Ground = {
+  x: toGround(CAFE).x - 4.6,
+  z: toGround(CAFE).z - 0.9,
+};
 
 export type WalkInput = {
   x: number;
   z: number;
   isAuto: boolean;
+  isRunning: boolean;
 };
+
+function getDistance(a: Ground, b: Ground): number {
+  return Math.hypot(a.x - b.x, a.z - b.z);
+}
+
+function findNearest(from: Ground, seats: Seat[]): Seat {
+  return seats.reduce((best, seat) =>
+    getDistance(seat, from) < getDistance(best, from) ? seat : best,
+  );
+}
 
 export function isInCafe(x: number, z: number): boolean {
   const cafe = toGround(CAFE);
   return x > cafe.x - 4.2 && x < cafe.x + 3.7 && Math.abs(z - cafe.z) < 4.4;
 }
 
-function createRoute(): Ground[] {
+function isOnDock(x: number, z: number): boolean {
+  return (
+    Math.abs(x - DOCK.x) < DOCK.width / 2 - 0.35 &&
+    z > DOCK.from - 1 &&
+    z < DOCK.to - 0.45
+  );
+}
+
+function isOnBridge(x: number, z: number): boolean {
+  return (
+    Math.abs(x - BRIDGE.x) < BRIDGE.width / 2 - 0.5 &&
+    z > BRIDGE.from - 1.5 &&
+    z < BRIDGE.to + 1.5
+  );
+}
+
+function isInFlowerBed(x: number, z: number): boolean {
+  const plaza = toGround(PLAZA.at);
+  const radius = Math.hypot(x - plaza.x, z - plaza.z);
+  if (radius < PLAZA_BEDS.from - 0.5 || radius > PLAZA_BEDS.to + 0.5) {
+    return false;
+  }
+  const angle = Math.atan2(x - plaza.x, z - plaza.z) / (Math.PI * 2);
+  return PLAZA_BEDS.turns.some((turn) => {
+    const gap = Math.abs(((angle - turn + 1.5) % 1) - 0.5);
+    return gap * Math.PI * 2 < PLAZA_BEDS.spread / 2 + 0.04;
+  });
+}
+
+export function createRoute(): Ground[] {
   const plaza = toGround(PLAZA.at);
   return resample(smoothLoop(RING, 8), ROUTE_GAP)
     .map(({ x, z }) => {
@@ -79,8 +161,7 @@ function createRoute(): Ground[] {
     .reverse();
 }
 
-export function createWalker(probe: GroundProbe) {
-  const route = createRoute();
+export function createWalker(probe: GroundProbe, route: Ground[]) {
   const start = toGround([1040, 137]);
   const state = {
     x: start.x,
@@ -89,9 +170,14 @@ export function createWalker(probe: GroundProbe) {
     stride: 0,
     speed: 0,
     sitting: 0,
-    bench: null as Bench | null,
+    seat: null as Seat | null,
+    lift: 0.34,
+    rise: 0,
+    climb: 0,
+    isJumping: false,
   };
   let routeIndex = -1;
+  let errand: { seat: Seat; spot: Ground; left: number } | null = null;
 
   const isOpen = (x: number, z: number) => {
     if (
@@ -102,27 +188,15 @@ export function createWalker(probe: GroundProbe) {
     ) {
       return false;
     }
-    const isOnBridge =
-      Math.abs(x - BRIDGE.x) < BRIDGE.width / 2 - 0.5 &&
-      z > BRIDGE.from - 1.5 &&
-      z < BRIDGE.to + 1.5;
-    if (!isOnBridge && probe(x, z).lake < LAKE_MARGIN) {
+    if (
+      !isOnBridge(x, z) &&
+      !isOnDock(x, z) &&
+      probe(x, z).lake < LAKE_MARGIN
+    ) {
       return false;
     }
-    if (isInCafe(x, z)) {
+    if (isInCafe(x, z) || isInFlowerBed(x, z)) {
       return false;
-    }
-    const plaza = toGround(PLAZA.at);
-    const radius = Math.hypot(x - plaza.x, z - plaza.z);
-    if (radius > PLAZA_BEDS.from - 0.5 && radius < PLAZA_BEDS.to + 0.5) {
-      const angle = Math.atan2(x - plaza.x, z - plaza.z) / (Math.PI * 2);
-      const isInBed = PLAZA_BEDS.turns.some((turn) => {
-        const gap = Math.abs(((angle - turn + 1.5) % 1) - 0.5);
-        return gap * Math.PI * 2 < PLAZA_BEDS.spread / 2 + 0.04;
-      });
-      if (isInBed) {
-        return false;
-      }
     }
     return BLOCKS.every(
       (block) => Math.hypot(x - block.x, z - block.z) > block.radius,
@@ -131,20 +205,17 @@ export function createWalker(probe: GroundProbe) {
 
   const findRoute = () => {
     if (routeIndex < 0) {
-      routeIndex = route.reduce((best, point, index) => {
-        const distance = Math.hypot(point.x - state.x, point.z - state.z);
-        const bestPoint = route[best];
-        return distance <
-          Math.hypot(bestPoint.x - state.x, bestPoint.z - state.z)
-          ? index
-          : best;
-      }, 0);
+      routeIndex = route.reduce(
+        (best, point, index) =>
+          getDistance(point, state) < getDistance(route[best], state)
+            ? index
+            : best,
+        0,
+      );
     }
     for (let step = 0; step < 6; step += 1) {
       const next = route[(routeIndex + 1) % route.length];
-      const here = route[routeIndex];
-      const nextGap = Math.hypot(next.x - state.x, next.z - state.z);
-      if (nextGap > Math.hypot(here.x - state.x, here.z - state.z)) {
+      if (getDistance(next, state) > getDistance(route[routeIndex], state)) {
         break;
       }
       routeIndex = (routeIndex + 1) % route.length;
@@ -152,26 +223,31 @@ export function createWalker(probe: GroundProbe) {
     return route[(routeIndex + ROUTE_AHEAD) % route.length];
   };
 
-  const getHeading = ({ x, z, isAuto }: WalkInput) => {
+  const headTo = (target: Ground, speed: number) => ({
+    angle: Math.atan2(target.x - state.x, target.z - state.z),
+    speed,
+  });
+
+  const getHeading = ({ x, z, isAuto, isRunning }: WalkInput) => {
     const amount = Math.min(Math.hypot(x, z), 1);
     if (amount > 0.12) {
       routeIndex = -1;
-      return { angle: Math.atan2(x, z), speed: amount * WALK_SPEED };
-    }
-    if (isAuto) {
-      const target = findRoute();
+      errand = null;
       return {
-        angle: Math.atan2(target.x - state.x, target.z - state.z),
-        speed: STROLL_SPEED,
+        angle: Math.atan2(x, z),
+        speed: isRunning ? RUN_SPEED : amount * WALK_SPEED,
       };
     }
-    return null;
+    if (errand) {
+      return headTo(errand.spot, ERRAND_SPEED);
+    }
+    return isAuto ? headTo(findRoute(), STROLL_SPEED) : null;
   };
 
   const walk = (input: WalkInput, delta: number) => {
     const heading = getHeading(input);
     const goal = heading ? heading.speed : 0;
-    state.speed = mix(state.speed, goal, 1 - Math.exp(-delta * 6));
+    state.speed = mix(state.speed, goal, 1 - Math.exp(-delta * 5));
     if (!heading) {
       return;
     }
@@ -194,62 +270,152 @@ export function createWalker(probe: GroundProbe) {
     }
     const angle = heading.angle + dodge;
     const pace = step * Math.max(Math.cos(dodge), 0.45);
+    const stride = mix(
+      WALK_STRIDE,
+      RUN_STRIDE,
+      Math.min(Math.max(state.speed - WALK_SPEED, 0) / 2, 1),
+    );
     state.x += Math.sin(angle) * pace;
     state.z += Math.cos(angle) * pace;
-    state.stride += pace / STRIDE_LENGTH;
+    state.stride += pace / stride;
     state.turn = mixAngle(state.turn, angle, 1 - Math.exp(-delta * 8));
+  };
+
+  const jump = (delta: number) => {
+    if (state.isJumping && state.rise === 0) {
+      state.climb = JUMP_SPEED;
+    }
+    if (state.rise === 0 && state.climb === 0) {
+      return;
+    }
+    state.climb -= GRAVITY * delta;
+    state.rise = Math.max(state.rise + state.climb * delta, 0);
+    if (state.rise === 0) {
+      state.climb = 0;
+    }
+  };
+
+  const sit = (seat: Seat) => {
+    state.seat = seat;
+    state.lift = seat.lift;
+    routeIndex = -1;
+    errand = null;
+  };
+
+  const runErrand = (delta: number) => {
+    if (!errand) {
+      return;
+    }
+    errand.left -= delta;
+    if (getDistance(errand.spot, state) < 0.5 || errand.left <= 0) {
+      sit(errand.seat);
+    }
   };
 
   return {
     state,
     isOpen,
-    route,
-    getNearBench(): Bench | null {
-      const near = BENCH_SEATS.map((bench) => ({
-        bench,
-        distance: Math.hypot(bench.x - state.x, bench.z - state.z),
-      })).sort((a, b) => a.distance - b.distance)[0];
-      return near.distance < BENCH_REACH ? near.bench : null;
+    sit,
+    getNearBench(): Seat | null {
+      const bench = findNearest(state, BENCH_SEATS);
+      return getDistance(bench, state) < BENCH_REACH ? bench : null;
     },
-    sit(bench: Bench) {
-      state.bench = bench;
-      routeIndex = -1;
+    isNearFountain(): boolean {
+      return getDistance(toGround(PLAZA.at), state) < FOUNTAIN_REACH;
+    },
+    isNearCafe(): boolean {
+      return (
+        getDistance(COUNTER, state) < CAFE_REACH ||
+        getDistance(findNearest(state, CAFE_SEATS), state) < CAFE_REACH
+      );
+    },
+    goToCafe() {
+      const seat = findNearest(state, CAFE_SEATS);
+      errand = {
+        seat,
+        spot: {
+          x: seat.x - Math.sin(seat.turn) * 1.15,
+          z: seat.z - Math.cos(seat.turn) * 1.15,
+        },
+        left: ERRAND_SECONDS,
+      };
+    },
+    hasErrand(): boolean {
+      return errand !== null;
     },
     stand() {
-      const { bench } = state;
-      if (!bench) {
+      const { seat } = state;
+      errand = null;
+      if (!seat) {
         return;
       }
-      state.bench = null;
-      const front = [1.5, 1.9, 2.3].find((reach) =>
-        isOpen(
-          bench.x + Math.sin(bench.turn) * reach,
-          bench.z + Math.cos(bench.turn) * reach,
-        ),
-      );
-      state.x = bench.x + Math.sin(bench.turn) * (front ?? 1.5);
-      state.z = bench.z + Math.cos(bench.turn) * (front ?? 1.5);
+      state.seat = null;
+      const reach =
+        STAND_REACHES.find((distance) =>
+          isOpen(
+            seat.x + Math.sin(seat.turn) * distance,
+            seat.z + Math.cos(seat.turn) * distance,
+          ),
+        ) ?? STAND_REACHES[0];
+      state.x = seat.x + Math.sin(seat.turn) * reach;
+      state.z = seat.z + Math.cos(seat.turn) * reach;
+    },
+    place({ x, z }: Ground, turn: number) {
+      state.x = x;
+      state.z = z;
+      state.turn = turn;
+      state.speed = 0;
+    },
+    makeRoom(others: Ground[]) {
+      others.forEach((other) => {
+        const gap = getDistance(other, state);
+        if (gap >= PERSONAL_SPACE || gap < 0.01) {
+          return;
+        }
+        const x = other.x + ((state.x - other.x) / gap) * PERSONAL_SPACE;
+        const z = other.z + ((state.z - other.z) / gap) * PERSONAL_SPACE;
+        if (isOpen(x, z)) {
+          state.x = x;
+          state.z = z;
+        }
+      });
     },
     update(input: WalkInput, delta: number) {
-      const { bench } = state;
+      const { seat } = state;
       const ease = 1 - Math.exp(-delta * 5);
-      state.sitting = mix(state.sitting, bench ? 1 : 0, ease);
-      if (bench) {
+      state.sitting = mix(state.sitting, seat ? 1 : 0, ease);
+      if (seat) {
+        const { turn, forward } = seat;
         state.speed = mix(state.speed, 0, ease);
-        state.x = mix(state.x, bench.x + Math.sin(bench.turn) * 0.2, ease);
-        state.z = mix(state.z, bench.z + Math.cos(bench.turn) * 0.2, ease);
-        state.turn = mixAngle(state.turn, bench.turn, ease);
+        state.rise = mix(state.rise, 0, ease);
+        state.climb = 0;
+        state.x = mix(state.x, seat.x + Math.sin(turn) * forward, ease);
+        state.z = mix(state.z, seat.z + Math.cos(turn) * forward, ease);
+        state.turn = mixAngle(state.turn, turn, ease);
         return;
       }
       walk(input, delta);
+      jump(delta);
+      runErrand(delta);
     },
     getHeight(): number {
-      return Math.abs(state.x - BRIDGE.x) < BRIDGE.width / 2
-        ? getBridgeHeight(state.z)
-        : 0;
+      const { x, z } = state;
+      if (Math.abs(x - BRIDGE.x) < BRIDGE.width / 2) {
+        return getBridgeHeight(z);
+      }
+      const isDock =
+        Math.abs(x - DOCK.x) < DOCK.width / 2 && z > DOCK.from && z < DOCK.to;
+      return isDock ? DOCK.height : 0;
     },
     getPace(): number {
-      return clamp(state.speed / 2, 0, 1);
+      const walking = Math.min(state.speed / 2, 1);
+      return walking + Math.max(state.speed - WALK_SPEED, 0) * 0.12;
+    },
+    getRush(): number {
+      return Math.min(
+        Math.max(state.speed - WALK_SPEED, 0) / (RUN_SPEED - WALK_SPEED),
+        1,
+      );
     },
   };
 }
