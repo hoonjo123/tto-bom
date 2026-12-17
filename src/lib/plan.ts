@@ -8,7 +8,7 @@ import {
 } from "./progress";
 import type { Word } from "./words";
 
-export type PlanDays = 15 | 30 | 45;
+export type PlanDays = 15 | 30 | 45 | 60 | 90;
 
 export type StudyMode = "plan" | "free";
 
@@ -26,6 +26,8 @@ export const PLAN_OPTIONS: { days: PlanDays; name: string }[] = [
   { days: 15, name: "빠른 걸음" },
   { days: 30, name: "보통 걸음" },
   { days: 45, name: "느긋한 걸음" },
+  { days: 60, name: "가벼운 걸음" },
+  { days: 90, name: "꾸준한 걸음" },
 ];
 
 export const DEFAULT_PLAN_DAYS: PlanDays = 30;

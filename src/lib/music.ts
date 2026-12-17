@@ -1,12 +1,12 @@
 import { getAudioContext, openAudioContext } from "./audioContext";
 import { createSwitch } from "./switch";
 
-const BATTLE_MUSIC_URL = "/sounds/battle.mp3";
+const BATTLE_MUSIC_URL = "/sounds/battle-calm.mp3";
 const VICTORY_SOUND_URL = "/sounds/victory.mp3";
 const LOOP_START = 0.15;
-const LOOP_SECONDS = (16 * 4 * 60) / 154;
-const VOLUME = 0.3;
-const DUCKED_VOLUME = 0.07;
+const LOOP_SECONDS = (16 * 4 * 60) / 96;
+const VOLUME = 0.2;
+const DUCKED_VOLUME = 0.05;
 const VICTORY_VOLUME = 0.5;
 const FADE_SECONDS = 0.25;
 
