@@ -10,7 +10,7 @@ import {
   pickMonster,
   type MonsterKind,
 } from "@/lib/monster";
-import { startBattleMusic } from "@/lib/music";
+import { startMusic } from "@/lib/music";
 import { buildReview } from "@/lib/quiz";
 import { canSpeak } from "@/lib/speak";
 import type { Word } from "@/lib/words";
@@ -36,7 +36,7 @@ function BattleRound({
 }: RoundProps) {
   const session = useSession(() => buildReview(words, canSpeak()));
 
-  useEffect(() => startBattleMusic(), []);
+  useEffect(() => startMusic("battle"), []);
 
   return (
     <Session

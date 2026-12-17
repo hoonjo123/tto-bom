@@ -6,6 +6,7 @@ export const TABS = [
   { href: "/", label: "학습", icon: "trail" },
   { href: "/words", label: "단어장", icon: "book" },
   { href: "/notes", label: "오답노트", icon: "note" },
+  { href: "/park", label: "산책", icon: "blossom" },
   { href: "/my", label: "마이", icon: "person" },
 ] as const;
 
