@@ -1,0 +1,28 @@
+.count {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 46px;
+  padding: 0 16px 0 12px;
+  border-radius: 23px;
+  background: var(--surface);
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.number {
+  animation: pop 480ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .number {
+    animation: none;
+  }
+}

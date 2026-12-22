@@ -1,0 +1,73 @@
+.board {
+  min-width: 0;
+  margin: 18px 0 12px;
+  border: none;
+}
+
+.answer,
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.answer {
+  align-items: center;
+  min-height: 68px;
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--outline);
+}
+
+.answer.correct {
+  background: var(--correct);
+  box-shadow: 0 0 0 4px var(--correct-ring);
+}
+
+.answer.wrong {
+  background: var(--wrong);
+  box-shadow: 0 0 0 2px var(--wrong-deep);
+}
+
+.letter {
+  min-height: 48px;
+  padding: 0 1px;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.tiles {
+  gap: 13px 10px;
+  margin-top: 22px;
+}
+
+.tile {
+  min-width: 52px;
+  min-height: 54px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow:
+    0 5px 0 var(--shade),
+    0 0 0 2px var(--track);
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.tile:active:not(:disabled) {
+  box-shadow:
+    0 1px 0 var(--shade),
+    0 0 0 2px var(--track);
+  transform: translateY(4px);
+}
+
+.tile:disabled {
+  opacity: 0.3;
+  cursor: default;
+}

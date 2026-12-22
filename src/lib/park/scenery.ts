@@ -792,6 +792,7 @@ export type PropName =
   | "ball"
   | "balloon"
   | "coin"
+  | "carrot"
   | "americano"
   | "latte"
   | "strawberry";
@@ -848,6 +849,33 @@ export function createProps(): Record<PropName, MeshData> {
       mesh.at([0, -0.016, 0], () => mesh.cylinder(0.1, 0.1, 0.032, 18));
       mesh.disc(0.1, -0.016, 18);
       mesh.paint("#e9ae2e", 0.5).disc(0.06, 0.018, 18);
+    }),
+    carrot: createProp((mesh) => {
+      mesh.paint("#f5893f", 0.15).tube(
+        [
+          [0, -0.3, 0],
+          [0, -0.22, 0],
+          [0, -0.05, 0],
+          [0, 0.12, 0],
+          [0, 0.19, 0],
+          [0, 0.21, 0],
+        ],
+        [0.008, 0.045, 0.092, 0.122, 0.1, 0.02],
+        14,
+      );
+      [0, 2.1, 4.2].forEach((angle) => {
+        const x = Math.sin(angle);
+        const z = Math.cos(angle);
+        mesh.paint("#58b368", 0.1).tube(
+          [
+            [0, 0.19, 0],
+            [x * 0.05, 0.31, z * 0.05],
+            [x * 0.13, 0.42, z * 0.13],
+          ],
+          [0.024, 0.038, 0.01],
+          6,
+        );
+      });
     }),
     americano: cup(DRINK_COLORS.americano),
     latte: cup(DRINK_COLORS.latte),

@@ -8,6 +8,7 @@ import type {
 import styles from "./ParkActions.module.css";
 
 const SPOT_LABELS: Record<ParkSpot, string> = {
+  talk: "말 걸기",
   boat: "오리배 타기",
   balloon: "기구 타기",
   fountain: "소원 빌기",

@@ -294,6 +294,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
   let mirror: Target | null = null;
   let shadowView = identity();
   let shadowKey = "";
+  let screenView = identity();
 
   const draw = ({ array, count }: Drawable) => {
     gl.bindVertexArray(array);
@@ -532,12 +533,25 @@ export async function createRenderer(gl: Gl, assetPath: string) {
 
   return {
     probe,
+    locate([x, y, z]: Vec3): { x: number; y: number; isAhead: boolean } {
+      const m = screenView;
+      const across = m[0] * x + m[4] * y + m[8] * z + m[12];
+      const up = m[1] * x + m[5] * y + m[9] * z + m[13];
+      const depth = m[3] * x + m[7] * y + m[11] * z + m[15];
+      const size = Math.max(Math.abs(depth), 0.01);
+      return {
+        x: 0.5 + across / size / 2,
+        y: 0.5 - up / size / 2,
+        isAhead: depth > 0.2,
+      };
+    },
     render(scene: Scene) {
       const width = gl.drawingBufferWidth;
       const height = gl.drawingBufferHeight;
       const aspect = width / height;
       const fov = (aspect < 0.8 ? 1.12 : 0.92) + scene.rush * 0.13;
       const camera = createCamera(scene.eye, scene.target, fov, aspect);
+      screenView = camera.view;
 
       gl.enable(gl.DEPTH_TEST);
       renderShadow(scene);

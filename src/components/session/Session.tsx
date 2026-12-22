@@ -8,12 +8,14 @@ import { Dialog } from "@/components/ui/Dialog";
 import { Icon } from "@/components/ui/Icon";
 import { useStudyStore } from "@/components/study/StudyProvider";
 import type { MonsterKind } from "@/lib/monster";
+import { isGraded } from "@/lib/quiz";
 import { stopSpeaking } from "@/lib/speak";
 import type { Word } from "@/lib/words";
 import { ChoiceQuestion } from "./ChoiceQuestion";
 import { IntroCard } from "./IntroCard";
 import { Lookback } from "./Lookback";
 import { MatchQuestion } from "./MatchQuestion";
+import { SpellQuestion } from "./SpellQuestion";
 import type { useSession } from "./useSession";
 import styles from "./Session.module.css";
 
@@ -59,10 +61,18 @@ export function Session({
     }
   };
 
-  const handleChoice = (isCorrect: boolean) => {
+  const battleStatus = battle && {
+    monster: battle.monster,
+    monsterHp: totalCount - solvedCount,
+    monsterMaxHp: totalCount,
+    tomiHp,
+    tomiMaxHp: battle.tomiMaxHp,
+  };
+
+  const handleAnswer = (isCorrect: boolean) => {
     if (isCorrect) {
       solve();
-    } else if (battle && tomiHp <= 1 && current.kind === "choice") {
+    } else if (battle && tomiHp <= 1 && isGraded(current)) {
       battle.onDefeat(current.word);
     } else {
       fail();
@@ -136,19 +146,21 @@ export function Session({
           <ChoiceQuestion
             key={current.key}
             question={current}
-            battle={
-              battle && {
-                monster: battle.monster,
-                monsterHp: totalCount - solvedCount,
-                monsterMaxHp: totalCount,
-                tomiHp,
-                tomiMaxHp: battle.tomiMaxHp,
-              }
-            }
+            battle={battleStatus}
             streak={session.streak}
             onWrong={() => setNote(current.word.id, true)}
-            onNext={handleChoice}
+            onNext={handleAnswer}
             onStopListening={stopListening}
+          />
+        )}
+        {current.kind === "spell" && (
+          <SpellQuestion
+            key={current.key}
+            question={current}
+            battle={battleStatus}
+            streak={session.streak}
+            onWrong={() => setNote(current.word.id, true)}
+            onNext={handleAnswer}
           />
         )}
       </div>

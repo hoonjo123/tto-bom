@@ -36,13 +36,20 @@
   height: 100%;
 }
 
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
 .top {
   position: absolute;
   top: calc(14px + env(safe-area-inset-top));
   right: 14px;
   left: 14px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   pointer-events: none;
 }

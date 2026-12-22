@@ -6,16 +6,24 @@ import {
   placeRope,
 } from "./balloon";
 import { createBoat, MOORING } from "./boat";
+import { createCallers, type Talker } from "./callers";
 import { createCameraman, type Shot } from "./camera";
 import { getCup, getSipPose, getSteam, type Drink } from "./coffee";
 import { placeBirds, placeCars, placeWheel } from "./city";
-import { createFamily, getSeat, type FamilyScene, type Sprite } from "./family";
+import {
+  createFamily,
+  createHearts,
+  getSeat,
+  type FamilyScene,
+  type Sprite,
+} from "./family";
 import {
   getBoatHeight,
   getResidentBoats,
   placeBoat,
   placeDucks,
 } from "./floaters";
+import { createGift } from "./gift";
 import { DOCK, PLAZA, toGround } from "./layout";
 import { clamp, mix, translation, type Vec3 } from "./math";
 import {
@@ -36,6 +44,8 @@ const CHECK_FRAMES = 45;
 const TIME_BLEND_SECONDS = 1.8;
 const RUN_DELAY = 0.8;
 const PLAYER_BOAT = 2;
+const TALK_ANGLE = 1.05;
+const TALK_DROP = 1.7;
 
 export type ParkMode =
   | "walking"
@@ -43,24 +53,43 @@ export type ParkMode =
   | "coffee"
   | "boating"
   | "wishing"
+  | "talking"
   | "ballooning";
 
-export type ParkSpot = "boat" | "balloon" | "fountain" | "cafe" | "bench";
+export type ParkSpot =
+  | "talk"
+  | "boat"
+  | "balloon"
+  | "fountain"
+  | "cafe"
+  | "bench";
 
 export type ParkStatus = {
   mode: ParkMode;
   near: ParkSpot | null;
+  talker: Talker | null;
   isAuto: boolean;
   isRunning: boolean;
   isReturning: boolean;
   height: number;
 };
 
-export type ParkSound = "jump" | "coin" | "splash" | "cup" | "lift";
+export type ParkSound = "jump" | "coin" | "splash" | "cup" | "lift" | "carrot";
+
+export type CallerMark = {
+  id: number;
+  x: number;
+  y: number;
+  isAhead: boolean;
+  distance: number;
+};
+
+type MarkListener = (marks: CallerMark[]) => void;
 
 const START_STATUS: ParkStatus = {
   mode: "walking",
   near: null,
+  talker: null,
   isAuto: false,
   isRunning: false,
   isReturning: false,
@@ -96,10 +125,13 @@ export async function createPark(
   const boat = createBoat(renderer.probe);
   const balloon = createBalloonRide();
   const wish = createWish();
+  const callers = createCallers();
+  const gift = createGift();
   const getFamily = createFamily(route);
   const camera = createCameraman(walker.state, isInCafe);
 
   const stick = { x: 0, y: 0, push: 0 };
+  const talk = { id: 0, turn: 0, wasAuto: false, isAnswered: false };
   const coffee = { drink: "latte" as Drink, seconds: 0 };
   const status: ParkStatus = { ...START_STATUS };
   const paint = { from: PALETTES.day, to: PALETTES.day, t: 1 };
@@ -110,6 +142,7 @@ export async function createPark(
     getResidentBoats(0),
     getBalloonBase(0, 0),
   );
+  let onMarks: MarkListener | null = null;
   let time = 0;
   let liftedAt = -9;
   let previous = 0;
@@ -167,6 +200,9 @@ export async function createPark(
   const findSpot = (): ParkSpot | null => {
     if (status.mode !== "walking" || walker.hasErrand()) {
       return null;
+    }
+    if (callers.getNear(family.residents, walker.state) !== null) {
+      return "talk";
     }
     if (boat.isNear(walker.state)) {
       return "boat";
@@ -291,6 +327,14 @@ export async function createPark(
           patience: 5,
           wide: 1.8,
         };
+      case "talking":
+        return {
+          turn: talk.turn,
+          distance: 6,
+          pitch: 0.36,
+          haste: 2.2,
+          patience: 10,
+        };
       case "wishing":
         return {
           turn: state.turn + 0.26,
@@ -312,7 +356,7 @@ export async function createPark(
     if (status.mode === "boating" || status.mode === "ballooning") {
       return;
     }
-    const isStill = status.mode === "wishing";
+    const isStill = status.mode === "wishing" || status.mode === "talking";
     const wasGrounded = walker.state.rise === 0;
     const hadErrand = walker.hasErrand();
     const direction = getDirection();
@@ -338,6 +382,19 @@ export async function createPark(
           })),
       );
     }
+  };
+
+  const getFocus = (): Vec3 => {
+    const { state } = walker;
+    if (status.mode === "talking") {
+      const [x, , z] = family.residents[talk.id].motion.position;
+      return [
+        mix(state.x, x, 0.5),
+        walker.getHeight() - TALK_DROP,
+        mix(state.z, z, 0.5),
+      ];
+    }
+    return [state.x, walker.getHeight() + state.rise * 0.35, state.z];
   };
 
   const step = (delta: number) => {
@@ -385,6 +442,10 @@ export async function createPark(
       changeStatus({ mode: "walking" });
     }
 
+    if (gift.update(delta) === "caught") {
+      onSound("carrot");
+    }
+
     changeStatus({ near: findSpot() });
     const [deckX, deckY, deckZ] = getDeckSpot(getBase(), balloon.state);
     family = getFamily(
@@ -398,12 +459,15 @@ export async function createPark(
       getBase(),
     );
     const { state } = walker;
+    if (status.mode === "walking") {
+      callers.update(family.residents, state, delta);
+    }
     camera.update(
       isBallooning
         ? [deckX, deckY, deckZ]
         : isBoating
           ? [boat.state.x, 0.3, boat.state.z]
-          : [state.x, walker.getHeight() + state.rise * 0.35, state.z],
+          : getFocus(),
       getShot(),
       delta,
     );
@@ -427,12 +491,14 @@ export async function createPark(
     const air = clamp(state.rise * 2.2, 0, 1);
     const pose: Partial<RabbitMotion> = wish.isActive()
       ? wish.getPose()
-      : status.mode === "coffee"
-        ? getSipPose(coffee.seconds)
-        : {
-            left: { up: air * 0.6, front: boarding * 0.5 },
-            right: { up: air * 0.6, front: boarding * 0.5 },
-          };
+      : gift.isActive()
+        ? gift.getPose()
+        : status.mode === "coffee"
+          ? getSipPose(coffee.seconds)
+          : {
+              left: { up: air * 0.6, front: boarding * 0.5 },
+              right: { up: air * 0.6, front: boarding * 0.5 },
+            };
     return {
       time,
       position: getHero(),
@@ -451,11 +517,31 @@ export async function createPark(
     };
   };
 
+  const getThanks = (): Sprite[] => {
+    if (!gift.isActive()) {
+      return [];
+    }
+    const [x, y, z] = gift.getGiver();
+    return createHearts([{ at: { x, z }, height: y + 0.7 }], time);
+  };
+
+  const getMarks = (): CallerMark[] =>
+    status.mode === "walking"
+      ? callers
+          .getCallers(family.residents, walker.state)
+          .map(({ id, position, distance }) => ({
+            id,
+            distance,
+            ...renderer.locate(position),
+          }))
+      : [];
+
   const getScene = (): Scene => {
     const motion = getHeroMotion();
     const residentBoats = getResidentBoats(time);
     const boats = [...residentBoats, boat.getPose()];
     const coin = wish.getCoin();
+    const carrot = gift.getCarrot();
     const { seat } = walker.state;
     const cup =
       status.mode === "coffee" && seat ? getCup(seat, coffee.seconds) : null;
@@ -512,6 +598,7 @@ export async function createPark(
         { name: "ball", model: translation(...family.ball) },
         { name: "balloon", model: translation(...family.balloon) },
         ...(coin ? [{ name: "coin" as const, model: coin }] : []),
+        ...(carrot ? [{ name: "carrot" as const, model: carrot }] : []),
         ...(cup ? [{ name: coffee.drink, model: cup }] : []),
       ],
       sprites: {
@@ -520,7 +607,7 @@ export async function createPark(
           .map(({ motion: { position, scale = 1 } }) =>
             getShadow(position, scale),
           ),
-        hearts: family.hearts,
+        hearts: [...family.hearts, ...getThanks()],
         bubbles: [...family.bubbles, ...wish.getSplash()],
         steam: cup ? getSteam(cup, coffee.seconds) : [],
         sparkles: wish.getSparkles(),
@@ -528,7 +615,10 @@ export async function createPark(
     };
   };
 
-  const draw = () => renderer.render(getScene());
+  const draw = () => {
+    renderer.render(getScene());
+    onMarks?.(getMarks());
+  };
 
   const tick = (now: number) => {
     request = requestAnimationFrame(tick);
@@ -614,6 +704,58 @@ export async function createPark(
       walker.goToCafe();
       camera.settle();
       changeStatus({ isAuto: false });
+    },
+    setWordCount: callers.setWordCount,
+    watchMarks(listener: MarkListener) {
+      onMarks = listener;
+      return () => {
+        onMarks = null;
+      };
+    },
+    startTalk() {
+      const { state } = walker;
+      const id = callers.getNear(family.residents, state);
+      if (id === null) {
+        return;
+      }
+      const { look, motion } = family.residents[id];
+      const turn = Math.atan2(
+        motion.position[0] - state.x,
+        motion.position[2] - state.z,
+      );
+      const side = Math.sin(camera.view.yaw - turn) < 0 ? -1 : 1;
+      Object.assign(talk, {
+        id,
+        turn: turn + side * TALK_ANGLE,
+        wasAuto: status.isAuto,
+        isAnswered: false,
+      });
+      walker.place(state, turn);
+      camera.settle();
+      changeStatus({
+        mode: "talking",
+        talker: look as Talker,
+        isAuto: false,
+      });
+    },
+    answerTalk(isCorrect: boolean) {
+      const { state } = walker;
+      talk.isAnswered = true;
+      if (isCorrect) {
+        gift.start(family.residents[talk.id].motion.position, [
+          state.x,
+          walker.getHeight(),
+          state.z,
+        ]);
+      }
+    },
+    endTalk() {
+      if (talk.isAnswered) {
+        callers.finish(talk.id);
+      }
+      gift.stop();
+      camera.settle();
+      changeStatus({ mode: "walking", talker: null, isAuto: talk.wasAuto });
     },
     makeWish() {
       const center = toGround(PLAZA.at);

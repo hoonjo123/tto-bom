@@ -5,6 +5,7 @@ import { Rabbit } from "@/components/mascot/Rabbit";
 import { useIsDark } from "@/components/theme/useIsDark";
 import button from "@/components/ui/button.module.css";
 import {
+  playCarrotSound,
   playCoinSound,
   playCupSound,
   playJumpSound,
@@ -21,23 +22,28 @@ import type {
 } from "@/lib/park/createPark";
 import type { Zoom } from "@/lib/park/camera";
 import type { TimeOfDay } from "@/lib/park/palettes";
+import { CallerMarks } from "./CallerMarks";
+import { CarrotCount } from "./CarrotCount";
 import { DrinkPanel } from "./DrinkPanel";
 import { MusicMenu } from "./MusicMenu";
 import { ParkActions } from "./ParkActions";
 import { ParkControls } from "./ParkControls";
 import { ParkHint } from "./ParkHint";
+import { TalkPanel } from "./TalkPanel";
 import { TimeSetting } from "./TimeSetting";
+import { useParkTalk } from "./useParkTalk";
 import { WishPanel } from "./WishPanel";
 import { ZoomSetting } from "./ZoomSetting";
 import styles from "./ParkScreen.module.css";
 
 const ZOOMS: Zoom[] = ["near", "middle", "far"];
 
-type Panel = "music" | "wish" | "drink";
+type Panel = "music" | "wish" | "drink" | "talk";
 
 const START_STATUS: ParkStatus = {
   mode: "walking",
   near: null,
+  talker: null,
   isAuto: false,
   isRunning: false,
   isReturning: false,
@@ -50,6 +56,7 @@ const SOUNDS: Record<ParkSound, () => void> = {
   splash: playSplashSound,
   cup: playCupSound,
   lift: playLiftSound,
+  carrot: playCarrotSound,
 };
 
 export function ParkScreen() {
@@ -62,6 +69,7 @@ export function ParkScreen() {
   const [panel, setPanel] = useState<Panel | null>(null);
   const [wish, setWish] = useState("");
   const [zoom, setZoom] = useState<Zoom>("middle");
+  const talk = useParkTalk();
   const isDark = useIsDark();
   const time = chosenTime ?? (isDark ? "night" : "day");
 
@@ -120,6 +128,22 @@ export function ParkScreen() {
     park?.setZoom(zoom);
   }, [park, zoom]);
 
+  useEffect(() => {
+    park?.setWordCount(talk.wordCount);
+  }, [park, talk.wordCount]);
+
+  const closePanel = () => {
+    if (panel === "talk") {
+      park?.endTalk();
+    }
+    setPanel(null);
+  };
+
+  const answerTalk = (isCorrect: boolean) => {
+    talk.answer(isCorrect);
+    park?.answerTalk(isCorrect);
+  };
+
   const stepZoom = (step: number) => {
     setZoom((current) => ZOOMS[ZOOMS.indexOf(current) + step] ?? current);
   };
@@ -131,7 +155,11 @@ export function ParkScreen() {
   };
 
   const visit = (spot: ParkSpot) => {
-    if (spot === "boat") {
+    if (spot === "talk") {
+      talk.ask();
+      park?.startTalk();
+      setPanel("talk");
+    } else if (spot === "boat") {
       park?.boardBoat();
     } else if (spot === "balloon") {
       park?.boardBalloon();
@@ -160,13 +188,14 @@ export function ParkScreen() {
       <div ref={viewRef} className={styles.view} data-ready={park !== null} />
       {park && (
         <>
+          {!panel && <CallerMarks park={park} />}
           <ParkControls
             park={park}
             isRunning={status.isRunning}
             isPaused={panel !== null}
             onZoom={stepZoom}
           />
-          {panel !== "wish" && panel !== "drink" && (
+          {(panel === null || panel === "music") && (
             <>
               <ParkActions park={park} status={status} onVisit={visit} />
               <ZoomSetting zoom={zoom} onChange={setZoom} />
@@ -185,18 +214,30 @@ export function ParkScreen() {
             <button
               className={styles.backdrop}
               aria-label="닫기"
-              onClick={() => setPanel(null)}
+              onClick={closePanel}
             />
           )}
           <div className={styles.top}>
             <TimeSetting time={time} onChange={setChosenTime} />
-            <MusicMenu
-              isOpen={panel === "music"}
-              onToggle={() => setPanel(panel === "music" ? null : "music")}
-            />
+            <div className={styles.side}>
+              <MusicMenu
+                isOpen={panel === "music"}
+                onToggle={() => setPanel(panel === "music" ? null : "music")}
+              />
+              {panel !== "music" && <CarrotCount count={talk.carrotCount} />}
+            </div>
           </div>
           {panel === "wish" && <WishPanel onWish={makeWish} />}
           {panel === "drink" && <DrinkPanel onOrder={orderCoffee} />}
+          {panel === "talk" && talk.question && status.talker && (
+            <TalkPanel
+              talker={status.talker}
+              question={talk.question}
+              today={talk.todayCount}
+              onAnswer={answerTalk}
+              onClose={closePanel}
+            />
+          )}
           <ParkHint />
         </>
       )}

@@ -110,6 +110,18 @@ export function playCoinSound() {
   );
 }
 
+export function playCarrotSound() {
+  playNotes(
+    [1174.66, 1567.98, 2349.32].map((frequency, index) => ({
+      frequency,
+      at: index * 0.07,
+      seconds: 0.45,
+      volume: 0.08,
+    })),
+    BELL_PARTIALS,
+  );
+}
+
 export function playSplashSound() {
   playNotes(
     [

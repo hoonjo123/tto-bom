@@ -27,6 +27,7 @@ export type Resident = {
   look: LookName;
   motion: RabbitMotion;
   isWalking: boolean;
+  canTalk: boolean;
 };
 
 export type Sprite = [number, number, number, number];
@@ -84,6 +85,7 @@ function createSeated(
   return {
     look,
     isWalking: false,
+    canTalk: true,
     motion: {
       time: moment.time + at.x,
       position: [at.x, 0, at.z],
@@ -133,6 +135,7 @@ function createRunner(
   return {
     look,
     isWalking: true,
+    canTalk: false,
     motion: {
       time: moment.time,
       position: [at.x, 0, at.z],
@@ -429,6 +432,7 @@ function createStroll(
     return {
       look,
       isWalking: true,
+      canTalk: false,
       motion: {
         time: moment.time + index,
         position: [spot.x, 0, spot.z],
@@ -462,7 +466,7 @@ function createPassengers(
       left: { front: 0.35 + wave(moment.time, 2) * 0.2 },
     });
     resident.motion.position = [at.x, position[1] + (1 - scale) * 0.35, at.z];
-    return resident;
+    return { ...resident, canTalk: false };
   });
 }
 
@@ -501,13 +505,12 @@ function createBalloonGuests(base: Vec3, moment: Moment): Resident[] {
       left: { up: scale < 1 ? wave(moment.time, 2.1, angle) * 0.7 : 0.1 },
       headTurn: Math.sin(moment.time * 0.4 + angle) * 0.4,
     });
-    resident.isWalking = false;
     resident.motion.position = [x, y, z];
-    return resident;
+    return { ...resident, isWalking: false, canTalk: false };
   });
 }
 
-function createHearts(
+export function createHearts(
   spots: { at: Ground; height: number }[],
   time: number,
 ): Sprite[] {
