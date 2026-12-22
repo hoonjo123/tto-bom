@@ -18,6 +18,7 @@ import {
   type TrailNode,
 } from "@/lib/trail";
 import { consumeWalk } from "@/lib/walk";
+import { StartCard } from "./StartCard";
 import { TrailMap } from "./TrailMap";
 import { isInRange, useVisibleRange } from "./useVisibleRange";
 import styles from "./Trail.module.css";
@@ -30,7 +31,7 @@ type Props = {
   canStudyMore: boolean;
 };
 
-const MASCOT_WIDTH = 112;
+const MASCOT_SIZE = 156;
 const WALK_STEPS = 16;
 const WALK_MS = 1500;
 const HOP_HEIGHT = 6;
@@ -88,7 +89,7 @@ function Stop({
 }: NodeProps<StopNode> & { hasMascot: boolean }) {
   const { practice } = node;
   const icon =
-    node.type === "review" ? <Icon name="review" size={28} /> : node.order;
+    node.type === "review" ? <Icon name="review" size={20} /> : node.order;
 
   return (
     <div className={styles.place} style={{ left: point.x, top: point.y }}>
@@ -98,7 +99,7 @@ function Stop({
           onClick={() => onPractice(practice)}
           aria-label={`${node.label} 다시 하기`}
         >
-          <Icon name="check" size={32} />
+          <Icon name="check" size={22} />
         </button>
       ) : node.state === "open" && node.href ? (
         <Link
@@ -176,10 +177,10 @@ export function Trail({
       consumeWalk() &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      mascot.animate(
-        getWalkSteps({ x: previousX, y: previousY }, { x, y }),
-        { duration: WALK_MS, easing: "ease-in-out" },
-      );
+      mascot.animate(getWalkSteps({ x: previousX, y: previousY }, { x, y }), {
+        duration: WALK_MS,
+        easing: "ease-in-out",
+      });
     }
     return () => cancelAnimationFrame(frame);
   }, [x, y, previousX, previousY]);
@@ -199,6 +200,8 @@ export function Trail({
       : undefined;
   const mascotLabel =
     isOnStop && !isDayDone ? `${mascotNode.label} 시작` : "한 레슨 더 하기";
+
+  const extraMessage = canStudyMore ? "한 레슨 더 할 수 있어요" : undefined;
 
   return (
     <div className={styles.viewport}>
@@ -247,28 +250,26 @@ export function Trail({
               href={mascotHref}
               aria-label={mascotLabel}
             >
-              <Tomi pose={pose} width={MASCOT_WIDTH} />
+              <Tomi pose={pose} size={MASCOT_SIZE} />
             </Link>
           ) : (
-            <Tomi pose={pose} width={MASCOT_WIDTH} />
-          )}
-          {isOnStop && (
-            <p className={`${styles.bubble} ${getSide(mascotPoint)}`}>
-              <strong>
-                {isDayDone ? finishedMessage : `${mascotNode.label} 시작!`}
-              </strong>
-              {isDayDone
-                ? canStudyMore && <span>더 하려면 나를 눌러요</span>
-                : <span>{mascotNode.caption}, 나를 눌러요</span>}
-            </p>
+            <Tomi pose={pose} size={MASCOT_SIZE} />
           )}
         </div>
       </div>
+      {isOnStop && (
+        <StartCard
+          title={isDayDone ? finishedMessage : mascotNode.label}
+          description={isDayDone ? extraMessage : mascotNode.caption}
+          href={mascotHref}
+          action={isDayDone ? "더 하기" : "시작하기"}
+        />
+      )}
       <Dialog ref={dialogRef} label="다시 하기">
         {practice && (
           <>
             <div className={styles.dialogHeader}>
-              <Tomi pose="read" width={110} />
+              <Tomi pose="read" size={140} />
               <h2 className={styles.dialogTitle}>
                 {practice.title}, 다시 해볼까요?
               </h2>

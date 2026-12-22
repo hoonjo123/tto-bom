@@ -6,7 +6,7 @@
 
 .notices {
   position: sticky;
-  top: 104px;
+  top: 114px;
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -24,7 +24,7 @@
   padding: 16px;
   border-radius: 20px;
   background: var(--surface);
-  box-shadow: 0 5px 0 var(--shade);
+  box-shadow: var(--shadow);
   font-size: 15px;
   line-height: 1.6;
 }
@@ -34,7 +34,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 10px 10px 16px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .noticeActions {
@@ -43,7 +43,7 @@
 }
 
 .keep {
-  min-height: 46px;
+  min-height: 44px;
   padding: 0 12px;
   border: none;
   background: transparent;

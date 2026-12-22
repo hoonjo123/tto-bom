@@ -12,7 +12,7 @@ export function LoginScreen() {
   return (
     <main className={styles.page}>
       <div className={styles.intro}>
-        <Rabbit pose="hello" width={190} />
+        <Rabbit pose="hello" size={270} />
         <h1 className={styles.title}>또봄</h1>
         <p className={styles.description}>
           하루에 조금씩 산책하듯,

@@ -1,5 +1,5 @@
 .title {
-  font-size: 28px;
+  font-size: 32px;
 }
 
 .filters {
@@ -12,17 +12,22 @@
   min-width: 0;
   min-height: 50px;
   padding: 0 14px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--outline);
   border-radius: 16px;
   background: var(--surface);
   color: var(--ink);
   font-size: 16px;
 }
 
+.field::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
 .select {
   padding-right: 40px;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23143a52' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23526b7a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
   background-position: right 14px center;
   background-repeat: no-repeat;
   background-size: 16px;

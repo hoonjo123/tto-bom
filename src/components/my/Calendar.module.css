@@ -1,7 +1,8 @@
 .calendar {
   padding: 6px 10px 16px;
-  border-radius: 22px;
+  border-radius: 20px;
   background: var(--surface);
+  box-shadow: 0 0 0 1px var(--outline);
 }
 
 .header {
@@ -27,7 +28,7 @@
 }
 
 .month {
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .weekdays,
@@ -51,7 +52,7 @@
   align-items: center;
   justify-content: center;
   height: 48px;
-  border: 3px solid transparent;
+  border: 2px solid transparent;
   border-radius: 14px;
   background: transparent;
   color: var(--ink);
@@ -60,11 +61,11 @@
 }
 
 .day[aria-current="date"] {
-  border-color: var(--ink);
+  border-color: var(--bar-ink);
 }
 
 .few {
-  background: var(--sky);
+  background: var(--blue-pale);
 }
 
 .some {
@@ -78,5 +79,5 @@
 .count {
   min-height: 20px;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
 }

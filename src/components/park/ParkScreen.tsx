@@ -248,7 +248,7 @@ export function ParkScreen() {
       )}
       {!park && !hasFailed && (
         <div className={styles.message} role="status">
-          <Rabbit pose="walk" width={120} />
+          <Rabbit pose="walk" size={160} />
           <p>공원으로 가는 중이에요</p>
         </div>
       )}

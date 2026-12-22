@@ -9,7 +9,7 @@ export const THEME_OPTIONS: { id: ThemeChoice; label: string }[] = [
 const STORAGE_KEY = "ttobom:theme";
 const DEFAULT_CHOICE: ThemeChoice = "light";
 const DARK_QUERY = "(prefers-color-scheme: dark)";
-const BAR_COLORS = { light: "#ffffff", dark: "#1b303d" };
+const BAR_COLORS = { light: "#f7fafc", dark: "#0e1a22" };
 
 export const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("${STORAGE_KEY}");if(t==="dark"||(t==="system"&&matchMedia("${DARK_QUERY}").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}})()`;
 

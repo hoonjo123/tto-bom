@@ -1,6 +1,7 @@
 .list {
   padding: 4px 18px;
-  border-radius: 22px;
+  border-radius: 20px;
   background: var(--surface);
+  box-shadow: 0 0 0 1px var(--outline);
   list-style: none;
 }

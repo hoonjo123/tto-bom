@@ -20,10 +20,12 @@ export function Defeat({ monster, words, onRetry }: Props) {
       <div className={question.body}>
         <div className={styles.header}>
           <div className={styles.figures}>
-            <Tomi pose="faint" width={120} />
+            <Tomi pose="faint" size={160} />
             <Monster kind={monster} mood="angry" width={150} />
           </div>
-          <QuestionTitle>{MONSTER_NAMES[monster]}에게 졌어요</QuestionTitle>
+          <QuestionTitle isLarge>
+            {MONSTER_NAMES[monster]}에게 졌어요
+          </QuestionTitle>
           <p>
             이번 대결은 저장되지 않았어요.
             <br />

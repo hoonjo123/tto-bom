@@ -21,9 +21,7 @@ export function TabBar({ pathname }: { pathname: string }) {
           className={styles.tab}
           aria-current={pathname === href ? "page" : undefined}
         >
-          <span className={styles.icon}>
-            <Icon name={icon} size={23} />
-          </span>
+          <Icon name={icon} size={22} />
           {label}
         </Link>
       ))}

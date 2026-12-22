@@ -63,8 +63,16 @@ export function BattleScene({ battle, result }: Props) {
   const isHit = result === "hit";
   const isMissed = result === "missed";
   const tomiHp = battle.tomiHp - (isMissed ? 1 : 0);
-  const monsterMotion = isHit ? styles.damaged : isMissed ? styles.attackLeft : "";
-  const tomiMotion = isMissed ? styles.damaged : isHit ? styles.attackRight : "";
+  const monsterMotion = isHit
+    ? styles.damaged
+    : isMissed
+      ? styles.attackLeft
+      : "";
+  const tomiMotion = isMissed
+    ? styles.damaged
+    : isHit
+      ? styles.attackRight
+      : "";
 
   return (
     <section className={styles.scene} aria-label="대결">
@@ -78,14 +86,11 @@ export function BattleScene({ battle, result }: Props) {
         <Monster
           kind={battle.monster}
           mood={isHit ? "hurt" : "angry"}
-          width={120}
+          width={122}
         />
       </div>
       <div className={`${styles.tomi} ${tomiMotion}`}>
-        <Tomi
-          pose={getTomiPose(result, tomiHp)}
-          width={88}
-        />
+        <Tomi pose={getTomiPose(result, tomiHp)} size={138} />
       </div>
       <Hp
         className={styles.tomiHp}

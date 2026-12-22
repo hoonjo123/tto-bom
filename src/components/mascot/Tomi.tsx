@@ -5,7 +5,7 @@ import { Rabbit, type RabbitPose } from "./Rabbit";
 
 type Props = {
   pose: RabbitPose;
-  width: number;
+  size: number;
   className?: string;
 };
 

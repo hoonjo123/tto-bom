@@ -2,35 +2,35 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  margin-right: 7px;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
   border-radius: 50%;
-  background: #e4ecf0;
+  background: #e9eff2;
   color: #3c5664;
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1;
   vertical-align: 0.08em;
 }
 
 .noun {
-  background: #d5f0fb;
+  background: #e1f2fa;
   color: #14587a;
 }
 
 .verb {
-  background: #ffe1dc;
+  background: #fdebe6;
   color: #93392d;
 }
 
 .adjective {
-  background: #d4f3e3;
+  background: #e1f4ea;
   color: #1d6344;
 }
 
 .adverb {
-  background: #e7e0fc;
+  background: #eeeafb;
   color: #55409c;
 }
 

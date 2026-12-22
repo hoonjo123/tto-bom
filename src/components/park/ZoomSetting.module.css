@@ -17,7 +17,7 @@
   background: none;
   color: var(--ink-soft);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .option[aria-pressed="true"] {

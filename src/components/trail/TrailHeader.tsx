@@ -27,7 +27,8 @@ export function TrailHeader({ title, description }: Props) {
           aria-label="공부한 단어"
         />
         <span className={styles.count}>
-          {stats.learned} / {total}
+          {stats.learned}{" "}
+          <span className={styles.total}>/ {total.toLocaleString()}</span>
         </span>
       </div>
     </header>

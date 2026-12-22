@@ -31,7 +31,7 @@ function getResultTitle(isCorrect: boolean, battle: Battle | undefined) {
   if (battle) {
     const name = MONSTER_NAMES[battle.monster];
     if (isCorrect) {
-      return `맞았어요! ${name}에게 명중!`;
+      return "맞았어요, 명중!";
     }
     return battle.tomiHp <= 1 ? "또미가 쓰러졌어요" : `앗, ${name}의 공격!`;
   }
@@ -64,13 +64,10 @@ export function GradedQuestion({
           />
         )}
         <QuestionTitle>{title}</QuestionTitle>
-        <div className={`${styles.prompt} ${question.enter}`}>
-          {!battle && (
-            <Tomi pose="read" width={104} className={styles.rabbit} />
-          )}
-          <div className={`${styles.bubble} ${battle ? styles.plain : ""}`}>
-            {prompt}
-          </div>
+        <div
+          className={`${battle ? styles.compactPrompt : styles.prompt} ${question.enter}`}
+        >
+          {prompt}
         </div>
         {children}
       </div>
@@ -86,7 +83,7 @@ export function GradedQuestion({
                 {!battle && (
                   <Tomi
                     pose={isCorrect ? "happy" : "comfort"}
-                    width={84}
+                    size={112}
                     className={isCorrect ? styles.jumping : ""}
                   />
                 )}

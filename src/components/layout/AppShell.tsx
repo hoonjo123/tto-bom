@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { LoginScreen } from "@/components/auth/LoginScreen";
 import { Rabbit } from "@/components/mascot/Rabbit";
+import { TomiPreload } from "@/components/mascot/TomiPreload";
 import { StudyGate } from "@/components/study/StudyGate";
 import { StudyProvider, useStudy } from "@/components/study/StudyProvider";
 import { TabBar, TABS } from "./TabBar";
@@ -30,7 +31,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   if (isLoading) {
     return (
       <div className={styles.loading} role="status" aria-label="불러오는 중">
-        <Rabbit pose="walk" width={132} />
+        <Rabbit pose="walk" size={170} />
       </div>
     );
   }
@@ -39,7 +40,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   }
   return (
     <StudyProvider key={account.id} userId={account.id}>
-      <StudyGate>{children}</StudyGate>
+      <StudyGate>
+        <TomiPreload />
+        {children}
+      </StudyGate>
       <MainMenu />
     </StudyProvider>
   );

@@ -5,6 +5,7 @@ import { Pronunciation } from "@/components/words/Pronunciation";
 import type { ChoiceType, Option, Question, Sentence } from "@/lib/quiz";
 import { speak } from "@/lib/speak";
 import type { Word } from "@/lib/words";
+import { getWordStyle } from "@/components/words/getWordStyle";
 import { GradedQuestion } from "./GradedQuestion";
 import { useCheck } from "./useCheck";
 import question from "./question.module.css";
@@ -30,16 +31,18 @@ const TITLES: Record<ChoiceType, string> = {
 function SentencePrompt({
   sentence: { parts, translation },
   isChecked,
+  isCompact,
   picked,
 }: {
   sentence: Sentence;
   isChecked: boolean;
+  isCompact: boolean;
   picked: Option | null;
 }) {
   const [before, answer, after] = parts;
 
   return (
-    <>
+    <div className={isCompact ? styles.compact : undefined}>
       <p className={styles.sentence} lang="en">
         {before}
         <span className={styles.blank}>
@@ -48,7 +51,7 @@ function SentencePrompt({
         {after}
       </p>
       {isChecked && <p className={styles.translation}>{translation}</p>}
-    </>
+    </div>
   );
 }
 
@@ -70,7 +73,7 @@ function WordPrompt({ type, word }: { type: ChoiceType; word: Word }) {
   return (
     <div className={styles.wordRow}>
       <div>
-        <p className={styles.word} lang="en">
+        <p className={styles.word} style={getWordStyle(word)} lang="en">
           {word.word}
         </p>
         <Pronunciation wordId={word.id} />
@@ -135,6 +138,7 @@ export function ChoiceQuestion({
           <SentencePrompt
             sentence={sentence}
             isChecked={isChecked}
+            isCompact={battle !== undefined}
             picked={picked}
           />
         ) : (
@@ -152,7 +156,7 @@ export function ChoiceQuestion({
       onNext={onNext}
     >
       <fieldset
-        className={`${isKorean && !battle ? styles.meanings : styles.options} ${question.enter}`}
+        className={`${battle ? styles.options : styles.meanings} ${question.enter}`}
         disabled={isChecked}
         lang={isKorean ? undefined : "en"}
       >

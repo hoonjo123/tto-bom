@@ -45,12 +45,12 @@ export function SessionResult({
       <div className={question.body}>
         <div className={styles.header}>
           <div className={`${styles.figures} ${styles.cheering}`}>
-            <Tomi pose="happy" width={beatenMonster ? 140 : 168} />
+            <Tomi pose="happy" size={beatenMonster ? 170 : 210} />
             {beatenMonster && (
               <Monster kind={beatenMonster} mood="beaten" width={130} />
             )}
           </div>
-          <QuestionTitle>{title}</QuestionTitle>
+          <QuestionTitle isLarge>{title}</QuestionTitle>
           <p>{description}</p>
         </div>
         {gainedExp > 0 && <ExpResult gainedExp={gainedExp} />}

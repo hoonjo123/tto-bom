@@ -34,7 +34,7 @@ export function WordUsages({ usages }: { usages: Usage[] }) {
                 onClick={() => speak(usage.example)}
                 aria-label={`${usage.word} 예문 듣기`}
               >
-                <Icon name="sound" size={22} />
+                <Icon name="sound" size={20} />
               </button>
             </li>
           );

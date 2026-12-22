@@ -1,7 +1,12 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import styles from "./question.module.css";
 
-export function QuestionTitle({ children }: { children: ReactNode }) {
+type Props = {
+  children: ReactNode;
+  isLarge?: boolean;
+};
+
+export function QuestionTitle({ children, isLarge = false }: Props) {
   const ref = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -10,7 +15,11 @@ export function QuestionTitle({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <h1 ref={ref} className={styles.title} tabIndex={-1}>
+    <h1
+      ref={ref}
+      className={`${styles.title} ${isLarge ? styles.large : ""}`}
+      tabIndex={-1}
+    >
       {children}
     </h1>
   );

@@ -1,25 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Gothic_A1, Jua, Nunito } from "next/font/google";
+import { IBM_Plex_Sans_KR } from "next/font/google";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { AppShell } from "@/components/layout/AppShell";
 import { ThemeSync } from "@/components/theme/ThemeSync";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
-const jua = Jua({
-  variable: "--font-jua",
-  weight: "400",
-  subsets: ["latin"],
-});
-
-const gothic = Gothic_A1({
-  variable: "--font-gothic",
-  weight: ["500", "700", "800"],
-  subsets: ["latin"],
-});
-
-const nunito = Nunito({
-  variable: "--font-nunito",
+const plex = IBM_Plex_Sans_KR({
+  variable: "--font-plex",
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
 });
 
@@ -42,7 +31,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#ffffff",
+  themeColor: "#f7fafc",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -51,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ko"
       data-theme="light"
       suppressHydrationWarning
-      className={`${jua.variable} ${gothic.variable} ${nunito.variable}`}
+      className={plex.variable}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

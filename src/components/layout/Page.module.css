@@ -1,9 +1,9 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
   max-width: 520px;
   margin: 0 auto;
-  padding: 24px 20px calc(100px + env(safe-area-inset-bottom));
+  padding: 30px 20px calc(100px + env(safe-area-inset-bottom));
 }

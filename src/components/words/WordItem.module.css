@@ -1,5 +1,5 @@
 .row + .row {
-  border-top: 2px solid var(--blue-pale);
+  border-top: 1px solid var(--outline);
 }
 
 .summary {
@@ -7,7 +7,7 @@
   grid-template-columns: 1fr auto;
   gap: 4px 12px;
   align-items: baseline;
-  padding: 14px 0;
+  padding: 16px 0;
   cursor: pointer;
   list-style: none;
 }
@@ -18,7 +18,7 @@
 
 .word {
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 

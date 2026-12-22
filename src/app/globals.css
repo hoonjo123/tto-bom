@@ -1,94 +1,75 @@
 :root {
-  --ink: #143a52;
-  --ink-soft: #456678;
-  --blue: #6ccbf2;
-  --blue-deep: #3d9fcb;
-  --blue-pale: #d5f0fb;
-  --sky: #e3f5fd;
-  --paper: #f5fbfe;
-  --track: #d8edf6;
-  --outline: #b5def0;
-  --shade: #b5d8e6;
-  --mint-pale: #d4f3e3;
-  --peach-pale: #ffead8;
+  --ink: #10293a;
+  --ink-soft: #526b7a;
+  --blue: #3fb0e0;
+  --blue-soft: #b5dff2;
+  --blue-pale: #e9f5fb;
+  --blue-ink: #0f658f;
+  --sky: #eef5f9;
+  --paper: #f7fafc;
+  --track: #dde8ee;
+  --outline: #dfe8ed;
   --surface: #ffffff;
-  --button: #143a52;
-  --button-deep: #0b2536;
+  --shadow: 0 10px 30px rgb(20 60 85 / 10%), 0 0 0 1px #e6eef3;
+  --mint-pale: #e0f5ea;
+  --peach-pale: #fdf0e3;
+  --button: #10293a;
   --button-ink: #ffffff;
-  --disabled: #d8e6ed;
-  --bar: #6ccbf2;
-  --bar-ink: #3d9fcb;
-  --monster-bar: #f3ac62;
-  --blue-soft: #b9e6f8;
-  --mark: #bfe9fb;
-  --line: #2b5f7d;
-  --stone-edge: #a9cfdf;
-  --grass: #cdeedd;
-  --walked: #c9ecfa;
-  --footprint: #7cc6e4;
-  --shore: #ffffff;
-  --river: #a3def6;
-  --ripple: #d6f2fd;
-  --correct: #8fe0b6;
-  --correct-deep: #4fae80;
-  --correct-ring: rgb(143 224 182 / 45%);
-  --correct-pale: #b4efd0;
-  --correct-edge: #74cfa1;
-  --correct-ink: #2c5a46;
-  --wrong: #ffd0a8;
-  --wrong-deep: #e0a672;
-  --wrong-pale: #ffe0c4;
-  --wrong-edge: #efb889;
-  --mistake: #8a5424;
-  --font-title: var(--font-jua), var(--font-gothic), sans-serif;
-  --font-body:
-    var(--font-nunito), var(--font-gothic), "Apple SD Gothic Neo",
-    "Malgun Gothic", sans-serif;
+  --disabled: #dfe8ed;
+  --bar: #3fb0e0;
+  --bar-ink: #1273a3;
+  --monster-bar: #e3a05c;
+  --done: #2a98ca;
+  --path: #e1edf4;
+  --walked: #bfe5f6;
+  --dots: #ffffff;
+  --river: #cfe9f5;
+  --ripple: #eef8fc;
+  --stage-ground: #e2f1e8;
+  --correct: #e0f5ea;
+  --correct-deep: #3da577;
+  --correct-ink: #1f6648;
+  --wrong: #fdf0e3;
+  --wrong-deep: #d9944f;
+  --wrong-ink: #8a5424;
+  --font: var(--font-plex), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --ink: #e6f1f7;
-  --ink-soft: #a8bfcc;
-  --blue: #22698d;
-  --blue-deep: #164a66;
-  --blue-pale: #264657;
-  --sky: #0f1f29;
-  --paper: #12242f;
-  --track: #2b4452;
-  --outline: #34566a;
-  --shade: #0a161d;
-  --mint-pale: #1f4a39;
-  --peach-pale: #593c27;
-  --surface: #1b303d;
-  --button: #8fd8f6;
-  --button-deep: #5aa9c9;
-  --button-ink: #0d2534;
-  --disabled: #2a3f4b;
-  --bar: #5cbde6;
-  --bar-ink: #7accee;
-  --monster-bar: #e79a4c;
-  --blue-soft: #1d4d66;
-  --mark: #24566f;
-  --line: #7fb4cf;
-  --stone-edge: #0c1a22;
-  --grass: #234638;
-  --walked: #24566f;
-  --footprint: #5fa9c9;
-  --shore: #3d6276;
-  --river: #1f5673;
-  --ripple: #4388a8;
-  --correct: #2b7d57;
-  --correct-deep: #1a553a;
-  --correct-ring: rgb(67 168 120 / 35%);
-  --correct-pale: #1d5a40;
-  --correct-edge: #3c9a6e;
-  --correct-ink: #cdf2df;
-  --wrong: #8a5730;
-  --wrong-deep: #5c3819;
-  --wrong-pale: #5f3d24;
-  --wrong-edge: #a86c3d;
-  --mistake: #f3b98a;
+  --ink: #e8f1f6;
+  --ink-soft: #a3bac7;
+  --blue: #1f6f96;
+  --blue-soft: #1d506b;
+  --blue-pale: #1a3443;
+  --blue-ink: #a9daf0;
+  --sky: #13222c;
+  --paper: #0e1a22;
+  --track: #263c49;
+  --outline: #263b48;
+  --surface: #162630;
+  --shadow: 0 10px 30px rgb(0 0 0 / 35%), 0 0 0 1px #263b48;
+  --mint-pale: #173a2c;
+  --peach-pale: #46301f;
+  --button: #dcf0f9;
+  --button-ink: #0e1f2a;
+  --disabled: #22343f;
+  --bar: #4fb6e3;
+  --bar-ink: #86cdee;
+  --monster-bar: #dd9a55;
+  --done: #1f7ba8;
+  --path: #223642;
+  --walked: #1d5673;
+  --dots: rgb(255 255 255 / 38%);
+  --river: #1c4257;
+  --ripple: #2e5f79;
+  --stage-ground: #1c3a2e;
+  --correct: #173a2c;
+  --correct-deep: #4db488;
+  --correct-ink: #b9ecd3;
+  --wrong: #46301f;
+  --wrong-deep: #d9944f;
+  --wrong-ink: #f5c69b;
   color-scheme: dark;
 }
 
@@ -102,10 +83,10 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-  background: var(--sky);
+  background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-body);
-  font-weight: 500;
+  font-family: var(--font);
+  font-weight: 400;
   word-break: keep-all;
   -webkit-font-smoothing: antialiased;
 }
@@ -115,9 +96,15 @@ p {
 }
 
 h1,
+h2,
+b,
+strong {
+  font-weight: 600;
+}
+
+h1,
 h2 {
-  font-family: var(--font-title);
-  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 button,
@@ -137,6 +124,6 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 2px solid var(--bar-ink);
   outline-offset: 2px;
 }

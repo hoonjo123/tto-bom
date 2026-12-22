@@ -19,13 +19,13 @@ export function ResultBadge({ isCorrect }: { isCorrect: boolean }) {
             style={
               {
                 "--angle": `${(360 / SPARKS.length) * index}deg`,
-                "--distance": index % 2 === 0 ? "46px" : "32px",
+                "--distance": index % 2 === 0 ? "38px" : "27px",
                 background: SPARK_COLORS[index % SPARK_COLORS.length],
               } as CSSProperties
             }
           />
         ))}
-      <Icon name={isCorrect ? "check" : "close"} size={20} />
+      <Icon name={isCorrect ? "check" : "close"} size={16} />
     </span>
   );
 }

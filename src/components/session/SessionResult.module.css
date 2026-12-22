@@ -22,7 +22,7 @@
   align-items: flex-end;
 }
 
-.cheering > svg:first-child {
+.cheering > img:first-child {
   transform-origin: 50% 100%;
   animation: cheer 700ms ease-in-out 3;
 }
@@ -38,17 +38,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cheering > svg:first-child {
+  .cheering > img:first-child {
     animation: none;
   }
 }
 
 .list {
   margin-top: 24px;
-  padding: 6px 18px;
-  border-radius: 22px;
-  background: var(--surface);
-  box-shadow: 0 0 0 2px var(--outline);
+  border-top: 1px solid var(--outline);
   list-style: none;
 }
 
@@ -57,17 +54,17 @@
   gap: 12px;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 0;
+  padding: 14px 0;
   font-size: 16px;
 }
 
 .item + .item {
-  border-top: 2px solid var(--blue-pale);
+  border-top: 1px solid var(--outline);
 }
 
 .word {
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .item > button {
@@ -75,6 +72,6 @@
 }
 
 .mistake {
-  color: var(--mistake);
+  color: var(--wrong-ink);
   font-size: 14px;
 }

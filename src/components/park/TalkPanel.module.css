@@ -1,7 +1,7 @@
 .panel {
   position: absolute;
   right: 0;
-  bottom: 36px;
+  bottom: 16px;
   left: 0;
   display: flex;
   flex-direction: column;
@@ -29,7 +29,7 @@
 
 .line {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.5;
 }
 
@@ -48,7 +48,7 @@
   min-height: 1.35em;
   padding: 0 4px;
   border-bottom: 3px solid var(--bar);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.35;
   text-align: center;
   vertical-align: bottom;
@@ -58,6 +58,7 @@
   margin-top: 4px;
   color: var(--ink-soft);
   font-size: 15px;
+  font-weight: 400;
 }
 
 .options {
@@ -85,7 +86,7 @@
   background: var(--blue-pale);
   color: var(--ink);
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
@@ -103,6 +104,7 @@
 
 .result {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   align-items: center;
   font-size: 16px;
@@ -110,7 +112,7 @@
 }
 
 .result p {
-  flex: 1;
+  flex: 1 1 190px;
   min-width: 0;
 }
 
@@ -134,13 +136,13 @@
 }
 
 .submit {
+  font-weight: 600;
   flex-shrink: 0;
-  min-height: 52px;
+  min-height: 54px;
   border: none;
-  border-radius: 16px;
+  border-radius: 27px;
   background: var(--button);
   color: var(--button-ink);
-  font-family: var(--font-title);
   font-size: 18px;
 }
 

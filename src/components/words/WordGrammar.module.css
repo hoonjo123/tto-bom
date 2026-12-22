@@ -4,9 +4,6 @@
   gap: 6px 16px;
   align-items: center;
   margin-top: 12px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: var(--sky);
   line-height: 1.5;
 }
 
@@ -18,17 +15,17 @@
 }
 
 .tag {
-  padding: 2px 12px;
+  padding: 3px 12px;
   border-radius: 999px;
-  background: var(--blue);
-  color: var(--ink);
+  background: var(--blue-pale);
+  color: var(--blue-ink);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .uncountable {
-  background: #ffd9b8;
-  color: #6f3d12;
+  background: var(--peach-pale);
+  color: var(--wrong-ink);
 }
 
 .form {
@@ -42,9 +39,4 @@
   flex-shrink: 0;
   color: var(--ink-soft);
   font-size: 14px;
-}
-
-[data-theme="dark"] .uncountable {
-  background: #70472a;
-  color: #ffe0c6;
 }

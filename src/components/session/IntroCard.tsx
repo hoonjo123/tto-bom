@@ -25,7 +25,7 @@ export function IntroCard({ word, onNext, onKnown }: Props) {
         <div className={question.footerInner}>
           {onKnown && (
             <button className={question.textButton} onClick={onKnown}>
-              이미 아는 단어라 안 볼래요
+              이미 아는 단어예요
             </button>
           )}
           <button className={button.primary} onClick={onNext}>

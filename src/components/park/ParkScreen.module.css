@@ -2,7 +2,7 @@
   position: fixed;
   top: 0;
   right: 0;
-  bottom: calc(54px + env(safe-area-inset-bottom));
+  bottom: calc(72px + env(safe-area-inset-bottom));
   left: 0;
   overflow: hidden;
   background: var(--sky);
@@ -74,7 +74,7 @@
   border-radius: 18px;
   background: var(--surface);
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
@@ -98,9 +98,8 @@
 
 .wish strong {
   display: block;
-  font-family: var(--font-title);
   font-size: 20px;
-  font-weight: 400;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 

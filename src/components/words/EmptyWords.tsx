@@ -13,7 +13,7 @@ type Props = {
 export function EmptyWords({ pose, title, description }: Props) {
   return (
     <div className={styles.empty}>
-      <Tomi pose={pose} width={140} />
+      <Tomi pose={pose} size={190} />
       <h2 className={styles.title}>{title}</h2>
       <p>{description}</p>
       <Link className={button.secondary} href="/" scroll={false}>

@@ -23,8 +23,8 @@
 }
 
 .list dt {
+  font-weight: 600;
   flex: 0 0 66px;
-  font-family: var(--font-title);
 }
 
 .list dd {
@@ -36,6 +36,7 @@
 }
 
 .close {
+  font-weight: 600;
   width: 100%;
   min-height: 50px;
   margin-top: 20px;
@@ -43,7 +44,6 @@
   border-radius: 16px;
   background: var(--button);
   color: var(--button-ink);
-  font-family: var(--font-title);
   font-size: 18px;
 }
 

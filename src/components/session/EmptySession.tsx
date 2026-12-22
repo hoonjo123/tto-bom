@@ -6,7 +6,7 @@ import styles from "./EmptySession.module.css";
 export function EmptySession({ message }: { message: string }) {
   return (
     <main className={styles.page}>
-      <Tomi pose="hello" width={150} />
+      <Tomi pose="hello" size={190} />
       <h1 className={styles.title}>{message}</h1>
       <Link className={button.primary} href="/" scroll={false}>
         산책길로 가기

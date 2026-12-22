@@ -15,9 +15,11 @@ export function Encounter({ monster, wordCount, onStart }: Props) {
   return (
     <main className={styles.page}>
       <div className={styles.monster}>
-        <Monster kind={monster} mood="angry" width={240} />
+        <Monster kind={monster} mood="angry" width={250} />
       </div>
-      <QuestionTitle>{MONSTER_NAMES[monster]}가 길을 막았어요!</QuestionTitle>
+      <QuestionTitle isLarge>
+        {MONSTER_NAMES[monster]}가 길을 막았어요!
+      </QuestionTitle>
       <p className={styles.text}>
         단어 {wordCount}개를 모두 맞혀서 물리쳐 주세요.
         <br />

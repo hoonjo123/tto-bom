@@ -1,16 +1,17 @@
 .card {
   padding: 18px 16px 14px;
-  border-radius: 22px;
+  border-radius: 20px;
   background: var(--surface);
+  box-shadow: 0 0 0 1px var(--outline);
 }
 
 .current {
   display: flex;
-  gap: 12px;
-  align-items: flex-end;
+  gap: 20px;
+  align-items: center;
 }
 
-.current > svg {
+.current > img {
   flex-shrink: 0;
 }
 
@@ -20,13 +21,13 @@
 }
 
 .name {
-  font-size: 23px;
+  font-size: 22px;
 }
 
 .exp {
   margin-bottom: 8px;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .stages {
@@ -34,7 +35,7 @@
   grid-template-columns: repeat(5, 1fr);
   margin-top: 16px;
   padding-top: 12px;
-  border-top: 2px solid var(--blue-pale);
+  border-top: 1px solid var(--outline);
   font-size: 13px;
   text-align: center;
   list-style: none;
@@ -44,16 +45,17 @@
   color: var(--ink-soft);
 }
 
-.locked svg {
+.locked img {
   filter: brightness(0);
   opacity: 0.14;
 }
 
-[data-theme="dark"] .locked svg {
+[data-theme="dark"] .locked img {
   filter: brightness(0) invert(1);
 }
 
 .stages li {
+  gap: 6px;
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -71,7 +71,7 @@ export function PlanPicker() {
           <br />
           산책할까요?
         </h1>
-        <Tomi pose="hello" width={118} />
+        <Tomi pose="hello" size={150} />
       </div>
       <div className={styles.modes} role="radiogroup" aria-label="모드">
         {MODES.map(({ id, name, description }) => (

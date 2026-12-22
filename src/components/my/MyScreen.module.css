@@ -1,18 +1,20 @@
 .heroTitle {
-  font-size: 18px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .total {
   color: var(--ink-soft);
   font-size: 17px;
-  font-weight: 700;
 }
 
 .number {
   color: var(--ink);
-  font-family: var(--font-title);
-  font-size: 60px;
-  font-weight: 400;
+  font-size: 56px;
+  letter-spacing: -0.03em;
+  font-weight: 600;
   line-height: 1.15;
 }
 
@@ -22,15 +24,16 @@
   gap: 4px 10px;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 10px 10px 16px;
-  border-radius: 18px;
+  padding: 11px 12px 11px 18px;
+  border-radius: 20px;
   background: var(--surface);
+  box-shadow: 0 0 0 1px var(--outline);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .email {
   min-width: 0;
-  font-weight: 500;
+  font-weight: 400;
   overflow-wrap: anywhere;
 }

@@ -1,0 +1,40 @@
+.card {
+  position: sticky;
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  z-index: 2;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  width: min(400px, calc(100% - 32px));
+  min-height: 88px;
+  margin: -88px auto calc(88px + env(safe-area-inset-bottom));
+  padding: 16px 16px 16px 22px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.text strong {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.text span {
+  color: var(--ink-soft);
+}
+
+.card .button {
+  flex-shrink: 0;
+  width: auto;
+  min-height: 52px;
+}

@@ -5,7 +5,7 @@
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
-  padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+  padding: 30px 20px calc(24px + env(safe-area-inset-bottom));
 }
 
 .header {
@@ -35,33 +35,32 @@
   padding: 14px 16px;
   border-radius: 20px;
   background: var(--surface);
-  box-shadow: 0 5px 0 var(--shade);
+  box-shadow: inset 0 0 0 1px var(--outline);
   font-size: 14px;
   cursor: pointer;
 }
 
 .mode:has(:checked) {
-  background: var(--button);
-  box-shadow: 0 5px 0 var(--button-deep);
-  color: var(--button-ink);
+  background: var(--blue-pale);
+  box-shadow: inset 0 0 0 2px var(--bar);
 }
 
 .mode:has(:focus-visible) {
-  outline: 3px solid var(--blue-deep);
+  outline: 2px solid var(--bar-ink);
   outline-offset: 3px;
 }
 
 .modeName {
-  font-family: var(--font-title);
-  font-size: 20px;
-  font-weight: 400;
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .info {
   margin: 24px 0;
   padding: 20px;
-  border-radius: 22px;
+  border-radius: 20px;
   background: var(--surface);
+  box-shadow: 0 0 0 1px var(--outline);
 }
 
 .infoTitle {
@@ -103,7 +102,7 @@
 .options {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 10px;
   margin-top: 20px;
 }
 
@@ -114,19 +113,19 @@
   gap: 3px 12px;
   align-items: baseline;
   padding: 18px 20px;
-  border-radius: 22px;
+  border-radius: 20px;
   background: var(--surface);
-  box-shadow: 0 5px 0 var(--shade);
+  box-shadow: inset 0 0 0 1px var(--outline);
   cursor: pointer;
 }
 
 .option:has(:checked) {
-  background: var(--blue);
-  box-shadow: 0 5px 0 var(--blue-deep);
+  background: var(--blue-pale);
+  box-shadow: inset 0 0 0 2px var(--bar);
 }
 
 .option:has(:focus-visible) {
-  outline: 3px solid var(--ink);
+  outline: 2px solid var(--bar-ink);
   outline-offset: 3px;
 }
 
@@ -136,20 +135,21 @@
 }
 
 .days {
-  font-family: var(--font-title);
-  font-size: 32px;
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
 .count {
-  font-family: var(--font-title);
-  font-size: 21px;
+  font-weight: 600;
+  font-size: 19px;
   text-align: right;
 }
 
 .name {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .detail {

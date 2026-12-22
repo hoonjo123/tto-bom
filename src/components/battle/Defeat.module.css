@@ -23,10 +23,7 @@
 
 .list {
   margin-top: 22px;
-  padding: 6px 18px;
-  border-radius: 22px;
-  background: var(--surface);
-  box-shadow: 0 0 0 2px var(--outline);
+  border-top: 1px solid var(--outline);
   list-style: none;
 }
 
@@ -37,13 +34,13 @@
 }
 
 .item + .item {
-  border-top: 2px solid var(--blue-pale);
+  border-top: 1px solid var(--outline);
 }
 
 .word b {
   margin-right: 4px;
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .translation {

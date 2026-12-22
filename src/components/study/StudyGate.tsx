@@ -15,7 +15,7 @@ export function StudyGate({ children }: { children: ReactNode }) {
   }
   return (
     <main className={styles.center} role="status">
-      <Rabbit pose={hasError ? "comfort" : "walk"} width={132} />
+      <Rabbit pose={hasError ? "comfort" : "walk"} size={170} />
       {hasError ? (
         <>
           <p>외운 기록을 불러오지 못했어요.</p>

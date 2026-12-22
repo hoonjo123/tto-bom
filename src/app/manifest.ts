@@ -6,8 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "또봄",
     start_url: "/",
     display: "standalone",
-    background_color: "#e3f5fd",
-    theme_color: "#ffffff",
+    background_color: "#f7fafc",
+    theme_color: "#f7fafc",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },

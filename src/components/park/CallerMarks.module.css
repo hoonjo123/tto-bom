@@ -12,6 +12,7 @@
 }
 
 .bubble {
+  font-weight: 600;
   position: absolute;
   bottom: 8px;
   left: -23px;
@@ -22,8 +23,7 @@
   height: 46px;
   border-radius: 50%;
   background: #ffffff;
-  color: #143a52;
-  font-family: var(--font-title);
+  color: #10293a;
   font-size: 28px;
   transform-origin: 50% 120%;
   animation: bob 1.4s ease-in-out infinite;
@@ -50,7 +50,7 @@
   border-radius: 20px;
   background: var(--surface);
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -71,9 +71,8 @@
 }
 
 .question {
-  font-family: var(--font-title);
   font-size: 19px;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 @keyframes bob {

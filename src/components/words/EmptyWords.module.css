@@ -4,13 +4,11 @@
   gap: 10px;
   align-items: center;
   padding: 36px 20px;
-  border-radius: 22px;
-  background: var(--surface);
   line-height: 1.6;
   text-align: center;
   white-space: pre-line;
 }
 
 .title {
-  font-size: 22px;
+  font-size: 21px;
 }

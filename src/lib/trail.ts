@@ -54,7 +54,7 @@ const STOP_X = [
 ];
 const REVIEW_X = { left: 92, right: 298 };
 const NODE_GAPS = [136, 164, 142, 172, 150];
-const MASCOT_GAP = { stop: 192, sign: 228 };
+const MASCOT_GAP = { stop: 206, sign: 236 };
 const BRIDGE_GAP = 64;
 const PADDING_BOTTOM = 160;
 const PADDING_TOP = 150;
@@ -86,7 +86,9 @@ function buildPastSigns(
     const date = addDays(plan.startDate, index);
     const learnedCount = learned.get(date);
     const reviewedCount = reviewed.get(date);
-    const reviewCaption = reviewedCount ? `복습 ${reviewedCount}개` : "쉬었어요";
+    const reviewCaption = reviewedCount
+      ? `복습 ${reviewedCount}개`
+      : "쉬었어요";
     return {
       kind: "sign",
       key: `day-${index + 1}`,
@@ -106,55 +108,63 @@ function buildPastSigns(
 }
 
 function buildFutureSigns(plan: Plan, day: Day): SignNode[] {
-  const remainingToday = day.upcomingLessons.reduce((sum, size) => sum + size, 0);
+  const remainingToday = day.upcomingLessons.reduce(
+    (sum, size) => sum + size,
+    0,
+  );
   const lastNewDay = day.day < plan.newDays ? plan.newDays : plan.totalDays;
   const dailyCount = Math.ceil(
     (day.unseenCount - remainingToday) / Math.max(lastNewDay - day.day, 1),
   );
   let rest = day.unseenCount - remainingToday;
 
-  return Array.from({ length: Math.max(plan.totalDays - day.day, 0) }, (_, index) => {
-    const order = day.day + index + 1;
-    const count = Math.min(dailyCount, rest);
-    rest -= count;
-    const isLast = order === plan.totalDays;
-    const wordCaption = count > 0 ? `${count}단어` : "복습";
-    return {
-      kind: "sign",
-      key: `day-${order}`,
-      chapter: getDayChapter(order),
-      state: "future",
-      title: isLast ? "도착" : `${order}일차`,
-      caption: isLast
-        ? formatDate(getArrivalDate(plan))
-        : index === 0
-          ? "내일 열려요"
-          : wordCaption,
-      ambush:
-        index % AMBUSH_GAP === 1
-          ? getReviewMonster(addDays(plan.startDate, order - 1), 0)
-          : undefined,
-    };
-  });
+  return Array.from(
+    { length: Math.max(plan.totalDays - day.day, 0) },
+    (_, index) => {
+      const order = day.day + index + 1;
+      const count = Math.min(dailyCount, rest);
+      rest -= count;
+      const isLast = order === plan.totalDays;
+      const wordCaption = count > 0 ? `${count}단어` : "복습";
+      return {
+        kind: "sign",
+        key: `day-${order}`,
+        chapter: getDayChapter(order),
+        state: "future",
+        title: isLast ? "도착" : `${order}일차`,
+        caption: isLast
+          ? formatDate(getArrivalDate(plan))
+          : index === 0
+            ? "내일 열려요"
+            : wordCaption,
+        ambush:
+          index % AMBUSH_GAP === 1
+            ? getReviewMonster(addDays(plan.startDate, order - 1), 0)
+            : undefined,
+      };
+    },
+  );
 }
 
 function buildTodayStops(day: Day, today: string): StopNode[] {
   const chapter = getDayChapter(day.day);
-  const finished = day.finishedLessons.map(({ length }, index): StopNode => ({
-    kind: "stop",
-    key: `lesson-${index + 1}`,
-    chapter,
-    state: "done",
-    type: "lesson",
-    label: `레슨 ${index + 1}`,
-    caption: `${length}단어 끝냄`,
-    order: index + 1,
-    practice: {
-      href: `/practice?lesson=${index + 1}`,
-      title: `레슨 ${index + 1}`,
-      count: length,
-    },
-  }));
+  const finished = day.finishedLessons.map(
+    ({ length }, index): StopNode => ({
+      kind: "stop",
+      key: `lesson-${index + 1}`,
+      chapter,
+      state: "done",
+      type: "lesson",
+      label: `레슨 ${index + 1}`,
+      caption: `${length}단어 끝냄`,
+      order: index + 1,
+      practice: {
+        href: `/practice?lesson=${index + 1}`,
+        title: `레슨 ${index + 1}`,
+        count: length,
+      },
+    }),
+  );
   const upcoming = day.upcomingLessons.map((size, index): StopNode => {
     const order = finished.length + index + 1;
     return {
@@ -194,7 +204,11 @@ function buildTodayStops(day: Day, today: string): StopNode[] {
       order: stops.length + 1,
       href: !isReviewDone && isReviewOpen ? "/review" : undefined,
       practice: isReviewDone
-        ? { href: "/practice?review=today", title: "복습", count: day.reviewedToday }
+        ? {
+            href: "/practice?review=today",
+            title: "복습",
+            count: day.reviewedToday,
+          }
         : undefined,
     },
   ];
@@ -302,7 +316,11 @@ function getStopX(node: StopNode, order: number): number {
   return x;
 }
 
-function getGap(nodes: TrailNode[], index: number, mascotIndex: number): number {
+function getGap(
+  nodes: TrailNode[],
+  index: number,
+  mascotIndex: number,
+): number {
   const node = nodes[index];
   const previous = nodes[index - 1];
   const gap =
@@ -322,7 +340,9 @@ export function layoutTrail(nodes: TrailNode[], mascotIndex: number) {
     if (node.kind === "sign") {
       stopCount = 0;
       const sway =
-        node.state === "today" ? 0 : Math.round(Math.sin(index * 1.9) * SIGN_SWAY);
+        node.state === "today"
+          ? 0
+          : Math.round(Math.sin(index * 1.9) * SIGN_SWAY);
       return { x: CENTER_X + sway, offset };
     }
     const x = getStopX(node, stopCount);
@@ -330,7 +350,9 @@ export function layoutTrail(nodes: TrailNode[], mascotIndex: number) {
     return { x, offset };
   });
   const height = offset + PADDING_TOP;
-  const points = placed.map((item): Point => ({ x: item.x, y: height - item.offset }));
+  const points = placed.map(
+    (item): Point => ({ x: item.x, y: height - item.offset }),
+  );
   return { points, height };
 }
 
@@ -354,7 +376,11 @@ export function toPath(points: Point[]): string {
     .join(" ");
 }
 
-export function getPointOnPath(from: Point, to: Point, t: number): Point & { angle: number } {
+export function getPointOnPath(
+  from: Point,
+  to: Point,
+  t: number,
+): Point & { angle: number } {
   const [a, b] = getControls(from, to);
   const u = 1 - t;
   const at = (p0: number, p1: number, p2: number, p3: number) =>

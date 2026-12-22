@@ -29,7 +29,7 @@ export function PlanTrail({ plan, day }: Props) {
   return (
     <main className={styles.page}>
       <TrailHeader
-        title={`${day.day}일째 산책`}
+        title={`${day.day}일째`}
         description={`${plan.baseDays}일 플랜, ${formatDate(getArrivalDate(plan))} 도착`}
       />
       <div className={styles.notices}>
