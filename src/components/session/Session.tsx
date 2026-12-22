@@ -8,14 +8,12 @@ import { Dialog } from "@/components/ui/Dialog";
 import { Icon } from "@/components/ui/Icon";
 import { useStudyStore } from "@/components/study/StudyProvider";
 import type { MonsterKind } from "@/lib/monster";
-import { isGraded } from "@/lib/quiz";
 import { stopSpeaking } from "@/lib/speak";
 import type { Word } from "@/lib/words";
 import { ChoiceQuestion } from "./ChoiceQuestion";
 import { IntroCard } from "./IntroCard";
 import { Lookback } from "./Lookback";
 import { MatchQuestion } from "./MatchQuestion";
-import { SpellQuestion } from "./SpellQuestion";
 import type { useSession } from "./useSession";
 import styles from "./Session.module.css";
 
@@ -72,7 +70,7 @@ export function Session({
   const handleAnswer = (isCorrect: boolean) => {
     if (isCorrect) {
       solve();
-    } else if (battle && tomiHp <= 1 && isGraded(current)) {
+    } else if (battle && tomiHp <= 1 && current.kind === "choice") {
       battle.onDefeat(current.word);
     } else {
       fail();
@@ -151,16 +149,6 @@ export function Session({
             onWrong={() => setNote(current.word.id, true)}
             onNext={handleAnswer}
             onStopListening={stopListening}
-          />
-        )}
-        {current.kind === "spell" && (
-          <SpellQuestion
-            key={current.key}
-            question={current}
-            battle={battleStatus}
-            streak={session.streak}
-            onWrong={() => setNote(current.word.id, true)}
-            onNext={handleAnswer}
           />
         )}
       </div>

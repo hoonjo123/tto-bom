@@ -1,11 +1,5 @@
 import { useState } from "react";
-import {
-  isGraded,
-  removeWord,
-  replaceListening,
-  retry,
-  type Question,
-} from "@/lib/quiz";
+import { removeWord, replaceListening, retry, type Question } from "@/lib/quiz";
 import type { Word } from "@/lib/words";
 
 export function useSession(createQuestions: () => Question[]) {
@@ -31,7 +25,7 @@ export function useSession(createQuestions: () => Question[]) {
 
   const solve = () => {
     remember();
-    if (isGraded(current)) {
+    if (current.kind === "choice") {
       setStreak((count) => count + 1);
     }
     setQuestions((items) => items.slice(1));
@@ -40,7 +34,7 @@ export function useSession(createQuestions: () => Question[]) {
 
   const fail = () => {
     remember();
-    if (isGraded(current)) {
+    if (current.kind === "choice") {
       setMistakes((ids) => new Set(ids).add(current.word.id));
     }
     setMissCount((count) => count + 1);

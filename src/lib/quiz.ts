@@ -30,18 +30,13 @@ export type Question =
       sentence: Sentence | null;
       reason: string | null;
     }
-  | { kind: "spell"; key: string; word: Word; tiles: string[] }
   | { kind: "match"; key: string; words: Word[] };
 
 export type Choice = Extract<Question, { kind: "choice" }>;
 
-export type QuestionType = ChoiceType | "spell";
-
 const OPTION_COUNT = 4;
 const INTRO_SIZE = 3;
 const MATCH_SIZE = 5;
-const LETTER_TILE_LIMIT = 7;
-const PAIR_TILE_LIMIT = 14;
 
 let questionCount = 0;
 
@@ -159,49 +154,15 @@ function createForm(word: Word): Choice {
   };
 }
 
-export function getSpelling({ word }: Pick<Word, "word">): string {
-  return word.replace(/\s/g, "");
-}
-
-function getTileSize(length: number): number {
-  if (length <= LETTER_TILE_LIMIT) {
-    return 1;
-  }
-  return length <= PAIR_TILE_LIMIT ? 2 : 3;
-}
-
-function createSpell(word: Word): Question {
-  const letters = [...getSpelling(word)];
-  const pieces = chunk(letters, getTileSize(letters.length)).map((piece) =>
-    piece.join(""),
-  );
-  const mixed = shuffle(pieces);
-  const isSolved = mixed.join("") === letters.join("");
-  return {
-    kind: "spell",
-    key: createKey(),
-    word,
-    tiles: isSolved ? [...mixed.slice(1), mixed[0]] : mixed,
-  };
-}
-
-function createQuestion(word: Word, type: QuestionType): Question {
+function createQuestion(word: Word, type: ChoiceType): Choice {
   switch (type) {
     case "blank":
       return createBlank(word);
     case "form":
       return createForm(word);
-    case "spell":
-      return createSpell(word);
     default:
       return createWordChoice(word, type);
   }
-}
-
-export function isGraded(
-  question: Question,
-): question is Extract<Question, { kind: "choice" | "spell" }> {
-  return question.kind === "choice" || question.kind === "spell";
 }
 
 function getWordId(question: Question): number | null {
@@ -241,7 +202,7 @@ function createMatch(words: Word[]): Question[] {
 export function buildLesson(words: Word[], canListen: boolean): Question[] {
   const questions: Question[] = [];
 
-  const ask = (group: Word[], types: QuestionType[]) => {
+  const ask = (group: Word[], types: ChoiceType[]) => {
     questions.push(
       ...separate(
         group.flatMap((word) =>
@@ -266,16 +227,16 @@ export function buildLesson(words: Word[], canListen: boolean): Question[] {
   );
 
   ask(words, ["blank", canListen ? "listen" : "word"]);
-  ask(words, ["form", "spell"]);
+  ask(words, ["form", canListen ? "word" : "meaning"]);
   return questions;
 }
 
 export function buildReview(words: Word[], canListen: boolean): Question[] {
-  const types: QuestionType[] = [
+  const types: ChoiceType[] = [
     "form",
-    "spell",
+    "word",
     "blank",
-    canListen ? "listen" : "word",
+    canListen ? "listen" : "meaning",
   ];
   return shuffle(words).map((word, index) =>
     createQuestion(word, types[index % types.length]),
@@ -293,18 +254,9 @@ export function buildChat(word: Word): Choice {
 }
 
 export function retry(question: Question): Question {
-  switch (question.kind) {
-    case "choice":
-      return {
-        ...question,
-        key: createKey(),
-        options: shuffle(question.options),
-      };
-    case "spell":
-      return createSpell(question.word);
-    default:
-      return question;
-  }
+  return question.kind === "choice"
+    ? { ...question, key: createKey(), options: shuffle(question.options) }
+    : question;
 }
 
 export function removeWord(questions: Question[], wordId: number): Question[] {
