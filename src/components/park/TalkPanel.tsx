@@ -24,9 +24,9 @@ function getAsk({ type, word }: Choice): string {
     case "word":
       return `“${word.meaning}”, 영어로 뭐였지?`;
     case "blank":
-      return "이 문장 빈칸에 들어갈 말이 뭘까?";
+      return `“${word.meaning}”, 빈칸에 영어로 뭐라고 써야 해?`;
     case "form":
-      return "이 문장에는 어떤 형태가 맞을까?";
+      return `“${word.word}”, 빈칸에는 어떤 형태로 써야 해?`;
     default:
       return `“${word.word}”, 무슨 뜻이었지?`;
   }
@@ -118,12 +118,12 @@ export function TalkPanel({
       )}
       {!isOpen && (
         <>
-          <button className={styles.submit} onClick={() => setIsOpen(true)}>
-            떠올랐어!
-          </button>
           <p className={styles.note}>
-            보기를 보기 전에 먼저 머릿속으로 떠올려 보세요.
+            먼저 답을 생각해 보세요. 안 떠올라도 괜찮아요.
           </p>
+          <button className={styles.submit} onClick={() => setIsOpen(true)}>
+            보기 열기
+          </button>
         </>
       )}
       {isOpen && !isCorrect && (
