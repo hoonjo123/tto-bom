@@ -32,6 +32,9 @@ const RUN_SPEED = 5.6;
 const STROLL_SPEED = 1.45;
 const ERRAND_SPEED = 2.4;
 const ERRAND_SECONDS = 9;
+const BIKE_SPEED = 6.8;
+const BIKE_CRUISE = 3.4;
+const BIKE_TURN = 2.5;
 const WALK_STRIDE = 0.27;
 const RUN_STRIDE = 0.44;
 const JUMP_SPEED = 4.5;
@@ -176,6 +179,10 @@ export function createWalker(probe: GroundProbe, route: Ground[]) {
     lift: 0.34,
     rise: 0,
     climb: 0,
+    lean: 0,
+    steer: 0,
+    distance: 0,
+    isRiding: false,
     isJumping: false,
     hasTapped: false,
   };
@@ -238,13 +245,19 @@ export function createWalker(probe: GroundProbe, route: Ground[]) {
       errand = null;
       return {
         angle: Math.atan2(x, z),
-        speed: isRunning ? RUN_SPEED : amount * WALK_SPEED,
+        speed: state.isRiding
+          ? amount * BIKE_SPEED
+          : isRunning
+            ? RUN_SPEED
+            : amount * WALK_SPEED,
       };
     }
     if (errand) {
       return headTo(errand.spot, ERRAND_SPEED);
     }
-    return isAuto ? headTo(findRoute(), STROLL_SPEED) : null;
+    return isAuto
+      ? headTo(findRoute(), state.isRiding ? BIKE_CRUISE : STROLL_SPEED)
+      : null;
   };
 
   const walk = (input: WalkInput, delta: number) => {
@@ -282,6 +295,41 @@ export function createWalker(probe: GroundProbe, route: Ground[]) {
     state.z += Math.cos(angle) * pace;
     state.stride += pace / stride;
     state.turn = mixAngle(state.turn, angle, 1 - Math.exp(-delta * 8));
+  };
+
+  const ride = (input: WalkInput, delta: number) => {
+    const heading = getHeading(input);
+    const raw = heading ? heading.angle - state.turn : 0;
+    const gap = Math.atan2(Math.sin(raw), Math.cos(raw));
+    const isSharp = Math.abs(gap) > 1.9;
+    const goal = heading ? heading.speed * (isSharp ? 0.35 : 1) : 0;
+    state.speed = mix(
+      state.speed,
+      goal,
+      1 - Math.exp(-delta * (heading ? 1.7 : 1.1)),
+    );
+    const agility = Math.min(0.35 + state.speed * 0.4, 1);
+    const spin = Math.max(Math.min(gap * 3.4, BIKE_TURN), -BIKE_TURN) * agility;
+    state.turn += spin * delta;
+    const ease = 1 - Math.exp(-delta * 7);
+    state.steer = mix(state.steer, spin * 0.16, ease);
+    state.lean = mix(state.lean, -spin * state.speed * 0.021, ease);
+    const step = state.speed * delta;
+    const dodge = DODGES.find((angle) =>
+      isOpen(
+        state.x + Math.sin(state.turn + angle) * (step + 0.06),
+        state.z + Math.cos(state.turn + angle) * (step + 0.06),
+      ),
+    );
+    if (dodge === undefined) {
+      state.speed *= Math.exp(-delta * 14);
+      return;
+    }
+    const pace = step * Math.cos(dodge * 0.8);
+    state.turn += dodge * delta * 4;
+    state.x += Math.sin(state.turn + dodge) * pace;
+    state.z += Math.cos(state.turn + dodge) * pace;
+    state.distance += pace;
   };
 
   const jump = (delta: number) => {
@@ -398,9 +446,35 @@ export function createWalker(probe: GroundProbe, route: Ground[]) {
         state.turn = mixAngle(state.turn, turn, ease);
         return;
       }
-      walk(input, delta);
+      if (state.isRiding) {
+        ride(input, delta);
+      } else {
+        walk(input, delta);
+      }
       jump(delta);
       runErrand(delta);
+    },
+    setRiding(isRiding: boolean) {
+      state.isRiding = isRiding;
+      state.lean = 0;
+      state.steer = 0;
+      if (!isRiding) {
+        state.speed = Math.min(state.speed, WALK_SPEED);
+      }
+    },
+    findLanding(from: Ground): Ground {
+      for (let reach = 0; reach < 60; reach += 0.8) {
+        const count = Math.max(Math.round(reach * 5), 1);
+        for (let step = 0; step < count; step += 1) {
+          const angle = (step / count) * Math.PI * 2;
+          const x = from.x + Math.sin(angle) * reach;
+          const z = from.z + Math.cos(angle) * reach;
+          if (isOpen(x, z)) {
+            return { x, z };
+          }
+        }
+      }
+      return start;
     },
     getHeight(): number {
       const { x, z } = state;

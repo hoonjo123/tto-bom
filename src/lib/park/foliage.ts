@@ -1,3 +1,4 @@
+import { splitIntoChunks, type Chunk } from "./chunks";
 import {
   BOUNDS,
   BRIDGE,
@@ -17,6 +18,9 @@ import { createRandom, cross, normalize, type Vec3 } from "./math";
 import { MeshBuilder, hex, shade, type MeshData } from "./mesh";
 
 const VERTEX_FLOATS = 8;
+const CARD_INDICES = 6;
+const TREE_CHUNK = 9;
+const MEADOW_CHUNK = 8;
 const CELL = {
   cherry: 0,
   cherryShade: 1,
@@ -438,7 +442,8 @@ function addMeadow(
 export function createFoliage(probe: GroundProbe): {
   foliage: FoliageData;
   trunks: MeshData;
-  reflectedCount: number;
+  trees: Chunk[];
+  meadow: Chunk[];
 } {
   const random = createRandom(27);
   const foliage = new FoliageBuilder();
@@ -471,7 +476,30 @@ export function createFoliage(probe: GroundProbe): {
   );
   addHedges(foliage, random);
   addPlazaBeds(foliage, trunks, random);
-  const reflectedCount = foliage.data.indices.length;
+  const treeCount = foliage.data.indices.length;
   addMeadow(foliage, probe, random);
-  return { foliage: foliage.data, trunks: trunks.data, reflectedCount };
+
+  const { vertices, tints, indices } = foliage.data;
+  const split = (part: number[], size: number) =>
+    splitIntoChunks(
+      { values: vertices, stride: VERTEX_FLOATS },
+      part,
+      size,
+      CARD_INDICES,
+    );
+  const trees = split(indices.slice(0, treeCount), TREE_CHUNK);
+  const meadow = split(indices.slice(treeCount), MEADOW_CHUNK);
+  return {
+    foliage: {
+      vertices,
+      tints,
+      indices: [...trees.indices, ...meadow.indices],
+    },
+    trunks: trunks.data,
+    trees: trees.chunks,
+    meadow: meadow.chunks.map((chunk) => ({
+      ...chunk,
+      first: chunk.first + treeCount,
+    })),
+  };
 }

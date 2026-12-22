@@ -21,6 +21,7 @@ export type Shot = {
   haste: number;
   patience?: number;
   wide?: number;
+  isFree?: boolean;
 };
 
 type IsBlocked = (x: number, z: number) => boolean;
@@ -78,7 +79,8 @@ export function createCameraman(
       }
       zooming = Math.max(zooming - delta, 0);
       const wide = zoom === ZOOMS.far ? (shot.wide ?? 1) : 1;
-      const room = getRoom(shot.distance * zoom.scale * wide);
+      const wanted = shot.distance * zoom.scale * wide;
+      const room = shot.isFree ? wanted : getRoom(wanted);
       view.distance = mix(
         view.distance,
         room,

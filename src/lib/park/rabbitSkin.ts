@@ -1,4 +1,4 @@
-import type { Vec3 } from "./math";
+import { clamp, mix, type Vec3 } from "./math";
 import { hex, MeshBuilder, shade, type Color, type MeshData } from "./mesh";
 import { RABBIT_PARTS, type RabbitPart } from "./rabbit";
 
@@ -154,12 +154,17 @@ function addShirt(mesh: MeshBuilder, color: Color) {
 function createBody(look: RabbitLook, detail: number): MeshData {
   const mesh = new MeshBuilder(detail);
   const fur = hex(look.fur);
+  mesh.paint(fur).at([0, 0.43, 0], () =>
+    mesh.blob([0.31, 0.32, 0.28], {
+      segments: 24,
+      rings: 16,
+      furAt: (_x, y) => 0.5 * clamp((0.75 - y) * 4, 0, 1),
+    }),
+  );
   mesh
     .paint(fur)
-    .at([0, 0.43, 0], () =>
-      mesh.blob([0.31, 0.32, 0.28], { segments: 24, rings: 16 }),
-    );
-  mesh.at([0, 0.22, -0.28], () => mesh.blob([0.09, 0.09, 0.09]));
+    .furry(1)
+    .at([0, 0.22, -0.28], () => mesh.blob([0.09, 0.09, 0.09]));
   if (look.dress) {
     addDress(mesh, hex(look.dress));
   }
@@ -278,6 +283,16 @@ function addHat(mesh: MeshBuilder, color: Color) {
   );
 }
 
+function getFaceFur(x: number, y: number, z: number): number {
+  if (z < 0) {
+    return 1;
+  }
+  const toEye = Math.hypot((Math.abs(x) - 0.46) * 1.1, y + 0.02);
+  const toMouth = Math.hypot(x * 0.9, y + 0.3);
+  const bare = Math.min(toEye - 0.17, toMouth - 0.3);
+  return mix(1, clamp(bare * 2.6, 0.06, 0.8), clamp(z * 2.5, 0, 1));
+}
+
 function createHead(look: RabbitLook, detail: number): MeshData {
   const mesh = new MeshBuilder(detail);
   const fur = hex(look.fur);
@@ -295,11 +310,14 @@ function createHead(look: RabbitLook, detail: number): MeshData {
       rings: 30,
       square: 0.93,
       colorAt: cheekAt,
+      furAt: getFaceFur,
     }),
   );
-  mesh.at([0, 0.215, 0.335], () =>
-    mesh.blob([0.11, 0.07, 0.065], { segments: 18, rings: 12 }),
-  );
+  mesh
+    .furry(0.12)
+    .at([0, 0.215, 0.335], () =>
+      mesh.blob([0.11, 0.07, 0.065], { segments: 18, rings: 12 }),
+    );
   [-1, 1].forEach((side) => {
     if (look.isSmiling) {
       addSmilingEye(mesh, side);
@@ -339,40 +357,90 @@ function createHead(look: RabbitLook, detail: number): MeshData {
   return mesh.data;
 }
 
-function createUpEar(fur: Color, detail: number): MeshData {
-  const mesh = new MeshBuilder(detail);
-  mesh
-    .paint(fur)
-    .at([0, 0.25, 0], () =>
-      mesh.blob([0.135, 0.31, 0.075], { segments: 18, rings: 14 }),
-    );
-  mesh
-    .paint(PINK)
-    .at([0, 0.25, 0.045], () =>
-      mesh.blob([0.078, 0.225, 0.042], { segments: 14, rings: 12 }),
-    );
-  return mesh.data;
+type EarShape = "up" | "folded";
+
+const EARS: Record<
+  EarShape,
+  {
+    length: number;
+    width: number;
+    twist: number;
+    bendAt: (t: number) => number;
+  }
+> = {
+  up: {
+    length: 0.62,
+    width: 0.132,
+    twist: 0.2,
+    bendAt: (t) => 0.1 - t * 0.34,
+  },
+  folded: {
+    length: 0.66,
+    width: 0.142,
+    twist: 0.72,
+    bendAt: (t) => {
+      const fold = clamp((t - 0.36) / 0.3, 0, 1);
+      return 0.02 + fold * fold * (3 - 2 * fold) * 2.62;
+    },
+  },
+};
+
+function getEarWidth(t: number): number {
+  return t < 0.55
+    ? mix(0.6, 1, Math.sin((t / 0.55) * (Math.PI / 2)))
+    : Math.sqrt(Math.max(1 - ((t - 0.55) / 0.45) ** 2.3, 0.0016));
 }
 
-function createFoldedEar(fur: Color, detail: number): MeshData {
-  const mesh = new MeshBuilder(detail);
-  mesh
-    .paint(fur)
-    .at([0, 0.15, 0], () =>
-      mesh.blob([0.125, 0.21, 0.075], { segments: 18, rings: 12 }),
+function createEar(shape: EarShape, fur: Color, detail: number): MeshData {
+  const mesh = new MeshBuilder();
+  const rowCount = Math.round(mix(12, 30, detail));
+  const columnCount = Math.round(mix(12, 28, detail));
+  const { length, width, twist, bendAt } = EARS[shape];
+  const point = { front: 0, up: -0.05 };
+  const getAngle = (column: number) =>
+    -Math.PI / 2 - (column / columnCount) * Math.PI * 2;
+  const rows = Array.from({ length: rowCount + 1 }, (_, row) => {
+    const t = row / rowCount;
+    const bend = bendAt(t);
+    point.front += (Math.sin(bend) * length) / rowCount;
+    point.up += (Math.cos(bend) * length) / rowCount;
+    const half = width * getEarWidth(t);
+    const depth = 0.052 * Math.sqrt(getEarWidth(t));
+    return Array.from({ length: columnCount + 1 }, (_unused, column): Vec3 => {
+      const side = Math.cos(getAngle(column));
+      const front = Math.sin(getAngle(column));
+      const thickness =
+        front > 0
+          ? depth * front * (1.5 * Math.abs(side) - 0.2)
+          : depth * front;
+      return [
+        side * half,
+        point.up - Math.sin(bend) * thickness,
+        point.front + Math.cos(bend) * thickness,
+      ];
+    });
+  });
+  const isInside = (row: number, column: number) => {
+    const t = row / rowCount;
+    const front = Math.sin(getAngle(column));
+    const side = Math.abs(Math.cos(getAngle(column)));
+    return (
+      clamp(front * 6, 0, 1) *
+      clamp((0.74 - side) * 5, 0, 1) *
+      clamp((t - 0.03) * 9, 0, 1) *
+      clamp((0.93 - t) * 9, 0, 1)
     );
-  mesh
-    .paint(PINK)
-    .at([0, 0.13, 0.045], () =>
-      mesh.blob([0.072, 0.15, 0.042], { segments: 14, rings: 10 }),
-    );
-  mesh
-    .paint(fur)
-    .at(
-      [0.13, 0.29, 0.03],
-      () => mesh.blob([0.2, 0.105, 0.1], { segments: 18, rings: 12 }),
-      { z: -0.5 },
-    );
+  };
+  mesh.paint(fur).at(
+    [0, 0, 0],
+    () =>
+      mesh.surface(
+        rows,
+        (row, column) => blend(fur, PINK, isInside(row, column)),
+        (row, column) => 0.5 * (1 - isInside(row, column) * 0.85),
+      ),
+    { y: twist },
+  );
   return mesh.data;
 }
 
@@ -383,6 +451,7 @@ function createArm(sleeve: Color, fur: Color, detail: number): MeshData {
       segments: 16,
       rings: 12,
       colorAt: (_x, y) => (y > -0.35 ? sleeve : fur),
+      furAt: (_x, y) => (y > -0.35 && sleeve !== fur ? 0 : 0.5),
     }),
   );
   return mesh.data;
@@ -392,6 +461,7 @@ function createLeg(fur: Color, detail: number): MeshData {
   const mesh = new MeshBuilder(detail);
   mesh
     .paint(fur)
+    .furry(0.45)
     .at([0, -0.07, 0], () =>
       mesh.blob([0.115, 0.17, 0.12], { segments: 16, rings: 10 }),
     );
@@ -416,12 +486,12 @@ export function createRabbitSkin(look: RabbitLook, detail = 1): SkinData {
   const sleeve = look.shirt ?? look.dress;
   const arm = createArm(sleeve ? hex(sleeve) : fur, fur, detail);
   const leg = createLeg(fur, detail);
-  const foldedEar = createFoldedEar(fur, detail);
-  const upEar = createUpEar(fur, detail);
+  const foldedEar = createEar("folded", fur, detail);
+  const upEar = createEar("up", fur, detail);
   const parts: Record<RabbitPart, MeshData> = {
     body: createBody(look, detail),
     head: createHead(look, detail),
-    rightEar: look.ears === "folded" ? flip(foldedEar) : upEar,
+    rightEar: flip(look.ears === "folded" ? foldedEar : upEar),
     leftEar: look.ears === "up" ? upEar : foldedEar,
     leftArm: arm,
     rightArm: arm,
@@ -432,15 +502,17 @@ export function createRabbitSkin(look: RabbitLook, detail = 1): SkinData {
     positions: [],
     normals: [],
     colors: [],
+    furs: [],
     indices: [],
     bones: [],
   };
   RABBIT_PARTS.forEach((part, bone) => {
-    const { positions, normals, colors, indices } = parts[part];
+    const { positions, normals, colors, furs, indices } = parts[part];
     const first = skin.bones.length;
     positions.forEach((value) => skin.positions.push(value));
     normals.forEach((value) => skin.normals.push(value));
     colors.forEach((value) => skin.colors.push(value));
+    furs.forEach((value) => skin.furs.push(value));
     indices.forEach((index) => skin.indices.push(index + first));
     for (let index = 0; index < positions.length / 3; index += 1) {
       skin.bones.push(bone);

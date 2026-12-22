@@ -40,6 +40,13 @@
   animation: appear 260ms ease-out;
 }
 
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.ride,
 .jump {
   display: flex;
   align-items: center;
@@ -50,6 +57,18 @@
   border-radius: 50%;
   background: var(--surface);
   color: var(--ink);
+}
+
+.ride {
+  width: 56px;
+  height: 56px;
+}
+
+.ride[aria-pressed="true"] {
+  background: var(--blue);
+}
+
+.jump {
   touch-action: none;
 }
 

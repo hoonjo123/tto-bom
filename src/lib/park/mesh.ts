@@ -20,6 +20,7 @@ export type MeshData = {
   positions: number[];
   normals: number[];
   colors: number[];
+  furs: number[];
   indices: number[];
 };
 
@@ -41,6 +42,7 @@ export class MeshBuilder {
     positions: [],
     normals: [],
     colors: [],
+    furs: [],
     indices: [],
   };
 
@@ -49,10 +51,17 @@ export class MeshBuilder {
   private matrix: Mat4 = identity();
   private color: Color = [255, 255, 255];
   private glow = 0;
+  private fur = 0;
 
   paint(color: Color | string, glow = 0): this {
     this.color = typeof color === "string" ? hex(color) : color;
     this.glow = glow;
+    this.fur = 0;
+    return this;
+  }
+
+  furry(length: number): this {
+    this.fur = length;
     return this;
   }
 
@@ -81,9 +90,14 @@ export class MeshBuilder {
     return Math.max(Math.round(count * this.detail), Math.min(count, least));
   }
 
-  private vertex([x, y, z]: Vec3, normal: Vec3, color = this.color): number {
+  private vertex(
+    [x, y, z]: Vec3,
+    normal: Vec3,
+    color = this.color,
+    fur = this.fur,
+  ): number {
     const m = this.matrix;
-    const { positions, normals, colors } = this.data;
+    const { positions, normals, colors, furs } = this.data;
     positions.push(
       m[0] * x + m[4] * y + m[8] * z + m[12],
       m[1] * x + m[5] * y + m[9] * z + m[13],
@@ -97,6 +111,7 @@ export class MeshBuilder {
       ]),
     );
     colors.push(color[0], color[1], color[2], this.glow * 255);
+    furs.push(fur);
     return positions.length / 3 - 1;
   }
 
@@ -128,7 +143,11 @@ export class MeshBuilder {
     return this;
   }
 
-  surface(rows: Vec3[][]): this {
+  surface(
+    rows: Vec3[][],
+    colorAt?: (row: number, column: number) => Color,
+    furAt?: (row: number, column: number) => number,
+  ): this {
     const last = rows.length - 1;
     const ids = rows.map((row, r) =>
       row.map((point, c) => {
@@ -138,7 +157,12 @@ export class MeshBuilder {
         const high = rows[Math.min(r + 1, last)][c];
         const along = subtract(right, left);
         const up = subtract(high, low);
-        return this.vertex(point, normalize(cross(along, up)));
+        return this.vertex(
+          point,
+          normalize(cross(along, up)),
+          colorAt?.(r, c),
+          furAt?.(r, c),
+        );
       }),
     );
     for (let r = 0; r < last; r += 1) {
@@ -213,11 +237,13 @@ export class MeshBuilder {
       rings: ringCount = 10,
       square = 1,
       colorAt,
+      furAt,
     }: {
       segments?: number;
       rings?: number;
       square?: number;
       colorAt?: (x: number, y: number, z: number) => Color;
+      furAt?: (x: number, y: number, z: number) => number;
     } = {},
   ): this {
     const segments = this.refine(segmentCount, 8);
@@ -242,6 +268,7 @@ export class MeshBuilder {
             power(nz, bend) / rz,
           ]),
           colorAt?.(x, y, z),
+          furAt?.(x, y, z),
         );
       });
     });

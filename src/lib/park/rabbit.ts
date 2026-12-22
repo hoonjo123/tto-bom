@@ -42,6 +42,9 @@ export type RabbitMotion = {
   nod?: number;
   rush?: number;
   air?: number;
+  tilt?: number;
+  pedal?: number;
+  pedaling?: number;
   left?: ArmPose;
   right?: ArmPose;
 };
@@ -62,6 +65,9 @@ export function poseRabbit({
   nod = 0,
   rush = 0,
   air = 0,
+  tilt = 0,
+  pedal = 0,
+  pedaling = 0,
   left = {},
   right = {},
 }: RabbitMotion): Float32Array {
@@ -74,7 +80,9 @@ export function poseRabbit({
     scaling(scale, scale, scale),
     translation(0, bounce + (sitting * lift) / scale, 0),
     rotationZ(Math.sin(stride) * 0.035 * speed + lean),
-    rotationX(0.05 * speed + 0.17 * rush - 0.08 * air),
+    translation(0, tilt * 0.3, 0),
+    rotationX(0.05 * speed + 0.17 * rush - 0.08 * air + tilt),
+    translation(0, -tilt * 0.3, 0),
   );
   const body = compose(root, translation(0, breath, 0));
   const head = compose(
@@ -108,7 +116,12 @@ export function poseRabbit({
     compose(
       root,
       translation(side * 0.155, 0.245, sitting * 0.1),
-      rotationX(swing * side * 0.85 - sitting * 1.35 - air * 0.55),
+      rotationX(
+        swing * side * 0.85 -
+          sitting * 1.35 -
+          air * 0.55 -
+          pedaling * (0.72 + Math.sin(pedal + side * (Math.PI / 2)) * 0.42),
+      ),
     );
   const parts: Record<RabbitPart, Mat4> = {
     body,

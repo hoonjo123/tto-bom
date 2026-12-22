@@ -5,6 +5,7 @@ import {
   placeBalloon,
   placeRope,
 } from "./balloon";
+import { createBike, type Ride } from "./bike";
 import { createBoat, MOORING } from "./boat";
 import { createCallers, type Talker } from "./callers";
 import { createCameraman, type Shot } from "./camera";
@@ -23,6 +24,7 @@ import {
   placeBoat,
   placeDucks,
 } from "./floaters";
+import { createFlight, placeFeathers } from "./flight";
 import { createGift } from "./gift";
 import { DOCK, PLAZA, toGround } from "./layout";
 import { clamp, mix, translation, type Vec3 } from "./math";
@@ -32,15 +34,12 @@ import {
   type Palette,
   type TimeOfDay,
 } from "./palettes";
+import { createQualityTuner } from "./quality";
 import { poseRabbit, type RabbitMotion } from "./rabbit";
 import { createRenderer, type Scene } from "./renderer";
 import { createRoute, createWalker, isInCafe } from "./walker";
 import { createWish } from "./wish";
 
-const MAX_PIXEL_RATIO = 2;
-const MIN_SCALE = 0.5;
-const SLOW_FRAME = 1 / 38;
-const CHECK_FRAMES = 45;
 const TIME_BLEND_SECONDS = 1.8;
 const RUN_DELAY = 0.8;
 const PLAYER_BOAT = 2;
@@ -54,7 +53,8 @@ export type ParkMode =
   | "boating"
   | "wishing"
   | "talking"
-  | "ballooning";
+  | "ballooning"
+  | "flying";
 
 export type ParkSpot =
   | "talk"
@@ -70,11 +70,20 @@ export type ParkStatus = {
   talker: Talker | null;
   isAuto: boolean;
   isRunning: boolean;
+  isRiding: boolean;
   isReturning: boolean;
   height: number;
 };
 
-export type ParkSound = "jump" | "coin" | "splash" | "cup" | "lift" | "carrot";
+export type ParkSound =
+  | "jump"
+  | "coin"
+  | "splash"
+  | "cup"
+  | "lift"
+  | "carrot"
+  | "bell"
+  | "wings";
 
 export type CallerMark = {
   id: number;
@@ -92,6 +101,7 @@ const START_STATUS: ParkStatus = {
   talker: null,
   isAuto: false,
   isRunning: false,
+  isRiding: false,
   isReturning: false,
   height: 0,
 };
@@ -111,9 +121,11 @@ export async function createPark(
   canvas: HTMLCanvasElement,
   { assetPath, onStatus, onSound, onLost }: ParkOptions,
 ) {
+  const quality = createQualityTuner();
   const gl = canvas.getContext("webgl2", {
     alpha: false,
-    antialias: true,
+    antialias: quality.isSmoothEdged(),
+    stencil: true,
     powerPreference: "high-performance",
   });
   if (!gl) {
@@ -127,6 +139,8 @@ export async function createPark(
   const wish = createWish();
   const callers = createCallers();
   const gift = createGift();
+  const bike = createBike();
+  const flight = createFlight(route);
   const getFamily = createFamily(route);
   const camera = createCameraman(walker.state, isInCafe);
 
@@ -135,7 +149,6 @@ export async function createPark(
   const coffee = { drink: "latte" as Drink, seconds: 0 };
   const status: ParkStatus = { ...START_STATUS };
   const paint = { from: PALETTES.day, to: PALETTES.day, t: 1 };
-  const frames = { count: 0, total: 0, scale: 1 };
   let family: FamilyScene = getFamily(
     0,
     walker.state,
@@ -169,27 +182,16 @@ export async function createPark(
         );
 
   const resize = () => {
-    const ratio =
-      Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO) * frames.scale;
+    const ratio = quality.getPixelRatio(
+      canvas.clientWidth,
+      canvas.clientHeight,
+    );
     const width = Math.max(Math.round(canvas.clientWidth * ratio), 1);
     const height = Math.max(Math.round(canvas.clientHeight * ratio), 1);
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
       canvas.height = height;
     }
-  };
-
-  const tuneScale = (delta: number) => {
-    frames.count += 1;
-    frames.total += delta;
-    if (frames.count < CHECK_FRAMES) {
-      return;
-    }
-    if (frames.total / frames.count > SLOW_FRAME) {
-      frames.scale = Math.max(frames.scale * 0.84, MIN_SCALE);
-    }
-    frames.count = 0;
-    frames.total = 0;
   };
 
   const standUp = () => {
@@ -225,7 +227,8 @@ export async function createPark(
       strength > 0.82 && stick.y > (status.isRunning ? 0.2 : 0.6);
     stick.push = isPushing ? stick.push + delta : 0;
     changeStatus({
-      isRunning: status.mode === "walking" && stick.push > RUN_DELAY,
+      isRunning:
+        status.mode === "walking" && !status.isRiding && stick.push > RUN_DELAY,
     });
   };
 
@@ -269,6 +272,9 @@ export async function createPark(
 
   const getHero = (): Vec3 => {
     const { state } = walker;
+    if (status.mode === "flying") {
+      return [flight.state.x, flight.state.height, flight.state.z];
+    }
     const ground: Vec3 = [state.x, walker.getHeight(), state.z];
     if (balloon.state.boarding > 0) {
       return hopTo(
@@ -335,6 +341,19 @@ export async function createPark(
           haste: 2.2,
           patience: 10,
         };
+      case "flying":
+        return {
+          turn:
+            flight.state.speed > 0.6 && stick.y > -0.35
+              ? flight.state.turn
+              : null,
+          distance: 7.4,
+          pitch: 0.24,
+          haste: 1,
+          patience: 3,
+          wide: 1.3,
+          isFree: true,
+        };
       case "wishing":
         return {
           turn: state.turn + 0.26,
@@ -345,15 +364,15 @@ export async function createPark(
       default:
         return {
           turn: walker.getPace() > 0.1 && stick.y >= -0.35 ? state.turn : null,
-          distance: status.isRunning ? 6.5 : 5.6,
+          distance: status.isRunning || status.isRiding ? 6.5 : 5.6,
           pitch: 0.2,
-          haste: status.isRunning ? 1.7 : 1.1,
+          haste: status.isRunning || status.isRiding ? 1.7 : 1.1,
         };
     }
   };
 
   const stepWalker = (delta: number) => {
-    if (status.mode === "boating" || status.mode === "ballooning") {
+    if (["boating", "ballooning", "flying"].includes(status.mode)) {
       return;
     }
     const isStill = status.mode === "wishing" || status.mode === "talking";
@@ -394,7 +413,38 @@ export async function createPark(
         mix(state.z, z, 0.5),
       ];
     }
+    if (status.mode === "flying") {
+      return [flight.state.x, flight.state.height, flight.state.z];
+    }
     return [state.x, walker.getHeight() + state.rise * 0.35, state.z];
+  };
+
+  const stepFlight = (delta: number) => {
+    const isFlying = status.mode === "flying";
+    const event = flight.update(
+      isFlying ? getDirection() : { x: 0, z: 0, isAuto: false },
+      isFlying ? walker.getHeight() : 0,
+      delta,
+    );
+    if (!isFlying) {
+      return;
+    }
+    const { x, z, turn, height } = flight.state;
+    walker.place({ x, z }, turn);
+    changeStatus({ height: Math.round(height) });
+    if (event === "landed") {
+      changeStatus({
+        mode: "walking",
+        isAuto: false,
+        isReturning: false,
+        height: 0,
+      });
+    }
+  };
+
+  const getOff = () => {
+    walker.setRiding(false);
+    changeStatus({ isRiding: false });
   };
 
   const step = (delta: number) => {
@@ -410,6 +460,8 @@ export async function createPark(
     }
     checkRunning(delta);
     stepWalker(delta);
+    stepFlight(delta);
+    bike.update(status.isRiding, delta);
 
     const isBoating = status.mode === "boating";
     if (isBoating && Math.hypot(stick.x, stick.y) > 0.12) {
@@ -473,6 +525,19 @@ export async function createPark(
     );
   };
 
+  const getRide = (): Ride => {
+    const { state } = walker;
+    return {
+      x: state.x,
+      z: state.z,
+      turn: state.turn,
+      height: walker.getHeight() + state.rise,
+      lean: state.lean,
+      steer: state.steer,
+      distance: state.distance,
+    };
+  };
+
   const getHeroMotion = (): RabbitMotion => {
     const { state } = walker;
     const { boarding } = boat.state;
@@ -486,6 +551,22 @@ export async function createPark(
         speed: balloon.state.pace,
         left: { front: 0.3 },
         right: { front: 0.3 },
+      };
+    }
+    if (status.mode === "flying") {
+      const { turn, bank, climb } = flight.state;
+      const tilt = flight.getTilt();
+      const wave = Math.sin(time * 2.1) * 0.06;
+      return {
+        time,
+        position: getHero(),
+        turn,
+        lean: bank,
+        tilt,
+        air: 0.35 + wave,
+        nod: -tilt * 0.75 - clamp(climb * 0.03, -0.15, 0.2),
+        left: { up: 0.42 + wave },
+        right: { up: 0.42 - wave },
       };
     }
     const air = clamp(state.rise * 2.2, 0, 1);
@@ -514,6 +595,9 @@ export async function createPark(
       sitting: isAboard ? boarding : state.sitting,
       lift: isAboard ? 0 : state.lift,
       ...pose,
+      ...(bike.getShown() > 0 && !isAboard && !gift.isActive()
+        ? bike.getMotion(getRide())
+        : {}),
     };
   };
 
@@ -551,18 +635,21 @@ export async function createPark(
       balloon.state.boarding === 0 &&
       walker.state.sitting < 0.5;
     const base = getBase();
-    const isHigh = balloon.state.height > 5;
+    const isFlying = status.mode === "flying";
+    const altitude = isFlying ? flight.state.height : balloon.state.height;
+    const isHigh = altitude > 5;
+    const bones = poseRabbit(motion);
     return {
       ...camera.getShot(),
       time,
       palette: getPalette(),
       rush: walker.getRush(),
-      height: balloon.state.height,
+      height: isFlying && !isHigh ? 0 : altitude,
       sightline: [
         motion.position[0],
         motion.position[1] + 0.9,
         motion.position[2],
-        isOnLand ? 1.15 : 0,
+        isOnLand && !isFlying ? 1.15 : 0,
       ],
       hero: {
         at: isOnLand
@@ -578,7 +665,7 @@ export async function createPark(
         {
           look: "tomi",
           at: motion.position,
-          bones: poseRabbit(motion),
+          bones,
         },
         ...family.residents.map(({ look, motion: resident }) => ({
           look,
@@ -599,8 +686,15 @@ export async function createPark(
         { name: "balloon", model: translation(...family.balloon) },
         ...(coin ? [{ name: "coin" as const, model: coin }] : []),
         ...(carrot ? [{ name: "carrot" as const, model: carrot }] : []),
+        ...bike.getProps(getRide()),
         ...(cup ? [{ name: coffee.drink, model: cup }] : []),
       ],
+      feathers: placeFeathers(
+        bones.slice(0, 16),
+        flight.state.open,
+        flight.state.beat,
+        flight.getStrength(),
+      ),
       sprites: {
         shadows: family.residents
           .filter(({ isWalking }) => isWalking)
@@ -610,13 +704,16 @@ export async function createPark(
         hearts: [...family.hearts, ...getThanks()],
         bubbles: [...family.bubbles, ...wish.getSplash()],
         steam: cup ? getSteam(cup, coffee.seconds) : [],
-        sparkles: wish.getSparkles(),
+        sparkles: [
+          ...wish.getSparkles(),
+          ...flight.getSparkles(time, motion.position),
+        ],
       },
     };
   };
 
   const draw = () => {
-    renderer.render(getScene());
+    renderer.render(getScene(), quality.get());
     onMarks?.(getMarks());
   };
 
@@ -625,7 +722,7 @@ export async function createPark(
     const gap = (now - previous) / 1000;
     previous = now;
     if (gap > 0 && gap < 0.5) {
-      tuneScale(gap);
+      quality.watch(gap);
     }
     resize();
     step(clamp(gap, 0, 0.05));
@@ -679,10 +776,46 @@ export async function createPark(
       camera.settle();
       changeStatus({
         isAuto,
-        isReturning: status.mode === "ballooning" && status.isReturning,
+        isReturning:
+          ["ballooning", "flying"].includes(status.mode) && status.isReturning,
       });
     },
+    setLift(lift: number) {
+      flight.state.lift = status.mode === "flying" ? lift : 0;
+    },
+    setRiding(isRiding: boolean) {
+      if (status.mode !== "walking") {
+        return;
+      }
+      walker.setRiding(isRiding);
+      camera.settle();
+      changeStatus({ isRiding });
+      if (isRiding) {
+        onSound("bell");
+      }
+    },
+    takeOff() {
+      if (status.mode !== "walking") {
+        return;
+      }
+      getOff();
+      const { state } = walker;
+      flight.start(state, state.turn, walker.getHeight() + state.rise);
+      state.rise = 0;
+      state.climb = 0;
+      camera.settle();
+      onSound("wings");
+      changeStatus({ mode: "flying", isAuto: false, isReturning: false });
+    },
+    touchDown() {
+      flight.land(walker.findLanding(flight.state));
+      changeStatus({ isReturning: true, isAuto: false });
+    },
     setJumping(isJumping: boolean) {
+      if (status.mode === "flying") {
+        flight.state.lift = isJumping ? 1 : 0;
+        return;
+      }
       if (isJumping && walker.state.seat) {
         standUp();
       }
@@ -693,6 +826,7 @@ export async function createPark(
     sit() {
       const bench = walker.getNearBench();
       if (bench) {
+        getOff();
         walker.sit(bench);
         camera.settle();
         changeStatus({ mode: "sitting", isAuto: false });
@@ -700,6 +834,7 @@ export async function createPark(
     },
     standUp,
     orderCoffee(drink: Drink) {
+      getOff();
       coffee.drink = drink;
       walker.goToCafe();
       camera.settle();
@@ -758,6 +893,7 @@ export async function createPark(
       changeStatus({ mode: "walking", talker: null, isAuto: talk.wasAuto });
     },
     makeWish() {
+      getOff();
       const center = toGround(PLAZA.at);
       const { state } = walker;
       walker.place(state, Math.atan2(center.x - state.x, center.z - state.z));
@@ -766,6 +902,7 @@ export async function createPark(
       changeStatus({ mode: "wishing", isAuto: false });
     },
     boardBoat() {
+      getOff();
       walker.place({ x: DOCK.x, z: DOCK.to - 0.6 }, 0);
       Object.assign(boat.state, MOORING);
       boat.board();
@@ -773,6 +910,7 @@ export async function createPark(
       changeStatus({ mode: "boating", isAuto: false });
     },
     boardBalloon() {
+      getOff();
       balloon.board(walker.state);
       liftedAt = time;
       camera.settle();

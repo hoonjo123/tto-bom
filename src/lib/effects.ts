@@ -47,6 +47,35 @@ function playNotes(notes: Note[], partials: typeof BELL_PARTIALS) {
   });
 }
 
+function playRustle(seconds: number, volume: number) {
+  const context = effectSwitch.getIsOn() ? openAudioContext() : null;
+  if (!context) {
+    return;
+  }
+  const length = Math.round(context.sampleRate * seconds);
+  const buffer = context.createBuffer(1, length, context.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let index = 0; index < length; index += 1) {
+    data[index] = Math.random() * 2 - 1;
+  }
+  const source = context.createBufferSource();
+  const filter = context.createBiquadFilter();
+  const gain = context.createGain();
+  const startAt = context.currentTime + 0.01;
+  const endAt = startAt + seconds;
+  source.buffer = buffer;
+  filter.type = "bandpass";
+  filter.Q.value = 0.8;
+  filter.frequency.setValueAtTime(900, startAt);
+  filter.frequency.exponentialRampToValueAtTime(5200, startAt + seconds * 0.45);
+  filter.frequency.exponentialRampToValueAtTime(2200, endAt);
+  gain.gain.setValueAtTime(0.0001, startAt);
+  gain.gain.exponentialRampToValueAtTime(volume, startAt + seconds * 0.35);
+  gain.gain.exponentialRampToValueAtTime(0.0001, endAt);
+  source.connect(filter).connect(gain).connect(context.destination);
+  source.start(startAt);
+}
+
 export function playCorrectSound(streak: number) {
   const step = Math.min(streak, STREAK_SEMITONES.length) - 1;
   const pitch = 2 ** (STREAK_SEMITONES[Math.max(step, 0)] / 12);
@@ -148,6 +177,34 @@ export function playCupSound() {
       { frequency: 2793.83, at: 0.09, seconds: 0.35, volume: 0.04 },
     ],
     BELL_PARTIALS,
+  );
+}
+
+export function playBellSound() {
+  playNotes(
+    [0, 0.09, 0.18, 0.42, 0.51, 0.6].map((at, index) => ({
+      frequency: index % 2 === 0 ? 2217.46 : 2489.02,
+      at,
+      seconds: 0.5,
+      volume: 0.055,
+    })),
+    BELL_PARTIALS,
+  );
+}
+
+export function playWingSound() {
+  playRustle(1.5, 0.11);
+  playNotes(
+    [
+      523.25, 587.33, 659.26, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98,
+      1760, 2093, 2349.32,
+    ].map((frequency, index) => ({
+      frequency,
+      at: 0.1 + index * 0.075,
+      seconds: 1.6,
+      volume: 0.04 + index * 0.002,
+    })),
+    SOFT_PARTIALS,
   );
 }
 

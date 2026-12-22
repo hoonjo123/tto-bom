@@ -69,6 +69,10 @@ export function ParkControls({ park, isRunning, isPaused, onZoom }: Props) {
         park.setJumping(true);
         return;
       }
+      if (event.code.startsWith("Shift")) {
+        park.setLift(-1);
+        return;
+      }
       if (event.code in KEYS && !event.metaKey && !event.ctrlKey) {
         event.preventDefault();
         pressed.add(event.code);
@@ -78,6 +82,10 @@ export function ParkControls({ park, isRunning, isPaused, onZoom }: Props) {
     const release = (event: KeyboardEvent) => {
       if (event.code === "Space") {
         park.setJumping(false);
+        return;
+      }
+      if (event.code.startsWith("Shift")) {
+        park.setLift(0);
         return;
       }
       if (pressed.delete(event.code)) {

@@ -1,5 +1,7 @@
 import { createBalloonMesh, createRope } from "./balloon";
 import { createBird, createCar, createCity, createWheel } from "./city";
+import { createSight, getNearestGap, type Chunk, type Sight } from "./chunks";
+import type { Quality } from "./quality";
 import { createTower } from "./tower";
 import { createFoliage, type GroundProbe } from "./foliage";
 import {
@@ -9,6 +11,8 @@ import {
   deleteTarget,
   loadImage,
   Program,
+  uploadBlades,
+  uploadChunks,
   uploadCylinder,
   uploadFoliage,
   uploadGrid,
@@ -16,8 +20,10 @@ import {
   uploadMesh,
   uploadParticles,
   uploadSkin,
+  type ChunkedDrawable,
   type Drawable,
   type Gl,
+  type Skin,
   type Target,
 } from "./gl";
 import {
@@ -25,6 +31,7 @@ import {
   MAP_HEIGHT,
   MAP_WIDTH,
   METERS_PER_PIXEL,
+  PICNIC,
   toGround,
   WATER_LEVEL,
 } from "./layout";
@@ -51,6 +58,7 @@ import {
   type PropName,
 } from "./scenery";
 import {
+  BLADES,
   CITY,
   FOLIAGE,
   GROUND,
@@ -70,19 +78,28 @@ const SHADOW_SIZE = 2048;
 const SHADOW_REACH = 34;
 const PARK_REACH = 92;
 const HIGH_PLACE = 13;
-const HAZE = { low: 0.0085, high: 0.0021 };
+const HAZE = { low: 0.0085, high: 0.0015 };
 const FAR = 1900;
 const SHADOW_STEP = 5;
-const MIRROR_SCALE = 0.45;
+const CHUNK_SIZE = 14;
+const TOWN_CHUNK_SIZE = 70;
+const LAKE_CELL = 10;
+const MAX_BLADES = 15000;
+const CAST_SIGHT = 24;
+const HERO_FUR_SIGHT = 16;
+const NEIGHBOR_FUR_SIGHT = 8;
+const ALWAYS = 10000;
 const PETAL_COUNT = 420;
 const DROP_COUNT = 260;
 const NO_CLIP = -1000;
+const NO_HERO = [0, -50, 0, 0.1];
 const RESIDENT_DETAIL = 0.52;
 const RESIDENT_SIGHT = 78;
 const MIRROR_SIGHT = 42;
 const SOLID_FADE = 3.6;
 const RESIDENT_FADE = 4.7;
 const DECK_FADE = 2;
+const PROP_FADE = 1.4;
 const SPRITE_LIMIT = 96;
 const SPRITE_MODES = {
   shadows: 3,
@@ -98,6 +115,7 @@ const IMAGES = [
   "grass.webp",
   "stone.webp",
   "plank.webp",
+  "stone_n.webp",
   "city.webp",
   "citymask.png",
 ] as const;
@@ -121,6 +139,7 @@ export type Scene = {
   cars: Mat4[];
   birds: Mat4[];
   props: { name: PropName; model: Mat4 }[];
+  feathers: Mat4[];
   sprites: Record<keyof typeof SPRITE_MODES, Sprite[]>;
 };
 
@@ -173,9 +192,37 @@ function isInSight(camera: Camera, [x, y, z]: Vec3, sight: number): boolean {
   return depth > -1.5 && Math.abs(across) < depth + 3.5;
 }
 
+function getFurLayers(
+  look: LookName,
+  at: Vec3,
+  eye: Vec3,
+  { furLayers, neighborFurLayers }: Quality,
+): number {
+  const gap = Math.hypot(at[0] - eye[0], at[1] - eye[1], at[2] - eye[2]);
+  const isHero = look === "tomi";
+  const sight = isHero ? HERO_FUR_SIGHT : NEIGHBOR_FUR_SIGHT;
+  const layers = isHero ? furLayers : neighborFurLayers;
+  return gap < sight ? Math.ceil(layers * Math.min(1, 1.5 - gap / sight)) : 0;
+}
+
 function createSeeds(count: number, seed: number): Float32Array {
   const random = createRandom(seed);
   return Float32Array.from({ length: count * 4 }, random);
+}
+
+function findLake(probe: GroundProbe): Vec3[] {
+  const steps = [0, 0.25, 0.5, 0.75, 1].map((step) => step * LAKE_CELL);
+  const cells: Vec3[] = [];
+  for (let x = -WIDTH / 2; x < WIDTH / 2; x += LAKE_CELL) {
+    for (let z = -DEPTH / 2; z < DEPTH / 2; z += LAKE_CELL) {
+      if (
+        steps.some((a) => steps.some((b) => probe(x + a, z + b).lake < 0.2))
+      ) {
+        cells.push([x + LAKE_CELL / 2, 0, z + LAKE_CELL / 2]);
+      }
+    }
+  }
+  return cells;
 }
 
 function readShape(image: ImageBitmap): GroundProbe {
@@ -212,10 +259,12 @@ export async function createRenderer(gl: Gl, assetPath: string) {
     grassImage,
     stoneImage,
     plankImage,
+    reliefImage,
     cityImage,
     maskImage,
   ] = images;
   const probe = readShape(shapeImage);
+  const lake = findLake(probe);
 
   const programs = {
     solid: new Program(gl, SOLID),
@@ -229,6 +278,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
     sky: new Program(gl, SKY),
     city: new Program(gl, CITY),
     petal: new Program(gl, PETAL),
+    blades: new Program(gl, BLADES),
   };
   const textures = {
     shape: uploadImage(gl, shapeImage, { hasMips: false }),
@@ -237,22 +287,23 @@ export async function createRenderer(gl: Gl, assetPath: string) {
     grass: uploadImage(gl, grassImage, { isTile: true }),
     stone: uploadImage(gl, stoneImage, { isTile: true }),
     plank: uploadImage(gl, plankImage, { isTile: true }),
+    relief: uploadImage(gl, reliefImage, { isTile: true }),
     city: uploadImage(gl, cityImage, { isTile: true }),
     cityMask: uploadImage(gl, maskImage, { isTile: true }),
   };
   images.forEach((image) => image.close());
 
-  const { foliage, trunks, reflectedCount } = createFoliage(probe);
+  const { foliage, trunks, trees, meadow } = createFoliage(probe);
   const city = createCity();
   const drawables = {
-    scenery: uploadMesh(gl, createScenery()),
-    trunks: uploadMesh(gl, trunks),
+    scenery: uploadChunks(gl, createScenery(), CHUNK_SIZE),
+    trunks: uploadChunks(gl, trunks, CHUNK_SIZE),
     foliage: uploadFoliage(gl, foliage),
     boat: uploadMesh(gl, createSwanBoat()),
     duck: uploadMesh(gl, createDuck()),
     balloon: uploadMesh(gl, createBalloonMesh()),
     rope: uploadMesh(gl, createRope()),
-    town: uploadMesh(gl, city.town),
+    town: uploadChunks(gl, city.town, TOWN_CHUNK_SIZE),
     tower: uploadMesh(gl, createTower()),
     plants: uploadMesh(gl, city.plants),
     wheel: uploadMesh(gl, createWheel()),
@@ -261,6 +312,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
     ground: uploadGrid(gl, WIDTH, DEPTH),
     city: uploadCylinder(gl, 620, -15, 143, 2),
     petals: uploadParticles(gl, createSeeds(PETAL_COUNT, 5)),
+    blades: uploadBlades(gl, createSeeds(MAX_BLADES, 13)),
     drops: uploadParticles(gl, createSeeds(DROP_COUNT, 9)),
     halos: uploadParticles(
       gl,
@@ -280,7 +332,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
         createRabbitSkin(look, name === "tomi" ? 1 : RESIDENT_DETAIL),
       ),
     ]),
-  ) as Record<LookName, Drawable>;
+  ) as Record<LookName, Skin>;
   const props = Object.fromEntries(
     Object.entries(createProps()).map(([name, mesh]) => [
       name,
@@ -290,16 +342,57 @@ export async function createRenderer(gl: Gl, assetPath: string) {
   const drawSprites = createSpriteBatch(gl, SPRITE_LIMIT);
   const emptyArray = gl.createVertexArray();
 
+  const multiDraw = gl.getExtension("WEBGL_multi_draw");
   const shadow = createShadowTarget(gl, SHADOW_SIZE);
   let mirror: Target | null = null;
   let shadowView = identity();
   let shadowKey = "";
   let screenView = identity();
+  let mirrorAge = Infinity;
+  let isLakeSeen = true;
 
   const draw = ({ array, count }: Drawable) => {
     gl.bindVertexArray(array);
     gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0);
   };
+
+  const drawChunks = ({ array }: Drawable, chunks: Chunk[]) => {
+    gl.bindVertexArray(array);
+    if (multiDraw) {
+      multiDraw.multiDrawElementsWEBGL(
+        gl.TRIANGLES,
+        Int32Array.from(chunks, ({ count }) => count),
+        0,
+        gl.UNSIGNED_INT,
+        Int32Array.from(chunks, ({ first }) => first * 4),
+        0,
+        chunks.length,
+      );
+      return;
+    }
+    chunks.forEach(({ first, count }) =>
+      gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, first * 4),
+    );
+  };
+
+  const drawSeen = (drawable: ChunkedDrawable, canSee: Sight) =>
+    drawChunks(
+      drawable,
+      drawable.chunks.filter(({ center, radius }) => canSee(center, radius)),
+    );
+
+  const sortSeen = (
+    chunks: Chunk[],
+    canSee: Sight,
+    eye: Vec3,
+    reach = Infinity,
+  ): Chunk[] =>
+    chunks
+      .filter(({ center, radius }) => canSee(center, radius))
+      .map((chunk) => ({ chunk, gap: getNearestGap(chunk, eye) }))
+      .filter(({ gap }) => gap < reach)
+      .sort((a, b) => a.gap - b.gap)
+      .map(({ chunk }) => chunk);
 
   const renderShadow = ({ palette, hero, height }: Scene) => {
     const isHigh = height > HIGH_PLACE;
@@ -334,17 +427,97 @@ export async function createRenderer(gl: Gl, assetPath: string) {
     gl.polygonOffset(2, 4);
     programs.shadowSolid.use();
     programs.shadowSolid.set({ uView: shadowView });
-    draw(drawables.scenery);
-    draw(drawables.trunks);
+    const isLit = createSight(shadowView);
+    drawSeen(drawables.scenery, isLit);
+    drawSeen(drawables.trunks, isLit);
     programs.shadowFoliage.use();
     programs.shadowFoliage.set({ uView: shadowView });
     programs.shadowFoliage.bind("uAtlas", 0, textures.atlas);
-    draw(drawables.foliage);
+    drawChunks(
+      drawables.foliage,
+      trees.filter(({ center, radius }) => isLit(center, radius)),
+    );
     gl.disable(gl.POLYGON_OFFSET_FILL);
   };
 
-  const renderWorld = (camera: Camera, scene: Scene, isMirror: boolean) => {
+  const drawCastShadows = (camera: Camera, { rabbits, hero }: Scene) => {
+    const { skin } = programs;
+    skin.use();
+    skin.set({ uFlatten: 1, uLayer: 0, uFade: 0 });
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+    gl.enable(gl.STENCIL_TEST);
+    gl.stencilFunc(gl.EQUAL, 0, 255);
+    gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
+    rabbits.forEach(({ look, at, bones }) => {
+      const ground = look === "tomi" ? hero.at[1] : 0;
+      if (ground >= 0 && isInSight(camera, at, CAST_SIGHT)) {
+        skin.set({ uBones: bones, uGround: ground });
+        draw(skins[look]);
+      }
+    });
+    gl.disable(gl.STENCIL_TEST);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+  };
+
+  const drawFur = (camera: Camera, scene: Scene, quality: Quality) => {
+    const { skin } = programs;
+    skin.set({ uHero: NO_HERO, uFlatten: 0, uIsFurry: 1 });
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+    scene.rabbits.forEach(({ look, at, bones }) => {
+      const layers = getFurLayers(look, at, camera.eye, quality);
+      if (layers < 1 || !isInSight(camera, at, HERO_FUR_SIGHT)) {
+        return;
+      }
+      const { array, furCount } = skins[look];
+      skin.set({ uBones: bones, uFade: look === "tomi" ? 0 : RESIDENT_FADE });
+      gl.bindVertexArray(array);
+      for (let layer = 1; layer <= layers; layer += 1) {
+        skin.set({ uLayer: layer / layers });
+        gl.drawElements(gl.TRIANGLES, furCount, gl.UNSIGNED_INT, 0);
+      }
+    });
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+  };
+
+  const drawBlades = (camera: Camera, { bladeCount, bladeReach }: Quality) => {
+    const { x, z } = toGround(PICNIC);
+    const [aheadX, , aheadZ] = normalize([
+      camera.forward[0],
+      0,
+      camera.forward[2],
+    ]);
+    const gap = bladeReach * 0.85;
+    programs.blades.set({
+      uReach: bladeReach,
+      uBare: [x, z, 2.1],
+      uMiddle: [camera.eye[0] + aheadX * gap, 0, camera.eye[2] + aheadZ * gap],
+    });
+    programs.blades.bind("uShape", 3, textures.shape);
+    programs.blades.bind("uGrass", 4, textures.grass);
+    gl.bindVertexArray(drawables.blades.array);
+    gl.drawElementsInstanced(
+      gl.TRIANGLES,
+      drawables.blades.count,
+      gl.UNSIGNED_INT,
+      0,
+      bladeCount,
+    );
+  };
+
+  const renderWorld = (
+    camera: Camera,
+    scene: Scene,
+    quality: Quality,
+    isMirror: boolean,
+  ) => {
     const { palette, time, hero, height } = scene;
+    const canSee = createSight(camera.view);
     const shared = {
       uView: camera.view,
       uEye: camera.eye,
@@ -356,11 +529,13 @@ export async function createRenderer(gl: Gl, assetPath: string) {
       uFog: palette.fog,
       uHorizon: palette.horizon,
       uNight: palette.night,
+      uExposure: palette.exposure,
+      uDetail: quality.hasDetail && !isMirror ? 1 : 0,
       uSightline: scene.sightline,
       uHaze:
         HAZE.low +
         (HAZE.high - HAZE.low) *
-          Math.min(Math.max(scene.height - 4, 0) / 45, 1),
+          Math.min(Math.max(scene.height - 4, 0) / 20, 1),
       uClipY: isMirror ? WATER_LEVEL : NO_CLIP,
       uHero: [...hero.at, hero.radius],
       uShadowView: shadowView,
@@ -380,12 +555,14 @@ export async function createRenderer(gl: Gl, assetPath: string) {
     begin(programs.solid);
     programs.solid.set({
       uModel: identity(),
-      uFur: 0,
+      uBark: 1,
+      uFeather: 0,
       uFade: SOLID_FADE,
       uShine: 0,
     });
-    draw(drawables.scenery);
-    draw(drawables.trunks);
+    drawSeen(drawables.trunks, canSee);
+    programs.solid.set({ uBark: 0 });
+    drawSeen(drawables.scenery, canSee);
     [
       [drawables.boat, scene.boats] as const,
       [drawables.duck, scene.ducks] as const,
@@ -402,17 +579,29 @@ export async function createRenderer(gl: Gl, assetPath: string) {
     programs.solid.set({ uModel: scene.balloon, uShine: 0.26 });
     draw(drawables.balloon);
     programs.solid.set({ uShine: 0 });
+    programs.solid.set({ uFade: PROP_FADE });
     scene.props.forEach(({ name, model }) => {
       programs.solid.set({ uModel: model });
       draw(props[name]);
     });
+    if (scene.feathers.length > 0) {
+      programs.solid.set({ uFeather: 1 });
+      gl.bindVertexArray(props.feather.array);
+      scene.feathers.forEach((model) => {
+        programs.solid.set({ uModel: model });
+        gl.drawElements(gl.TRIANGLES, props.feather.count, gl.UNSIGNED_INT, 0);
+      });
+      programs.solid.set({ uFeather: 0 });
+    }
 
     begin(programs.skin);
-    programs.skin.set({ uFur: 1, uHero: [0, -50, 0, 0.1] });
+    programs.skin.set({ uHero: NO_HERO, uLayer: 0, uFlatten: 0 });
     const sight = isMirror ? MIRROR_SIGHT : RESIDENT_SIGHT;
     scene.rabbits.forEach(({ look, at, bones }) => {
       if (isInSight(camera, at, sight)) {
+        const layers = getFurLayers(look, at, camera.eye, quality);
         programs.skin.set({
+          uIsFurry: !isMirror && layers > 0 ? 1 : 0,
           uBones: bones,
           uFade: look === "tomi" ? 0 : height > 0 ? DECK_FADE : RESIDENT_FADE,
         });
@@ -421,11 +610,16 @@ export async function createRenderer(gl: Gl, assetPath: string) {
     });
 
     begin(programs.foliage);
-    draw(
-      isMirror
-        ? { ...drawables.foliage, count: reflectedCount }
-        : drawables.foliage,
-    );
+    programs.foliage.set({ uReach: ALWAYS });
+    drawChunks(drawables.foliage, sortSeen(trees, canSee, camera.eye));
+    if (!isMirror) {
+      const reach = quality.meadowReach * (height > HIGH_PLACE ? 2.5 : 1);
+      programs.foliage.set({ uReach: reach });
+      drawChunks(
+        drawables.foliage,
+        sortSeen(meadow, canSee, camera.eye, reach),
+      );
+    }
 
     if (!isMirror) {
       begin(programs.ground);
@@ -433,7 +627,15 @@ export async function createRenderer(gl: Gl, assetPath: string) {
       programs.ground.bind("uGrass", 4, textures.grass);
       programs.ground.bind("uStone", 5, textures.stone);
       programs.ground.bind("uPlank", 6, textures.plank);
+      programs.ground.bind("uRelief", 7, textures.relief);
       draw(drawables.ground);
+      if (quality.hasCastShadows && height === 0) {
+        drawCastShadows(camera, scene);
+      }
+      if (quality.bladeCount > 0 && height < 5) {
+        begin(programs.blades);
+        drawBlades(camera, quality);
+      }
     }
 
     begin(programs.town);
@@ -444,7 +646,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
     });
     draw(drawables.tower);
     if (!isMirror) {
-      draw(drawables.town);
+      drawSeen(drawables.town, canSee);
       if (height > 0) {
         draw(drawables.plants);
       }
@@ -480,7 +682,12 @@ export async function createRenderer(gl: Gl, assetPath: string) {
     });
     programs.water.bind("uShape", 3, textures.shape);
     programs.water.bind("uMirror", 4, mirror.texture);
-    draw(drawables.ground);
+    if (isLakeSeen) {
+      draw(drawables.ground);
+    }
+
+    begin(programs.skin);
+    drawFur(camera, scene, quality);
 
     begin(programs.petal);
     programs.petal.set({ uMode: 0 });
@@ -518,9 +725,9 @@ export async function createRenderer(gl: Gl, assetPath: string) {
     gl.disable(gl.BLEND);
   };
 
-  const resizeMirror = (width: number, height: number) => {
-    const mirrorWidth = Math.max(Math.round(width * MIRROR_SCALE), 1);
-    const mirrorHeight = Math.max(Math.round(height * MIRROR_SCALE), 1);
+  const resizeMirror = (width: number, height: number, scale: number) => {
+    const mirrorWidth = Math.max(Math.round(width * scale), 1);
+    const mirrorHeight = Math.max(Math.round(height * scale), 1);
     if (mirror?.width === mirrorWidth && mirror.height === mirrorHeight) {
       return mirror;
     }
@@ -528,6 +735,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
       deleteTarget(gl, mirror);
     }
     mirror = createColorTarget(gl, mirrorWidth, mirrorHeight);
+    mirrorAge = Infinity;
     return mirror;
   };
 
@@ -545,7 +753,7 @@ export async function createRenderer(gl: Gl, assetPath: string) {
         isAhead: depth > 0.2,
       };
     },
-    render(scene: Scene) {
+    render(scene: Scene, quality: Quality) {
       const width = gl.drawingBufferWidth;
       const height = gl.drawingBufferHeight;
       const aspect = width / height;
@@ -556,16 +764,24 @@ export async function createRenderer(gl: Gl, assetPath: string) {
       gl.enable(gl.DEPTH_TEST);
       renderShadow(scene);
 
-      const target = resizeMirror(width, height);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, target.frame);
-      gl.viewport(0, 0, target.width, target.height);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      renderWorld(flipCamera(camera), scene, true);
+      const target = resizeMirror(width, height, quality.mirrorScale);
+      const canSee = createSight(camera.view);
+      isLakeSeen = lake.some((center) => canSee(center, LAKE_CELL * 0.75));
+      mirrorAge += 1;
+      if (isLakeSeen && mirrorAge >= quality.mirrorGap) {
+        mirrorAge = 0;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, target.frame);
+        gl.viewport(0, 0, target.width, target.height);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        renderWorld(flipCamera(camera), scene, quality, true);
+      }
 
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, width, height);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      renderWorld(camera, scene, false);
+      gl.clear(
+        gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT,
+      );
+      renderWorld(camera, scene, quality, false);
     },
   };
 }

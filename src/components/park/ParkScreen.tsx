@@ -5,12 +5,14 @@ import { Rabbit } from "@/components/mascot/Rabbit";
 import { useIsDark } from "@/components/theme/useIsDark";
 import button from "@/components/ui/button.module.css";
 import {
+  playBellSound,
   playCarrotSound,
   playCoinSound,
   playCupSound,
   playJumpSound,
   playLiftSound,
   playSplashSound,
+  playWingSound,
 } from "@/lib/effects";
 import { startParkMusic, wakeMusic } from "@/lib/music";
 import type { Drink } from "@/lib/park/coffee";
@@ -46,6 +48,7 @@ const START_STATUS: ParkStatus = {
   talker: null,
   isAuto: false,
   isRunning: false,
+  isRiding: false,
   isReturning: false,
   height: 0,
 };
@@ -57,6 +60,8 @@ const SOUNDS: Record<ParkSound, () => void> = {
   cup: playCupSound,
   lift: playLiftSound,
   carrot: playCarrotSound,
+  bell: playBellSound,
+  wings: playWingSound,
 };
 
 export function ParkScreen() {
@@ -207,7 +212,7 @@ export function ParkScreen() {
               소원이 분수에 닿았어요. 꼭 이루어질 거예요!
             </p>
           )}
-          {status.mode === "ballooning" && (
+          {(status.mode === "ballooning" || status.mode === "flying") && (
             <p className={styles.height}>높이 {status.height}m</p>
           )}
           {panel && (

@@ -1,9 +1,12 @@
+import { splitIntoChunks, type Chunk } from "./chunks";
 import type { Mat4 } from "./math";
 import type { FoliageData } from "./foliage";
 import type { MeshData } from "./mesh";
 import type { SkinData } from "./rabbitSkin";
 
 export type Gl = WebGL2RenderingContext;
+
+const MIN_FUR = 0.03;
 
 export type Drawable = {
   array: WebGLVertexArrayObject;
@@ -122,6 +125,21 @@ function createArray(gl: Gl, indices: number[], fill: () => void): Drawable {
   return { array, count: indices.length };
 }
 
+export type ChunkedDrawable = Drawable & { chunks: Chunk[] };
+
+export function uploadChunks(
+  gl: Gl,
+  data: MeshData,
+  size: number,
+): ChunkedDrawable {
+  const { indices, chunks } = splitIntoChunks(
+    { values: data.positions, stride: 3 },
+    data.indices,
+    size,
+  );
+  return { ...uploadMesh(gl, { ...data, indices }), chunks };
+}
+
 export function uploadMesh(gl: Gl, data: MeshData): Drawable {
   return createArray(gl, data.indices, () => {
     addAttribute(gl, 0, new Float32Array(data.positions), 3);
@@ -130,13 +148,24 @@ export function uploadMesh(gl: Gl, data: MeshData): Drawable {
   });
 }
 
-export function uploadSkin(gl: Gl, data: SkinData): Drawable {
-  return createArray(gl, data.indices, () => {
+export type Skin = Drawable & { furCount: number };
+
+export function uploadSkin(gl: Gl, data: SkinData): Skin {
+  const furry: number[] = [];
+  const bare: number[] = [];
+  for (let at = 0; at < data.indices.length; at += 3) {
+    const corners = data.indices.slice(at, at + 3);
+    const isFurry = corners.some((corner) => data.furs[corner] > MIN_FUR);
+    (isFurry ? furry : bare).push(...corners);
+  }
+  const drawable = createArray(gl, [...furry, ...bare], () => {
     addAttribute(gl, 0, new Float32Array(data.positions), 3);
     addAttribute(gl, 1, new Float32Array(data.normals), 3);
     addAttribute(gl, 2, new Uint8Array(data.colors), 4);
     addAttribute(gl, 3, new Float32Array(data.bones), 1);
+    addAttribute(gl, 4, new Float32Array(data.furs), 1);
   });
+  return { ...drawable, furCount: furry.length };
 }
 
 export function uploadFoliage(gl: Gl, data: FoliageData): Drawable {
@@ -195,6 +224,24 @@ export function uploadCylinder(
 export function uploadParticles(gl: Gl, seeds: Float32Array): Drawable {
   return createArray(gl, [0, 1, 2, 0, 2, 3], () => {
     addAttribute(gl, 0, new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]), 2);
+    addAttribute(gl, 1, seeds, 4);
+    gl.vertexAttribDivisor(1, 1);
+  });
+}
+
+export function uploadBlades(gl: Gl, seeds: Float32Array): Drawable {
+  const blades = [-1, 0, 1].flatMap((blade) => [
+    [blade, -1, 0],
+    [blade, 1, 0],
+    [blade, -0.7, 0.55],
+    [blade, 0.7, 0.55],
+    [blade, 0, 1],
+  ]);
+  const indices = [0, 5, 10].flatMap((first) =>
+    [0, 1, 3, 0, 3, 2, 2, 3, 4].map((corner) => first + corner),
+  );
+  return createArray(gl, indices, () => {
+    addAttribute(gl, 0, new Float32Array(blades.flat()), 3);
     addAttribute(gl, 1, seeds, 4);
     gl.vertexAttribDivisor(1, 1);
   });

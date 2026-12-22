@@ -1,3 +1,9 @@
+import {
+  drawBikeCrank,
+  drawBikeFrame,
+  drawBikeFront,
+  drawBikeWheel,
+} from "./bike";
 import { createBalloonPad } from "./balloon";
 import {
   BALLOON,
@@ -793,6 +799,11 @@ export type PropName =
   | "balloon"
   | "coin"
   | "carrot"
+  | "feather"
+  | "bikeFrame"
+  | "bikeFront"
+  | "bikeWheel"
+  | "bikeCrank"
   | "americano"
   | "latte"
   | "strawberry";
@@ -807,6 +818,31 @@ function createProp(draw: (mesh: MeshBuilder) => void): MeshData {
   const mesh = new MeshBuilder();
   draw(mesh);
   return mesh.data;
+}
+
+function drawFeather(mesh: MeshBuilder) {
+  const rows = Array.from({ length: 11 }, (_, row) => {
+    const t = row / 10;
+    const half =
+      0.5 *
+      Math.min(1, 0.3 + t * 2.4) *
+      Math.sqrt(1 - Math.max(t - 0.7, 0) ** 2 * 11);
+    return [-1, -0.5, 0, 0.5, 1].map(
+      (side): Vec3 => [
+        side * half + t * t * 0.18,
+        -t,
+        -0.05 * t * t - Math.abs(side) * 0.012 + (side === 0 ? 0.008 : 0),
+      ],
+    );
+  });
+  mesh
+    .paint("#ffffff", 0.4)
+    .surface(rows, (row, column) =>
+      shade(
+        [255, 253, 250],
+        [0.8, 0.96, 0.88, 1, 0.94][column] * (0.8 + (row / 10) * 0.2),
+      ),
+    );
 }
 
 export function createProps(): Record<PropName, MeshData> {
@@ -877,6 +913,11 @@ export function createProps(): Record<PropName, MeshData> {
         );
       });
     }),
+    feather: createProp(drawFeather),
+    bikeFrame: createProp(drawBikeFrame),
+    bikeFront: createProp(drawBikeFront),
+    bikeWheel: createProp(drawBikeWheel),
+    bikeCrank: createProp(drawBikeCrank),
     americano: cup(DRINK_COLORS.americano),
     latte: cup(DRINK_COLORS.latte),
     strawberry: cup(DRINK_COLORS.strawberry),

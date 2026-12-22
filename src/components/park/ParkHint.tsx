@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styles from "./ParkHint.module.css";
 
-const STORAGE_KEY = "ttobom:park-hint-4";
+const STORAGE_KEY = "ttobom:park-hint-5";
 
 function readIsSeen(): boolean {
   try {
@@ -61,6 +61,10 @@ export function ParkHint() {
         <div className={styles.mouse}>
           <dt>둘러보기</dt>
           <dd>마우스로 끌기</dd>
+        </div>
+        <div>
+          <dt>탈것</dt>
+          <dd>자전거와 날개 버튼. 하늘에서는 위아래 화살표로 오르내려요</dd>
         </div>
         <div>
           <dt>단어</dt>
