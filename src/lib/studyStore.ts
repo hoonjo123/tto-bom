@@ -79,6 +79,8 @@ function clearPushed<Item extends Versioned>(
 
 const getReviewKey = (item: Review) => `${item.reviewedOn}:${item.wordId}`;
 
+const SYNC_INTERVAL_MS = 5 * 60 * 1000;
+
 export class StudyStore {
   private snapshot: StudySnapshot;
   private pendingWords: Set<number>;
@@ -87,6 +89,7 @@ export class StudyStore {
   private isPlanPending: boolean;
   private listeners = new Set<() => void>();
   private pushing: Promise<void> | null = null;
+  private syncedAt = 0;
 
   constructor(
     private readonly cacheKey: string,
@@ -178,10 +181,20 @@ export class StudyStore {
     void this.push();
   };
 
+  refresh = () => {
+    const isFresh = Date.now() - this.syncedAt < SYNC_INTERVAL_MS;
+    if (isFresh && !this.snapshot.hasError) {
+      this.update({ today: toDateKey(new Date()) });
+    } else {
+      void this.sync();
+    }
+  };
+
   sync = async () => {
     this.update({ today: toDateKey(new Date()) });
     try {
       this.merge(await this.remote.fetchAll());
+      this.syncedAt = Date.now();
       this.writeCache();
     } catch {
       this.update({ hasError: true });

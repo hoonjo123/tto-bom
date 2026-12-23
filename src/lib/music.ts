@@ -21,47 +21,12 @@ const BATTLE_TRACK: Track = {
   duckedVolume: 0.05,
 };
 
-const PARK_VOLUME = { volume: 0.32, duckedVolume: 0.1 };
-
-const PARK_TRACKS = {
-  spring: {
-    url: "/sounds/park.mp3",
-    seconds: (24 * 4 * 60) / 66,
-    ...PARK_VOLUME,
-  },
-  waltz: {
-    url: "/sounds/park-waltz.mp3",
-    seconds: (32 * 3 * 60) / 88,
-    ...PARK_VOLUME,
-  },
-  bossa: {
-    url: "/sounds/park-bossa.mp3",
-    seconds: (32 * 4 * 60) / 116,
-    ...PARK_VOLUME,
-  },
-  lullaby: {
-    url: "/sounds/park-lullaby.mp3",
-    seconds: (16 * 4 * 60) / 58,
-    ...PARK_VOLUME,
-  },
-  breeze: {
-    url: "/sounds/park-breeze.mp3",
-    seconds: 72,
-    ...PARK_VOLUME,
-  },
-} satisfies Record<string, Track>;
-
-export type ParkSong = keyof typeof PARK_TRACKS;
-
-export const PARK_SONGS: { id: ParkSong; label: string }[] = [
-  { id: "spring", label: "봄 산책" },
-  { id: "waltz", label: "벚꽃 왈츠" },
-  { id: "bossa", label: "카페 보사노바" },
-  { id: "lullaby", label: "별밤 자장가" },
-  { id: "breeze", label: "바람과 새소리" },
-];
-
-const SONG_KEY = "ttobom:park-song";
+const PARK_TRACK: Track = {
+  url: "/sounds/forest-sparrow.mp3",
+  seconds: 60,
+  volume: 0.12,
+  duckedVolume: 0.04,
+};
 
 const VICTORY_SOUND_URL = "/sounds/victory.mp3";
 const LOOP_START = 0.15;
@@ -72,8 +37,6 @@ const buffers = new Map<string, Promise<AudioBuffer>>();
 let wanted: Track | null = null;
 let isDucked = false;
 let player: Player | null = null;
-let song: ParkSong | null = null;
-const songListeners = new Set<() => void>();
 
 export const musicSwitch = createSwitch("ttobom:music");
 
@@ -179,53 +142,8 @@ export function startBattleMusic() {
   return startTrack(BATTLE_TRACK);
 }
 
-function readParkSong(): ParkSong {
-  try {
-    const saved = window.localStorage.getItem(SONG_KEY);
-    return PARK_SONGS.find(({ id }) => id === saved)?.id ?? "spring";
-  } catch {
-    return "spring";
-  }
-}
-
-export function getParkSong(): ParkSong {
-  song ??= readParkSong();
-  return song;
-}
-
-export function subscribeParkSong(listener: () => void) {
-  songListeners.add(listener);
-  return () => {
-    songListeners.delete(listener);
-  };
-}
-
-export function startParkMusic() {
-  return startTrack(PARK_TRACKS[getParkSong()]);
-}
-
-function saveParkSong(next: ParkSong) {
-  try {
-    window.localStorage.setItem(SONG_KEY, next);
-  } catch {
-    return;
-  }
-}
-
-export function chooseParkSong(next: ParkSong) {
-  song = next;
-  songListeners.forEach((listener) => listener());
-  saveParkSong(next);
-  const track = PARK_TRACKS[next];
-  if (player?.track !== track) {
-    stopPlayer();
-  }
-  wanted = track;
-  if (musicSwitch.getIsOn()) {
-    void play();
-  } else {
-    toggleMusic();
-  }
+export function startParkSound() {
+  return startTrack(PARK_TRACK);
 }
 
 export function wakeMusic() {

@@ -32,7 +32,7 @@
   --wrong: #fdf0e3;
   --wrong-deep: #d9944f;
   --wrong-ink: #8a5424;
-  --font: var(--font-plex), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font: var(--font-sans), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color-scheme: light;
 }
 

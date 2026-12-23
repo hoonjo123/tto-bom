@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { isAuthApiError } from "@supabase/supabase-js";
+import { isKakaoTalk, openFromKakaoTalk } from "@/lib/inAppBrowser";
 import { getSupabase, isSupabaseReady } from "@/lib/supabase";
 
 type Account = {
@@ -29,11 +30,6 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 const LOGIN_ERROR = "로그인하지 못했어요. 잠시 후 다시 시도해 주세요.";
 
 const REJECTED_STATUSES = [401, 403];
-
-function openInExternalBrowser() {
-  const url = encodeURIComponent(window.location.href);
-  window.location.href = `kakaotalk://web/openExternal?url=${url}`;
-}
 
 async function removeInvalidSession() {
   const { auth } = getSupabase();
@@ -85,8 +81,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isLoading,
       error,
       login: async () => {
-        if (/KAKAOTALK/i.test(navigator.userAgent)) {
-          openInExternalBrowser();
+        if (isKakaoTalk()) {
+          openFromKakaoTalk();
           return;
         }
         const result = await getSupabase().auth.signInWithOAuth({

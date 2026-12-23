@@ -35,7 +35,7 @@ export function StudyProvider({ userId, children }: Props) {
   useEffect(() => {
     const syncWhenVisible = () => {
       if (document.visibilityState === "visible") {
-        void store.sync();
+        store.refresh();
       }
     };
     void store.sync();

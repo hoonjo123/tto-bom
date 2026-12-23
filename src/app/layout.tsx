@@ -1,15 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_KR } from "next/font/google";
+import localFont from "next/font/local";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { AppShell } from "@/components/layout/AppShell";
 import { ThemeSync } from "@/components/theme/ThemeSync";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
-const plex = IBM_Plex_Sans_KR({
-  variable: "--font-plex",
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
+const sans = localFont({
+  variable: "--font-sans",
+  src: [
+    { path: "./fonts/ttobom-sans-400.woff2", weight: "400" },
+    { path: "./fonts/ttobom-sans-500.woff2", weight: "500" },
+    { path: "./fonts/ttobom-sans-600.woff2", weight: "600" },
+  ],
 });
 
 const TITLE = "또봄 | 토익 단어장";
@@ -40,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ko"
       data-theme="light"
       suppressHydrationWarning
-      className={plex.variable}
+      className={sans.variable}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

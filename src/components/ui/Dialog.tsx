@@ -5,11 +5,17 @@ type Props = {
   ref: Ref<HTMLDialogElement>;
   label: string;
   children: ReactNode;
+  onClose?: () => void;
 };
 
-export function Dialog({ ref, label, children }: Props) {
+export function Dialog({ ref, label, children, onClose }: Props) {
   return (
-    <dialog ref={ref} className={styles.dialog} aria-label={label}>
+    <dialog
+      ref={ref}
+      className={styles.dialog}
+      aria-label={label}
+      onClose={onClose}
+    >
       {children}
     </dialog>
   );

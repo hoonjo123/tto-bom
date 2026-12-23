@@ -1,0 +1,23 @@
+.title {
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.address {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--sky);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.close {
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 15px;
+}

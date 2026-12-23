@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MusicButton } from "@/components/battle/MusicButton";
 import { Rabbit } from "@/components/mascot/Rabbit";
 import { useIsDark } from "@/components/theme/useIsDark";
 import button from "@/components/ui/button.module.css";
@@ -14,7 +15,7 @@ import {
   playSplashSound,
   playWingSound,
 } from "@/lib/effects";
-import { startParkMusic, wakeMusic } from "@/lib/music";
+import { startParkSound, wakeMusic } from "@/lib/music";
 import type { Drink } from "@/lib/park/coffee";
 import type {
   Park,
@@ -27,7 +28,6 @@ import type { TimeOfDay } from "@/lib/park/palettes";
 import { CallerMarks } from "./CallerMarks";
 import { CarrotCount } from "./CarrotCount";
 import { DrinkPanel } from "./DrinkPanel";
-import { MusicMenu } from "./MusicMenu";
 import { ParkActions } from "./ParkActions";
 import { ParkControls } from "./ParkControls";
 import { ParkHint } from "./ParkHint";
@@ -40,7 +40,7 @@ import styles from "./ParkScreen.module.css";
 
 const ZOOMS: Zoom[] = ["near", "middle", "far"];
 
-type Panel = "music" | "wish" | "drink" | "talk";
+type Panel = "wish" | "drink" | "talk";
 
 const START_STATUS: ParkStatus = {
   mode: "walking",
@@ -78,7 +78,7 @@ export function ParkScreen() {
   const isDark = useIsDark();
   const time = chosenTime ?? (isDark ? "night" : "day");
 
-  useEffect(() => startParkMusic(), []);
+  useEffect(() => startParkSound(), []);
 
   useEffect(() => {
     const view = viewRef.current;
@@ -200,7 +200,7 @@ export function ParkScreen() {
             isPaused={panel !== null}
             onZoom={stepZoom}
           />
-          {(panel === null || panel === "music") && (
+          {panel === null && (
             <>
               <ParkActions park={park} status={status} onVisit={visit} />
               <ZoomSetting zoom={zoom} onChange={setZoom} />
@@ -225,11 +225,8 @@ export function ParkScreen() {
           <div className={styles.top}>
             <TimeSetting time={time} onChange={setChosenTime} />
             <div className={styles.side}>
-              <MusicMenu
-                isOpen={panel === "music"}
-                onToggle={() => setPanel(panel === "music" ? null : "music")}
-              />
-              {panel !== "music" && <CarrotCount count={talk.carrotCount} />}
+              <MusicButton className={styles.sound} />
+              <CarrotCount count={talk.carrotCount} />
             </div>
           </div>
           {panel === "wish" && <WishPanel onWish={makeWish} />}
